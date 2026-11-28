@@ -3768,3 +3768,46 @@ NWNX_EXPORT ArgumentStack ModifyNumberBonusSpells(ArgumentStack&& args)
 
     return {};
 }
+
+NWNX_EXPORT ArgumentStack SetItemVisibleWhileCasting(ArgumentStack&& args)
+{
+    // The client hides wielded items during a casting animation unless one of
+    // them is the item the spell is cast from. Report the chosen hand's item as
+    // the cast item, only in the update sent to clients.
+    static Hooks::Hook s_WriteGameObjUpdate_UpdateObjectHook =
+            Hooks::HookFunction(&CNWSMessage::WriteGameObjUpdate_UpdateObject,
+            +[](CNWSMessage *pMessage, CNWSPlayer *pPlayer, CNWSObject *pAreaObject, CLastUpdateObject *pLastUpdateObject,
+                uint32_t nObjectUpdatesRequired, uint32_t nObjectAppearanceUpdatesRequired) -> void
+            {
+                auto *pCreature = Utils::AsNWSCreature(pAreaObject);
+                CNWSItem *pItem = nullptr;
+                if (pCreature && pCreature->m_pInventory && pCreature->m_oidLastSpellCastItem == Constants::OBJECT_INVALID)
+                {
+                    if (auto slot = pCreature->nwnxGet<int32_t>("IVWC"))
+                        pItem = pCreature->m_pInventory->GetItemInSlot(1 << *slot);
+                }
+
+                if (!pItem)
+                    return s_WriteGameObjUpdate_UpdateObjectHook->CallOriginal<void>(pMessage, pPlayer, pAreaObject,
+                            pLastUpdateObject, nObjectUpdatesRequired, nObjectAppearanceUpdatesRequired);
+
+                pCreature->m_oidLastSpellCastItem = pItem->m_idSelf;
+                s_WriteGameObjUpdate_UpdateObjectHook->CallOriginal<void>(pMessage, pPlayer, pAreaObject,
+                        pLastUpdateObject, nObjectUpdatesRequired, nObjectAppearanceUpdatesRequired);
+                pCreature->m_oidLastSpellCastItem = Constants::OBJECT_INVALID;
+            }, Hooks::Order::Late);
+
+    if (auto *pCreature = Utils::PopCreature(args))
+    {
+        const auto slot = args.extract<int32_t>();
+          ASSERT_OR_THROW(slot < 0 || slot == Constants::InventorySlot::RightHand || slot == Constants::InventorySlot::LeftHand);
+        const auto persist = !!args.extract<int32_t>();
+
+        if (slot < 0)
+            pCreature->nwnxRemove("IVWC");
+        else
+            pCreature->nwnxSet("IVWC", slot, persist);
+    }
+
+    return {};
+}
