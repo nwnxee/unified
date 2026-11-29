@@ -1084,6 +1084,7 @@ void NWNX_Creature_ModifyNumberBonusSpells(object oCreature, int nMultiClass, in
 /// @param nInventorySlot INVENTORY_SLOT_RIGHTHAND or INVENTORY_SLOT_LEFTHAND, or -1 to remove.
 /// @param bPersist Whether this should persist to the .bic file (for PCs).
 /// @note The game hides wielded items during casting animations. Spells cast from an item already keep that item visible.
+/// @note Overlay animations of the wielded weapon, such as plpause1 for a staff, keep playing on the arm while the item is visible. Replace them during the cast if they fight the casting animation.
 /// @note Persistence is enabled after a server reset by the first use of this function. Recommended to trigger on a dummy target OnModuleLoad to enable persistence.
 void NWNX_Creature_SetItemVisibleWhileCasting(object oCreature, int nInventorySlot, int bPersist = FALSE);
 
