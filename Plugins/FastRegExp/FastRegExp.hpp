@@ -19,30 +19,36 @@ namespace FastRegExp
 {
 
 // NWScript REGEXP_* (syntax) flags, as in nwscript.nss.
-constexpr int32_t REGEXP_ECMASCRIPT = 0;
-constexpr int32_t REGEXP_BASIC      = 1;
-constexpr int32_t REGEXP_EXTENDED   = 2;
-constexpr int32_t REGEXP_AWK        = 4;
-constexpr int32_t REGEXP_GREP       = 8;
-constexpr int32_t REGEXP_EGREP      = 16;
-constexpr int32_t REGEXP_ICASE      = 32;
-constexpr int32_t REGEXP_NOSUBS     = 64;
-constexpr int32_t REGEXP_GRAMMAR_MASK = REGEXP_BASIC | REGEXP_EXTENDED | REGEXP_AWK | REGEXP_GREP | REGEXP_EGREP;
-constexpr int32_t REGEXP_SYNTAX_MASK  = REGEXP_GRAMMAR_MASK | REGEXP_ICASE | REGEXP_NOSUBS;
+namespace SyntaxFlag
+{
+    constexpr int32_t ECMAScript  = 0;  // REGEXP_ECMASCRIPT
+    constexpr int32_t Basic       = 1;  // REGEXP_BASIC
+    constexpr int32_t Extended    = 2;  // REGEXP_EXTENDED
+    constexpr int32_t Awk         = 4;  // REGEXP_AWK
+    constexpr int32_t Grep        = 8;  // REGEXP_GREP
+    constexpr int32_t EGrep       = 16; // REGEXP_EGREP
+    constexpr int32_t ICase       = 32; // REGEXP_ICASE
+    constexpr int32_t NoSubs      = 64; // REGEXP_NOSUBS
+    constexpr int32_t GrammarMask = Basic | Extended | Awk | Grep | EGrep;
+    constexpr int32_t Mask        = GrammarMask | ICase | NoSubs;
+}
 
 // NWScript REGEXP_MATCH_* and REGEXP_FORMAT_* flags, as in nwscript.nss.
-constexpr int32_t REGEXP_MATCH_NOT_BOL      = 1;
-constexpr int32_t REGEXP_MATCH_NOT_EOL      = 2;
-constexpr int32_t REGEXP_MATCH_NOT_BOW      = 4;
-constexpr int32_t REGEXP_MATCH_NOT_EOW      = 8;
-constexpr int32_t REGEXP_MATCH_ANY          = 16;
-constexpr int32_t REGEXP_MATCH_NOT_NULL     = 32;
-constexpr int32_t REGEXP_MATCH_CONTINUOUS   = 64;
-constexpr int32_t REGEXP_MATCH_PREV_AVAIL   = 128;
-constexpr int32_t REGEXP_FORMAT_DEFAULT     = 0;
-constexpr int32_t REGEXP_FORMAT_SED         = 256;
-constexpr int32_t REGEXP_FORMAT_NO_COPY     = 512;
-constexpr int32_t REGEXP_FORMAT_FIRST_ONLY  = 1024;
+namespace MatchFlag
+{
+    constexpr int32_t NotBol          = 1;    // REGEXP_MATCH_NOT_BOL
+    constexpr int32_t NotEol          = 2;    // REGEXP_MATCH_NOT_EOL
+    constexpr int32_t NotBow          = 4;    // REGEXP_MATCH_NOT_BOW
+    constexpr int32_t NotEow          = 8;    // REGEXP_MATCH_NOT_EOW
+    constexpr int32_t Any             = 16;   // REGEXP_MATCH_ANY
+    constexpr int32_t NotNull         = 32;   // REGEXP_MATCH_NOT_NULL
+    constexpr int32_t Continuous      = 64;   // REGEXP_MATCH_CONTINUOUS
+    constexpr int32_t PrevAvail       = 128;  // REGEXP_MATCH_PREV_AVAIL
+    constexpr int32_t FormatDefault   = 0;    // REGEXP_FORMAT_DEFAULT
+    constexpr int32_t FormatSed       = 256;  // REGEXP_FORMAT_SED
+    constexpr int32_t FormatNoCopy    = 512;  // REGEXP_FORMAT_NO_COPY
+    constexpr int32_t FormatFirstOnly = 1024; // REGEXP_FORMAT_FIRST_ONLY
+}
 
 using Regex = boost::regex;
 using RegexPtr = std::shared_ptr<const Regex>;
@@ -75,10 +81,10 @@ inline const char* ErrorText(boost::regex_constants::error_type code)
 
 // REGEXP_* -> Boost syntax options. The engine doesn't reject more than one grammar; libstdc++ then reads the
 // expression by the first of basic, extended, grep, egrep, awk that is set, so the same order is used here.
-inline void ToSyntaxFlags(int32_t nSyntaxFlags, Regex::flag_type& flags)
+inline Regex::flag_type ToSyntaxFlags(int32_t nSyntaxFlags)
 {
-    int32_t grammar = nSyntaxFlags & REGEXP_GRAMMAR_MASK;
-    for (int32_t g : {REGEXP_BASIC, REGEXP_EXTENDED, REGEXP_GREP, REGEXP_EGREP, REGEXP_AWK})
+    int32_t grammar = nSyntaxFlags & SyntaxFlag::GrammarMask;
+    for (int32_t g : {SyntaxFlag::Basic, SyntaxFlag::Extended, SyntaxFlag::Grep, SyntaxFlag::EGrep, SyntaxFlag::Awk})
     {
         if (grammar & g)
         {
@@ -87,20 +93,22 @@ inline void ToSyntaxFlags(int32_t nSyntaxFlags, Regex::flag_type& flags)
         }
     }
 
+    Regex::flag_type flags;
     switch (grammar)
     {
         // ECMAScript as std::regex reads it: ^ and $ only at the ends of the input (no multiline), and . does not
         // match a line break. (Boost's Perl syntax is a superset: it also accepts look-behind, named groups, etc.)
         default:                flags = Regex::ECMAScript | Regex::no_mod_m | Regex::no_mod_s; break;
-        case REGEXP_BASIC:      flags = Regex::basic;    break;
-        case REGEXP_EXTENDED:   flags = Regex::extended; break;
-        case REGEXP_AWK:        flags = Regex::awk;      break;
-        case REGEXP_GREP:       flags = Regex::grep;     break;
-        case REGEXP_EGREP:      flags = Regex::egrep;    break;
+        case SyntaxFlag::Basic:    flags = Regex::basic;    break;
+        case SyntaxFlag::Extended: flags = Regex::extended; break;
+        case SyntaxFlag::Awk:      flags = Regex::awk;      break;
+        case SyntaxFlag::Grep:     flags = Regex::grep;     break;
+        case SyntaxFlag::EGrep:    flags = Regex::egrep;    break;
     }
 
-    if (nSyntaxFlags & REGEXP_ICASE)  flags |= Regex::icase;
-    if (nSyntaxFlags & REGEXP_NOSUBS) flags |= Regex::nosubs;
+    if (nSyntaxFlags & SyntaxFlag::ICase)  flags |= Regex::icase;
+    if (nSyntaxFlags & SyntaxFlag::NoSubs) flags |= Regex::nosubs;
+    return flags;
 }
 
 // REGEXP_MATCH_* / REGEXP_FORMAT_* -> Boost match flags (the format syntax itself is handled by Formatter).
@@ -112,25 +120,25 @@ inline boost::match_flag_type ToMatchFlags(int32_t nMatchFlags)
 
     // PREV_AVAIL says the character before the input may be read. Script strings have nothing before them (the
     // engine reads past the start of its buffer), so it is taken only for what it also does: ignore NOT_BOL / NOT_BOW.
-    if (nMatchFlags & REGEXP_MATCH_PREV_AVAIL)
-        nMatchFlags &= ~(REGEXP_MATCH_NOT_BOL | REGEXP_MATCH_NOT_BOW);
+    if (nMatchFlags & MatchFlag::PrevAvail)
+        nMatchFlags &= ~(MatchFlag::NotBol | MatchFlag::NotBow);
 
     // In ECMAScript mode ^ and $ are compiled as start / end of buffer (no_mod_m), which Boost checks with
     // match_not_bob / match_not_eob rather than match_not_bol / match_not_eol: set both.
-    if (nMatchFlags & REGEXP_MATCH_NOT_BOL)     flags |= boost::match_not_bol | boost::match_not_bob;
-    if (nMatchFlags & REGEXP_MATCH_NOT_EOL)     flags |= boost::match_not_eol | boost::match_not_eob;
-    if (nMatchFlags & REGEXP_MATCH_NOT_BOW)     flags |= boost::match_not_bow;
-    if (nMatchFlags & REGEXP_MATCH_NOT_EOW)     flags |= boost::match_not_eow;
-    if (nMatchFlags & REGEXP_MATCH_ANY)         flags |= boost::match_any;
-    if (nMatchFlags & REGEXP_MATCH_NOT_NULL)    flags |= boost::match_not_null;
-    if (nMatchFlags & REGEXP_MATCH_CONTINUOUS)  flags |= boost::match_continuous;
-    if (nMatchFlags & REGEXP_FORMAT_NO_COPY)    flags |= boost::format_no_copy;
-    if (nMatchFlags & REGEXP_FORMAT_FIRST_ONLY) flags |= boost::format_first_only;
+    if (nMatchFlags & MatchFlag::NotBol)          flags |= boost::match_not_bol | boost::match_not_bob;
+    if (nMatchFlags & MatchFlag::NotEol)          flags |= boost::match_not_eol | boost::match_not_eob;
+    if (nMatchFlags & MatchFlag::NotBow)          flags |= boost::match_not_bow;
+    if (nMatchFlags & MatchFlag::NotEow)          flags |= boost::match_not_eow;
+    if (nMatchFlags & MatchFlag::Any)             flags |= boost::match_any;
+    if (nMatchFlags & MatchFlag::NotNull)         flags |= boost::match_not_null;
+    if (nMatchFlags & MatchFlag::Continuous)      flags |= boost::match_continuous;
+    if (nMatchFlags & MatchFlag::FormatNoCopy)    flags |= boost::format_no_copy;
+    if (nMatchFlags & MatchFlag::FormatFirstOnly) flags |= boost::format_first_only;
     return flags;
 }
 
 // Replacement text as std::match_results::format builds it (libstdc++): ECMAScript rules by default
-// ($$, $&, $`, $', $n, $nn; a backslash is literal), or sed rules (&, \n) with REGEXP_FORMAT_SED. Boost's own
+// ($$, $&, $`, $', $n, $nn; a backslash is literal), or sed rules (&, \n) with REGEXP_FORMAT_SED (MatchFlag::FormatSed). Boost's own
 // default format is Perl's, which also treats backslashes as escapes, so it isn't used.
 struct Formatter
 {
@@ -233,19 +241,32 @@ struct Formatter
 class Cache
 {
 public:
-    explicit Cache(std::size_t capacity = 256) : m_capacity(capacity) {}
-
-    void SetCapacity(std::size_t capacity) { m_capacity = capacity; Trim(); }
-    std::size_t Capacity() const { return m_capacity; }
-    std::size_t Size() const { return m_map.size(); }
-    void Clear() { m_map.clear(); m_lru.clear(); }
-
-    // The compiled expression, or nullptr with sError set.
-    RegexPtr Get(const std::string& sRegExp, int32_t nSyntaxFlags, std::string& sError)
+    explicit Cache(std::size_t capacity) : m_capacity(capacity)
     {
-        nSyntaxFlags &= REGEXP_SYNTAX_MASK;
-        std::string key(reinterpret_cast<const char*>(&nSyntaxFlags), sizeof(nSyntaxFlags));
-        key += sRegExp;
+    }
+
+    void SetCapacity(std::size_t capacity)
+    {
+        m_capacity = capacity;
+        Trim();
+    }
+
+    std::size_t Size() const
+    {
+        return m_map.size();
+    }
+
+    void Clear()
+    {
+        m_map.clear();
+        m_lru.clear();
+    }
+
+    // The compiled expression, or nullptr with *pError set.
+    RegexPtr Get(const std::string& sRegExp, int32_t nSyntaxFlags, std::string* pError)
+    {
+        nSyntaxFlags &= SyntaxFlag::Mask;
+        std::string key = std::to_string(nSyntaxFlags) + ':' + sRegExp;
 
         if (m_capacity > 0)
         {
@@ -253,14 +274,14 @@ public:
             if (it != m_map.end())
             {
                 m_lru.splice(m_lru.begin(), m_lru, it->second);
-                sError = it->second->error;
+                *pError = it->second->error;
                 return it->second->regex;
             }
         }
 
         Entry entry;
-        entry.regex = Compile(sRegExp, nSyntaxFlags, entry.error);
-        sError = entry.error;
+        entry.regex = Compile(sRegExp, nSyntaxFlags, &entry.error);
+        *pError = entry.error;
         RegexPtr result = entry.regex;
 
         if (m_capacity > 0)
@@ -273,23 +294,20 @@ public:
         return result;
     }
 
-    static RegexPtr Compile(const std::string& sRegExp, int32_t nSyntaxFlags, std::string& sError)
+    static RegexPtr Compile(const std::string& sRegExp, int32_t nSyntaxFlags, std::string* pError)
     {
-        Regex::flag_type flags;
-        ToSyntaxFlags(nSyntaxFlags, flags);
-
         try
         {
-            return std::make_shared<const Regex>(sRegExp, flags);
+            return std::make_shared<const Regex>(sRegExp, ToSyntaxFlags(nSyntaxFlags));
         }
         catch (const boost::regex_error& e)
         {
             const char* text = ErrorText(e.code());
-            sError = text ? text : e.what();
+            *pError = text ? text : e.what();
         }
         catch (const std::exception& e)
         {
-            sError = e.what();
+            *pError = e.what();
         }
         return nullptr;
     }
@@ -329,56 +347,56 @@ inline Groups ToGroups(const Match& m)
 }
 
 // RegExpMatch: the first match anywhere in sValue (a search, not a whole-string match): the match, then each group.
-// Empty when there is no match. false (with sError) on an error.
-inline bool Match(const Regex& re, const std::string& sValue, int32_t nMatchFlags, Groups& result, std::string& sError)
+// Empty when there is no match. false (with *pError set) on an error.
+inline bool Match(const Regex& re, const std::string& sValue, int32_t nMatchFlags, Groups* pResult, std::string* pError)
 {
     try
     {
         boost::smatch m;
-        result.clear();
+        pResult->clear();
         if (boost::regex_search(sValue, m, re, ToMatchFlags(nMatchFlags)))
-            result = ToGroups(m);
+            *pResult = ToGroups(m);
         return true;
     }
     catch (const std::exception& e)
     {
-        sError = e.what();
+        *pError = e.what();
         return false;
     }
 }
 
 // RegExpIterate: every match, each as the match and then each group.
-inline bool Iterate(const Regex& re, const std::string& sValue, int32_t nMatchFlags, std::vector<Groups>& result, std::string& sError)
+inline bool Iterate(const Regex& re, const std::string& sValue, int32_t nMatchFlags, std::vector<Groups>* pResult, std::string* pError)
 {
     try
     {
-        result.clear();
+        pResult->clear();
         boost::sregex_iterator it(sValue.begin(), sValue.end(), re, ToMatchFlags(nMatchFlags)), end;
         for (; it != end; ++it)
-            result.emplace_back(ToGroups(*it));
+            pResult->emplace_back(ToGroups(*it));
         return true;
     }
     catch (const std::exception& e)
     {
-        sError = e.what();
+        *pError = e.what();
         return false;
     }
 }
 
 // RegExpReplace: every match (or the first, with REGEXP_FORMAT_FIRST_ONLY) replaced by sReplacement.
-inline bool Replace(const Regex& re, const std::string& sValue, const std::string& sReplacement, int32_t nMatchFlags, std::string& result, std::string& sError)
+inline bool Replace(const Regex& re, const std::string& sValue, const std::string& sReplacement, int32_t nMatchFlags, std::string* pResult, std::string* pError)
 {
     try
     {
-        result.clear();
-        result.reserve(sValue.size());
-        Formatter fmt{&sReplacement, (nMatchFlags & REGEXP_FORMAT_SED) != 0};
-        boost::regex_replace(std::back_inserter(result), sValue.cbegin(), sValue.cend(), re, fmt, ToMatchFlags(nMatchFlags));
+        pResult->clear();
+        pResult->reserve(sValue.size());
+        Formatter fmt{&sReplacement, (nMatchFlags & MatchFlag::FormatSed) != 0};
+        boost::regex_replace(std::back_inserter(*pResult), sValue.cbegin(), sValue.cend(), re, fmt, ToMatchFlags(nMatchFlags));
         return true;
     }
     catch (const std::exception& e)
     {
-        sError = e.what();
+        *pError = e.what();
         return false;
     }
 }

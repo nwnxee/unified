@@ -33,12 +33,12 @@ NWNX_EXPORT ArgumentStack Match(ArgumentStack&& args)
     const auto nMatchFlags = args.extract<int32_t>();
 
     std::string error;
-    auto re = s_cache.Get(sRegExp, nSyntaxFlags, error);
+    auto re = s_cache.Get(sRegExp, nSyntaxFlags, &error);
     if (!re)
         return JsonResult(json(), error);
 
     FastRegExp::Groups groups;
-    if (!FastRegExp::Match(*re, sValue, nMatchFlags, groups, error))
+    if (!FastRegExp::Match(*re, sValue, nMatchFlags, &groups, &error))
         return JsonResult(json(), error);
 
     return JsonResult(ToJson(groups));
@@ -52,12 +52,12 @@ NWNX_EXPORT ArgumentStack Iterate(ArgumentStack&& args)
     const auto nMatchFlags = args.extract<int32_t>();
 
     std::string error;
-    auto re = s_cache.Get(sRegExp, nSyntaxFlags, error);
+    auto re = s_cache.Get(sRegExp, nSyntaxFlags, &error);
     if (!re)
         return JsonResult(json(), error);
 
     std::vector<FastRegExp::Groups> matches;
-    if (!FastRegExp::Iterate(*re, sValue, nMatchFlags, matches, error))
+    if (!FastRegExp::Iterate(*re, sValue, nMatchFlags, &matches, &error))
         return JsonResult(json(), error);
 
     json array = json::array();
@@ -76,8 +76,8 @@ NWNX_EXPORT ArgumentStack Replace(ArgumentStack&& args)
 
     // As RegExpReplace: "" on an error.
     std::string error, result;
-    auto re = s_cache.Get(sRegExp, nSyntaxFlags, error);
-    if (!re || !FastRegExp::Replace(*re, sValue, sReplacement, nMatchFlags, result, error))
+    auto re = s_cache.Get(sRegExp, nSyntaxFlags, &error);
+    if (!re || !FastRegExp::Replace(*re, sValue, sReplacement, nMatchFlags, &result, &error))
     {
         LOG_DEBUG("Replace: %s (expression: %s)", error, sRegExp);
         return std::string();
@@ -94,7 +94,7 @@ NWNX_EXPORT ArgumentStack ClearCache(ArgumentStack&&)
 NWNX_EXPORT ArgumentStack SetCacheSize(ArgumentStack&& args)
 {
     const auto nSize = args.extract<int32_t>();
-      ASSERT_OR_THROW(nSize >= 0);
+    ASSERT_OR_THROW(nSize >= 0);
     s_cache.SetCapacity(static_cast<std::size_t>(nSize));
     return {};
 }
