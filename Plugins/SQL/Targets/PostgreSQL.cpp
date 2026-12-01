@@ -276,18 +276,21 @@ std::optional<ResultSet> PostgreSQL::ExecuteQuery()
 // Parameters are just passed as strings.  PgSQL figures out what it's supposed to be and casts if necessary.
 void PostgreSQL::PrepareInt(int32_t position, int32_t value)
 {
+    ASSERT_OR_THROW(position >= 0);
     LOG_DEBUG("Assigning position %d to value '%d'", position, value);
     m_params[position] = std::to_string(value);
     m_formats[position] = 0;
 }
 void PostgreSQL::PrepareFloat(int32_t position, float value)
 {
+    ASSERT_OR_THROW(position >= 0);
     LOG_DEBUG("Assigning position %d to value '%f'", position, value);
     m_params[position] = std::to_string(value);
     m_formats[position] = 0;
 }
 void PostgreSQL::PrepareString(int32_t position, const std::string& value)
 {
+    ASSERT_OR_THROW(position >= 0);
     LOG_DEBUG("Assigning position %d to value '%s'", position, value);
     m_params[position] = value;
     m_formats[position] = 0;
@@ -295,6 +298,7 @@ void PostgreSQL::PrepareString(int32_t position, const std::string& value)
 
 void PostgreSQL::PrepareBinary(int32_t position, const std::vector<uint8_t> &value)
 {
+    ASSERT_OR_THROW(position >= 0);
     LOG_DEBUG("Assigning position %d to value '%s'", position, value.data());
     m_params[position] = std::string(value.begin(), value.end());
     m_lengths[position] = value.size();
@@ -302,6 +306,7 @@ void PostgreSQL::PrepareBinary(int32_t position, const std::vector<uint8_t> &val
 }
 void PostgreSQL::PrepareNULL(int32_t position)
 {
+    ASSERT_OR_THROW(position >= 0);
     LOG_DEBUG("Assigning position %d to value NULL", position);
     m_params[position] = std::nullopt;
     m_formats[position] = 0;
