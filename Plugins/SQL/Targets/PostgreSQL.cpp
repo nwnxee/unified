@@ -55,12 +55,19 @@ void PostgreSQL::Connect()
 
     connectString += " " + pass;
 
+    // A reconnect replaces the old connection.
+    PQfinish(m_conn);
+
     // Connect attempt
     m_conn = PQconnectdb(connectString.c_str());
 
     if (PQstatus(m_conn) != CONNECTION_OK)
     {
-        throw std::runtime_error("Error connecting to Postgres DB");
+        // A failed attempt still returns a connection object, which holds the reason.
+        const std::string error = m_conn ? PQerrorMessage(m_conn) : "out of memory";
+        PQfinish(m_conn);
+        m_conn = nullptr;
+        throw std::runtime_error("Error connecting to Postgres DB: " + error);
     }
 
     s_nextQueryBinaryResults = false;
@@ -70,8 +77,11 @@ void PostgreSQL::Connect()
         LOG_INFO("Connection character set is '%s'", *charset);
         if (PQsetClientEncoding(m_conn, charset->c_str()) != 0)
         {
-            throw std::runtime_error(std::string("unable to set connection character set: ") +
-                PQerrorMessage(m_conn));
+            // Don't keep a connection that has the wrong encoding.
+            const std::string error = PQerrorMessage(m_conn);
+            PQfinish(m_conn);
+            m_conn = nullptr;
+            throw std::runtime_error("unable to set connection character set: " + error);
         }
     }
 }
