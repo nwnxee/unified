@@ -4,7 +4,7 @@
 #include <poll.h>
 #include <iostream>
 #include <cstdlib>
-#include <regex>
+#include <memory>
 
 #include "PostgreSQL.hpp"
 using namespace NWNXLib;
@@ -119,31 +119,11 @@ bool PostgreSQL::PrepareQuery(const Query& query)
 
     m_affectedRows = -1;
 
-    /*
-     * Determine the number of parameters in the query.
-     *
-     * Note this is kind of a hack.  Postgres doesn't support a "get number of bind parameters"
-     * function like MySQL does, so we're counting the things in the query that, to the parser
-     * should also look like bind parameters:  non-escaped dollar digit combinations.
-     * */
-    std::regex words_regex("[^\\\\]\\$\\d+");
-    auto words_begin = std::sregex_iterator(
-        query.begin(), query.end(), words_regex);
-    auto words_end = std::sregex_iterator();
-
-    m_paramCount = std::distance(words_begin, words_end);
-
-    LOG_DEBUG("Detected %d parameters.", m_paramCount);
-
-    m_params.resize(m_paramCount);
-    m_formats.resize(m_paramCount);
-    m_lengths.resize(m_paramCount);
-
     PGresult *res = PQprepare(m_conn,      // connection
                         "",                // statement name, blank in this case.
                         query.c_str(),     // query string
-                        m_paramCount,      // param count
-                        NULL);             // param types (can be null to infer)
+                        0,                 // number of parameter types given below
+                        nullptr);          // param types (null: the server infers them)
 
     if (res == nullptr)
     {
@@ -164,6 +144,28 @@ bool PostgreSQL::PrepareQuery(const Query& query)
     }
 
     PQclear(res);
+
+    // Ask the server how many parameters the statement takes. Counting "$n" in the query text
+    // gets it wrong when a parameter is used twice or "$1" appears inside a string.
+    res = PQdescribePrepared(m_conn, "");
+
+    if (res == nullptr || PQresultStatus(res) != PGRES_COMMAND_OK)
+    {
+        m_lastError.assign(res ? PQresultErrorMessage(res) : PQerrorMessage(m_conn));
+        PQclear(res);
+        LOG_WARNING("Query '%s' could not be described: '%s'", query, m_lastError);
+        return false;
+    }
+
+    m_paramCount = PQnparams(res);
+    PQclear(res);
+
+    LOG_DEBUG("Detected %d parameters.", m_paramCount);
+
+    m_params.resize(m_paramCount);
+    m_formats.resize(m_paramCount);
+    m_lengths.resize(m_paramCount);
+
     return true;
 }
 
