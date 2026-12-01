@@ -67,15 +67,11 @@ void PostgreSQL::Connect()
     if (auto charset = Config::Get<std::string>("CHARACTER_SET"))
     {
         LOG_INFO("Connection character set is '%s'", *charset);
-        const std::string query = "SET CLIENT_ENCODING TO '" + *charset + "';";
-        PGresult* ret = PQexec(m_conn, query.c_str());
-        SCOPEGUARD(PQclear(ret));
-        if (PQresultStatus(ret) != PGRES_COMMAND_OK)
+        if (PQsetClientEncoding(m_conn, charset->c_str()) != 0)
         {
             throw std::runtime_error(std::string("unable to set connection character set: ") +
                 PQerrorMessage(m_conn));
         }
-
     }
 }
 
