@@ -44,7 +44,7 @@ void PostgreSQL::Connect()
     {
         LOG_DEBUG("DB set to %s", (*DB));
     }
-    const std::string db   = DB ? "dbname=" + (*DB) : nullptr;
+    const std::string db   = DB ? "dbname=" + (*DB) : std::string();
 
     const std::string port = "port=" + Config::Get<std::string>("PORT", "5432");
 
