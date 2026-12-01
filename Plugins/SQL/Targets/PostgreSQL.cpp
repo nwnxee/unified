@@ -154,34 +154,37 @@ std::optional<ResultSet> PostgreSQL::ExecuteQuery()
 
     m_affectedRows = -1;
 
-    char** paramValues = nullptr;
+    // libpq wants one C string per parameter, or null for SQL NULL. Text parameters point straight at m_params.
+    std::vector<const char*> paramValues(m_params.size(), nullptr);
 
-    // convert the m_params vector into a char ** required by Postgres.
+    // Escaped bytea values come from libpq's allocator; they are owned here until the query has run.
+    std::vector<std::unique_ptr<unsigned char, void(*)(void*)>> escapedValues;
+
     if (m_paramCount > 0)
     {
         LOG_DEBUG("Preparing query with %d parameters", m_paramCount);
-        paramValues = new char*[m_params.size()];
 
-        const unsigned int sz = m_params.size();
-        for (unsigned int i=0; i<sz; i++)
+        for (size_t i = 0; i < m_params.size(); i++)
         {
-            if (m_params[i])
+            if (!m_params[i])
+                continue;
+
+            if (m_formats[i] == 1)
             {
-                if (m_formats[i] == 1)
+                size_t toLen;
+                unsigned char* escaped = PQescapeByteaConn(m_conn,
+                    (const unsigned char*) m_params[i]->c_str(), m_params[i]->size(), &toLen);
+                if (escaped == nullptr)
                 {
-                    size_t toLen;
-                    paramValues[i] = (char*) PQescapeByteaConn(m_conn,
-                        (const unsigned char*) m_params[i]->c_str(), m_params[i]->size(), &toLen);
+                    m_lastError.assign(PQerrorMessage(m_conn));
+                    return std::optional<ResultSet>();
                 }
-                else
-                {
-                    paramValues[i] = new char[m_params[i]->size()+1];
-                    strcpy(paramValues[i], m_params[i]->c_str());
-                }
+                escapedValues.emplace_back(escaped, PQfreemem);
+                paramValues[i] = (const char*) escaped;
             }
             else
             {
-                paramValues[i] = nullptr;
+                paramValues[i] = m_params[i]->c_str();
             }
         }
     }
@@ -190,22 +193,12 @@ std::optional<ResultSet> PostgreSQL::ExecuteQuery()
         m_conn,                                 // connection
         "",                                     // statement name (same as in the prepare above)
         m_paramCount,                           // m_paramCount from previous
-        paramValues,                            // param data (can be null)
+        paramValues.data(),                     // param data
         // NB: Both of these are null; all data passed in is text mode.
         //     bytea data gets escaped automatically by setting m_format[i] in PrepareBinary().
-        NULL,                                   // param lengths - only for binary data
-        NULL,                                   // param formats - server will infer text
+        nullptr,                                // param lengths - only for binary data
+        nullptr,                                // param formats - server will infer text
         0);                                     // result format, 0=text, 1=binary
-
-    // done with parameters.
-    if (paramValues != nullptr)
-    {
-        for (unsigned i = 0; i < m_params.size(); i++)
-        {
-            delete [] paramValues[i];
-        }
-        delete [] paramValues;
-    }
 
     // Rows returned - collect and pass on
     if (PQresultStatus(res) == PGRES_TUPLES_OK)
