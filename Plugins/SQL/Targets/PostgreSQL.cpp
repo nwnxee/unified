@@ -239,7 +239,16 @@ std::optional<ResultSet> PostgreSQL::ExecuteQuery()
                 if (j == 0 && s_nextQueryBinaryResults)
                 {
                     LOG_DEBUG("Forcefully unescaping query result column %d.", j);
-                    ptr = PQunescapeBytea(ptr, &ptrLen);
+                    size_t unescapedLen = 0;
+                    unsigned char* unescaped = PQunescapeBytea(ptr, &unescapedLen);
+                    if (unescaped != nullptr)
+                    {
+                        // The row keeps its own copy; the unescaped buffer is libpq's to free.
+                        row.emplace_back(Result((char*) unescaped, unescapedLen));
+                        PQfreemem(unescaped);
+                        continue;
+                    }
+                    LOG_WARNING("Could not unescape query result column %d; returning it as text.", j);
                 }
 
                 row.emplace_back(Result((char*) ptr, ptrLen));
