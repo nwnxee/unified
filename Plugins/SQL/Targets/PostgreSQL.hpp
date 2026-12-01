@@ -28,7 +28,7 @@ public:
     virtual void DestroyPreparedQuery() override;
 
 private:
-    PGconn *m_conn;
+    PGconn *m_conn = nullptr;
     int m_affectedRows = -1;
     size_t m_paramCount = 0;
     std::vector<std::optional<std::string>> m_params;
