@@ -35,7 +35,6 @@ private:
     std::vector<int> m_lengths;
     std::vector<int> m_formats;
     std::string m_lastError;
-    std::string m_connectString;
 };
 
 }

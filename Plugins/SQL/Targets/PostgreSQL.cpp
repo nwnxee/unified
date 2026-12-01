@@ -1,6 +1,7 @@
 #if defined(NWNX_SQL_POSTGRESQL_SUPPORT)
 
 #include "nwnx.hpp"
+#include <poll.h>
 #include <iostream>
 #include <cstdlib>
 #include <regex>
@@ -47,15 +48,15 @@ void PostgreSQL::Connect()
 
     const std::string port = "port=" + Config::Get<std::string>("PORT", "5432");
 
-    // Build the m_connection string - this is used later in the PQping (PQping doesn't need the password).
-    m_connectString = host + " " + port + " " + db + " " + user + " " + sslmode;
+    // Build the connection string. It is logged before the password is added.
+    std::string connectString = host + " " + port + " " + db + " " + user + " " + sslmode;
 
-    LOG_INFO("Connect String:  %s", m_connectString);
+    LOG_INFO("Connect String:  %s", connectString);
 
-    m_connectString += " " + pass;
+    connectString += " " + pass;
 
     // Connect attempt
-    m_conn = PQconnectdb(m_connectString.c_str());
+    m_conn = PQconnectdb(connectString.c_str());
 
     if (PQstatus(m_conn) != CONNECTION_OK)
     {
@@ -78,19 +79,26 @@ void PostgreSQL::Connect()
 bool PostgreSQL::IsConnected()
 {
     /*
-     * Executing a query between a unmamed prepare and execute apparently resets the
-     * unnamed query.  Using a named query forces you to execute a DEALLOCATE after you're
-     * done or old queries will pile up forever.
-     *
-     * PQping is simpler, but probably less robust.  It does actively ping the server, though.
+     * This must not run a query: one between an unnamed prepare and its execute resets the
+     * unnamed statement. So look at the connection itself. Between queries the socket is only
+     * readable when the server has sent something on its own: a notice, or its goodbye when it
+     * closes the connection (a restart, an idle timeout, pg_terminate_backend). Read while there
+     * is something to read; PQconsumeInput() fails once it reaches the close. Nothing here waits.
      */
-    bool bConnected = true;
+    bool bConnected = m_conn != nullptr && PQstatus(m_conn) == CONNECTION_OK;
 
-    PGPing ping = PQping(m_connectString.c_str());
-    if (ping != PQPING_OK)
+    while (bConnected)
+    {
+        pollfd pfd = { PQsocket(m_conn), POLLIN, 0 };
+        if (poll(&pfd, 1, 0) <= 0)
+            break;
+
+        bConnected = PQconsumeInput(m_conn) != 0 && PQstatus(m_conn) == CONNECTION_OK;
+    }
+
+    if (!bConnected)
     {
         LOG_WARNING("Disconnected state identified.");
-        bConnected = false;
     }
     return bConnected;
 }
