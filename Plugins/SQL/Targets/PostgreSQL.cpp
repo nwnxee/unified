@@ -250,9 +250,16 @@ std::optional<ResultSet> PostgreSQL::ExecuteQuery()
 
     // Else.. something unexpected happened.
 
+    // There is no result (or no primary message in it) when the command could not be sent,
+    // for example on a lost connection. The connection has the message then.
     const char* error = PQresultErrorField(res, PG_DIAG_MESSAGE_PRIMARY);
 
-    if (*error == '\0')
+    if (error == nullptr || *error == '\0')
+    {
+        error = PQerrorMessage(m_conn);
+    }
+
+    if (error == nullptr || *error == '\0')
     {
         // No valid error.
         error = "Undefined/unknown";
