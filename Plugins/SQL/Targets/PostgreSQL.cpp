@@ -127,16 +127,20 @@ bool PostgreSQL::PrepareQuery(const Query& query)
                         m_paramCount,      // param count
                         NULL);             // param types (can be null to infer)
 
-    if (res == NULL)
+    if (res == nullptr)
     {
-        LOG_WARNING("Possible out of memory condition on DB server.");
+        // No result at all: out of memory, or the command could not be sent (connection lost).
+        m_lastError.assign(PQerrorMessage(m_conn));
+        LOG_WARNING("Query '%s' could not be prepared: '%s'", query, m_lastError);
         return false;
     }
 
     if (PQresultStatus(res) != PGRES_COMMAND_OK)
     {
+        // The message belongs to the result, so copy it before the result is cleared.
+        m_lastError.assign(PQresultErrorMessage(res));
         PQclear(res);
-        LOG_WARNING("Query '%s' failed due to error '%s'", query, PQresultErrorMessage(res));
+        LOG_WARNING("Query '%s' failed due to error '%s'", query, m_lastError);
 
         return false;
     }
