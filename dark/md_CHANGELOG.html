@@ -131,6 +131,7 @@ Added</h2>
 <li>Profiler: added <code>NWNX_PROFILER_ENABLE_PATHING_OUTCOMES</code> to count how path requests end per area (<code>PathingOutcome</code>), with optional logging of slow and failed path requests.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_TRIGGER_POINT_TEST</code> to fix the point-in-trigger test giving the wrong answer for points straight south of a trigger corner.</li>
 <li>SQL: Added <code>NWNX_SQL_QUERY_METRICS_ID_AS_FIELD</code> to send the query ID of <code>NWNX_SQL_QUERY_METRICS</code> as a field instead of a tag, so a long running server doesn't hit InfluxDB's <code>max-values-per-tag</code> limit.</li>
+<li>Optimizations: added <code>NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG</code> to keep the tag lookup table in a hash map, which makes <code>GetObjectByTag()</code> and adding or removing tagged objects faster on modules with many objects.</li>
 </ul>
 <h4><a class="anchor" id="autotoc_md12"></a>
 New Plugins</h4>
@@ -1768,7 +1769,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Fri Nov 27 2026 02:03:29 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 2 2026 04:42:11 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
