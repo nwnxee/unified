@@ -55,6 +55,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Encounter: SetNumberOfCreaturesInEncounterList()
 - Encounter: Set{Min|Max}NumSpawned()
 - Item: RefreshInventoryWindow(), RefreshWieldedItems()
+- Creature: SetItemVisibleWhileCasting()
 
 ### Changed
 - Creature: added a `bypass` parameter to `LevelUp()` to skip class prerequisites, alignment restrictions or all class requirements.
