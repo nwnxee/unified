@@ -2305,7 +2305,7 @@ Broadcast Safe Projectile Events</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>This event fires for all projectiles. It's recommended to use ID whitelists with this event. You can whitelist the event by the projectile type, spell id, or both: <div class="fragment"><div class="line"><a class="code" href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a>(<span class="stringliteral">&quot;NWNX_ON_BROADCAST_SAFE_PROJECTILE_TYPE&quot;</span>, NWNX_EVENTS_BROADCAST_SAFE_PROJECTILE_TYPE_*);</div>
 <div class="line"><a class="code" href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a>(<span class="stringliteral">&quot;NWNX_ON_BROADCAST_SAFE_PROJECTILE_SPELL&quot;</span>, SPELL_*);</div>
-<div class="ttc" id="agroup__events_html_ga7651182dbfadf41dd9007355dbadd769"><div class="ttname"><a href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a></div><div class="ttdeci">void NWNX_Events_AddIDToWhitelist(string sEvent, int nID)</div><div class="ttdoc">Add nID to the whitelist of sEvent.</div><div class="ttdef"><b>Definition:</b> <a href="nwnx__events_8nss_source.html#l02568">nwnx_events.nss:2568</a></div></div>
+<div class="ttc" id="agroup__events_html_ga7651182dbfadf41dd9007355dbadd769"><div class="ttname"><a href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a></div><div class="ttdeci">void NWNX_Events_AddIDToWhitelist(string sEvent, int nID)</div><div class="ttdoc">Add nID to the whitelist of sEvent.</div><div class="ttdef"><b>Definition:</b> <a href="nwnx__events_8nss_source.html#l02623">nwnx_events.nss:2623</a></div></div>
 </div><!-- fragment --> <code>TARGET_OBJECT_ID</code> will be <code>OBJECT_INVALID</code> if the projectile is cast at a location <hr  />
  </dd></dl>
 <h2><a class="anchor" id="autotoc_md432"></a>
@@ -2447,6 +2447,75 @@ Creature Jump To Object Events</h2>
 </table>
 <hr  />
  <h2><a class="anchor" id="autotoc_md440"></a>
+Death Attack Events</h2>
+<ul>
+<li>NWNX_ON_DEATH_ATTACK_BEFORE</li>
+<li>NWNX_ON_DEATH_ATTACK_AFTER</li>
+</ul>
+<p><code>OBJECT_SELF</code> = The creature making the death attack.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Event Data Tag   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Notes    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">TARGET_OBJECT_ID   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">The creature saving against paralysis. Convert to object with StringToObject()    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DC   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">The Fortitude save DC. In _AFTER, the DC that was rolled against.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SAVE_RESULT   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">0 failed, 1 succeeded, 2 immune; -1 if the BEFORE event was skipped. Only in _AFTER.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">BEFORE_SKIPPED   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE/FALSE, only in _AFTER events   </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd>Fires when the game is about to roll the target's save: the first attack of the round, a death attack hit, and a target that isn't in combat yet. </dd>
+<dd>
+To change the DC, call <a class="el" href="group__events.html#gae28a9b2f668f2efae2335efc748dca14">NWNX_Events_SetEventResult()</a> with the new DC in the BEFORE event. </dd>
+<dd>
+Skipping the BEFORE event rolls no save and applies no paralysis. <hr  />
+ </dd></dl>
+<h2><a class="anchor" id="autotoc_md441"></a>
+Defensive Roll Events</h2>
+<ul>
+<li>NWNX_ON_DEFENSIVE_ROLL_BEFORE</li>
+<li>NWNX_ON_DEFENSIVE_ROLL_AFTER</li>
+</ul>
+<p><code>OBJECT_SELF</code> = The creature using Defensive Roll.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Event Data Tag   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Notes    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ATTACKER_OBJECT_ID   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">The creature that dealt the damage. Convert to object with StringToObject()    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DC   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">The Reflex save DC, which the game sets to the damage dealt. In _AFTER, the DC that was rolled against.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">SAVE_RESULT   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">0 failed, 1 succeeded (damage halved), 2 immune; -1 if the BEFORE event was skipped. Only in _AFTER.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">BEFORE_SKIPPED   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE/FALSE, only in _AFTER events   </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd>Fires when a hit would drop the creature below 1 hit point, it isn't flat-footed and it has a use left. </dd>
+<dd>
+To change the DC, call <a class="el" href="group__events.html#gae28a9b2f668f2efae2335efc748dca14">NWNX_Events_SetEventResult()</a> with the new DC in the BEFORE event. </dd>
+<dd>
+Skipping the BEFORE event rolls no save, deals full damage and spends no use. <hr  />
+ </dd></dl>
+<h2><a class="anchor" id="autotoc_md442"></a>
+Epic Dodge Events</h2>
+<ul>
+<li>NWNX_ON_EPIC_DODGE_BEFORE</li>
+<li>NWNX_ON_EPIC_DODGE_AFTER</li>
+</ul>
+<p><code>OBJECT_SELF</code> = The creature dodging.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Event Data Tag   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Notes    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ATTACKER_OBJECT_ID   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">The creature whose hit is being dodged. Convert to object with StringToObject()    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">BEFORE_SKIPPED   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE/FALSE, only in _AFTER events   </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd>Fires on the first damaging hit each round that Epic Dodge is about to turn into a miss. </dd>
+<dd>
+Skipping the BEFORE event lets the hit land; the dodge stays available for a later hit this round. <hr  />
+ </dd></dl>
+<h2><a class="anchor" id="autotoc_md443"></a>
 Item Property Effect Apply/Remove Events</h2>
 <ul>
 <li>NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_BEFORE</li>
@@ -2490,7 +2559,7 @@ See the NWNX_Events README.md for an example script!</dd>
 The whitelist is enabled by default for these events, to whitelist a particular itemproperty, do the following: <div class="fragment"><div class="line"><a class="code" href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a>(<span class="stringliteral">&quot;NWNX_ON_ITEMPROPERTY_EFFECT&quot;</span>, ITEM_PROPERTY_*);</div>
 </div><!-- fragment --> <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md441"></a>
+<h2><a class="anchor" id="autotoc_md444"></a>
 Ability Change Events</h2>
 <ul>
 <li>NWNX_ON_ABILITY_CHANGE_BEFORE</li>
@@ -2510,7 +2579,7 @@ Ability Change Events</h2>
 <dl class="section note"><dt>Note</dt><dd>The event only fires for players. It might fire a few times during (before) client enter when all the items are equipped and one or more of them have a bonus to abilities. To detect and possibly skip events happening before client enter one can use <code>GetIsObjectValid(GetArea(OBJECT_SELF))</code>.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>The nwscript function GetAbilityModifier() will return the <b>old</b> modifier when used in this event. Use the MOD event data to get the new value. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md442"></a>
+<h2><a class="anchor" id="autotoc_md445"></a>
 Encumbrance Change Events</h2>
 <ul>
 <li>NWNX_ON_ENCUMBRANCE_CHANGE_AFTER</li>
@@ -3223,6 +3292,18 @@ Encumbrance Change Events</h2>
 <tr class="separator:ga85c1e7f300a5ebf6ee8d7d1925025b78"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga26e88be5bb05502a6025ab51c5ce0218"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga26e88be5bb05502a6025ab51c5ce0218">NWNX_ON_CREATURE_JUMP_TO_OBJECT_AFTER</a> = &quot;NWNX_ON_CREATURE_JUMP_TO_OBJECT_AFTER&quot;</td></tr>
 <tr class="separator:ga26e88be5bb05502a6025ab51c5ce0218"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf837a37a6d028e0e34cbee13840a4202"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#gaf837a37a6d028e0e34cbee13840a4202">NWNX_ON_DEATH_ATTACK_BEFORE</a> = &quot;NWNX_ON_DEATH_ATTACK_BEFORE&quot;</td></tr>
+<tr class="separator:gaf837a37a6d028e0e34cbee13840a4202"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga19094c03846111ce779861e24ff59121"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga19094c03846111ce779861e24ff59121">NWNX_ON_DEATH_ATTACK_AFTER</a> = &quot;NWNX_ON_DEATH_ATTACK_AFTER&quot;</td></tr>
+<tr class="separator:ga19094c03846111ce779861e24ff59121"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga72cb7181d237b70133e845ea0ca11d5e"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga72cb7181d237b70133e845ea0ca11d5e">NWNX_ON_DEFENSIVE_ROLL_BEFORE</a> = &quot;NWNX_ON_DEFENSIVE_ROLL_BEFORE&quot;</td></tr>
+<tr class="separator:ga72cb7181d237b70133e845ea0ca11d5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3cd0cf3f35c8afcc7259172844549070"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga3cd0cf3f35c8afcc7259172844549070">NWNX_ON_DEFENSIVE_ROLL_AFTER</a> = &quot;NWNX_ON_DEFENSIVE_ROLL_AFTER&quot;</td></tr>
+<tr class="separator:ga3cd0cf3f35c8afcc7259172844549070"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaacd894facfd9c7caac5367c1bbaa81f9"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#gaacd894facfd9c7caac5367c1bbaa81f9">NWNX_ON_EPIC_DODGE_BEFORE</a> = &quot;NWNX_ON_EPIC_DODGE_BEFORE&quot;</td></tr>
+<tr class="separator:gaacd894facfd9c7caac5367c1bbaa81f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab9c888944a9b35cc7b4de3934acdcb44"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#gab9c888944a9b35cc7b4de3934acdcb44">NWNX_ON_EPIC_DODGE_AFTER</a> = &quot;NWNX_ON_EPIC_DODGE_AFTER&quot;</td></tr>
+<tr class="separator:gab9c888944a9b35cc7b4de3934acdcb44"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga716efb52a7477fa144fb64a7ffbc63d7"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga716efb52a7477fa144fb64a7ffbc63d7">NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_BEFORE</a> = &quot;NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_BEFORE&quot;</td></tr>
 <tr class="separator:ga716efb52a7477fa144fb64a7ffbc63d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9675bc1d78ca0af42ad16c52b6ea63c0"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga9675bc1d78ca0af42ad16c52b6ea63c0">NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_AFTER</a> = &quot;NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_AFTER&quot;</td></tr>
@@ -3341,7 +3422,7 @@ Encumbrance Change Events</h2>
 			<ul>
 				<li class="navelem"><a class="el" href="dir_0b4eaef40a1fe20bedafe9e8e719ce66.html">Plugins</a></li><li class="navelem"><a class="el" href="dir_423adc3517f1d20a5f719b24142510ea.html">Events</a></li><li class="navelem"><a class="el" href="dir_d438fff93ba50245bdf84b5bdfe210e0.html">NWScript</a></li><li class="navelem"><a class="el" href="nwnx__events_8nss.html">nwnx_events.nss</a></li>
 				<li class="footer">
-					Generated on Wed Dec 2 2026 04:42:09 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 2 2026 04:42:34 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="dark/">Dark version</a>
 				</li>

@@ -165,6 +165,7 @@ Changed</h2>
 <li>Creature: added a <code>bypass</code> parameter to <code>LevelUp()</code> to skip class prerequisites, alignment restrictions or all class requirements.</li>
 <li>Damage: Added bRangedAttack to the <a class="el" href="structNWNX__Damage__AttackEventData.html" title="Attack Event Data.">NWNX_Damage_AttackEventData</a> struct.</li>
 <li>Events: Added ID to the NWNX_ON_ITEMPROPERTY_EFFECT_* events data.</li>
+<li>Events: Added events <code>NWNX_ON_DEATH_ATTACK_{BEFORE|AFTER}</code>, <code>NWNX_ON_DEFENSIVE_ROLL_{BEFORE|AFTER}</code> and <code>NWNX_ON_EPIC_DODGE_{BEFORE|AFTER}</code>, which let scripts change the Death Attack and Defensive Roll save DCs or skip any of the three.</li>
 <li>Utils: Change LOG_INFO to LOG_DEBUG for console commands.</li>
 <li>Admin: Player/DM password functions no longer print the passwords to the log.</li>
 <li>SQL: Database passwords are no longer printed to the log when connecting.</li>
@@ -1769,7 +1770,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Wed Dec 2 2026 04:42:10 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 2 2026 04:42:34 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="dark/">Dark version</a>
 				</li>
