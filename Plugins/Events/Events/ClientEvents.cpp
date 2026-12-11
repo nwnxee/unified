@@ -9,6 +9,9 @@
 #include "API/CNetLayerPlayerInfo.hpp"
 #include "API/CNWSModule.hpp"
 
+#include <algorithm>
+#include <cctype>
+
 namespace Events {
 
 using namespace NWNXLib;
@@ -234,29 +237,37 @@ int32_t HandlePlayerToServerDeviceHook(CNWSMessage *pMessage, CNWSPlayer *pPlaye
     if (nMinor != Constants::MessageDeviceMinor::AdvertiseProperty)
         return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
 
-    int32_t offset = 0;
-    const auto property = Utils::PeekMessage<std::string>(pMessage, offset);
-    offset += 4 + property.length();
+    if (!pPlayer->GetGameObject())// Initial set happens on connect so no valid player character yet
+        return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
+
+    auto property = Utils::PeekMessageString(pMessage, 0);
+    if (!property || property->empty())
+        return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
+
+    const int32_t offset = 4 + property->length();
+    if (!Utils::MessageHasBytes(pMessage, offset, 8))
+        return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
+
     const auto type = Utils::PeekMessage<int32_t>(pMessage, offset);
-    offset += 4;
-    const auto newValue = Utils::PeekMessage<int32_t>(pMessage, offset);
+    const auto newValue = Utils::PeekMessage<int32_t>(pMessage, offset + 4);
 
     if (type != 1)// Only 1 type supported so far
         return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
 
-    int32_t oldValue = pPlayer->m_device_properties[property];
+    // The game stores the name lowercased.
+    std::transform(property->begin(), property->end(), property->begin(), [](unsigned char c) { return std::tolower(c); });
 
-    if (!pPlayer->GetGameObject())// Initial set happens on connect so no valid player character yet
-        return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
+    const auto it = pPlayer->m_device_properties.find(*property);
+    const int32_t oldValue = it != pPlayer->m_device_properties.end() ? it->second : 0;
 
-    PushEventData("PROPERTY", property);
+    PushEventData("PROPERTY", *property);
     PushEventData("OLD_VALUE", std::to_string(oldValue));
     PushEventData("NEW_VALUE", std::to_string(newValue));
     SignalEvent("NWNX_ON_CLIENT_SET_DEVICE_PROPERTY_BEFORE", pPlayer->m_oidNWSObject);
 
     auto retVal = s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
 
-    PushEventData("PROPERTY", property);
+    PushEventData("PROPERTY", *property);
     PushEventData("OLD_VALUE", std::to_string(oldValue));
     PushEventData("NEW_VALUE", std::to_string(newValue));
     SignalEvent("NWNX_ON_CLIENT_SET_DEVICE_PROPERTY_AFTER", pPlayer->m_oidNWSObject);
