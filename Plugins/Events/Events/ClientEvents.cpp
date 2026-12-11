@@ -244,10 +244,8 @@ int32_t HandlePlayerToServerDeviceHook(CNWSMessage *pMessage, CNWSPlayer *pPlaye
     if (!property || property->empty())
         return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
 
+    // Missing ints read as 0, as the game reads them.
     const int32_t offset = 4 + property->length();
-    if (!Utils::MessageHasBytes(pMessage, offset, 8))
-        return s_HandlePlayerToServerDeviceHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
-
     const auto type = Utils::PeekMessage<int32_t>(pMessage, offset);
     const auto newValue = Utils::PeekMessage<int32_t>(pMessage, offset + 4);
 
