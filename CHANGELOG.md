@@ -34,10 +34,12 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Optimizations: added `NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG` to keep the tag lookup table in a hash map, which makes `GetObjectByTag()` and adding or removing tagged objects faster on modules with many objects.
 
 ##### New Plugins
+- Chess: Chess games in plugin memory (legal moves, check, mate, the draw rules, FEN and PGN, using the vendored header-only chess-library) and engine moves from a user-installed Stockfish, computed on a worker thread and delivered by polling or the `NWNX_ON_CHESS_BESTMOVE` event.
 - Watchcat: Improved hang detection. When the main loop stalls, Watchcat repeatedly samples the main thread’s callstack, aggregates the most frequent stacks, and logs them to pinpoint the cause. Stalls that never recover force a fatal shutdown. Do not run alongside the Watchdog: They really don't get along.
 - ItemAppearance: Lists the appearances an item can take, with blacklist and sync rules, and gets the next, previous or a random one for simple items and weapons.
 
 ##### New NWScript Functions
+- Chess: NewGame(), EndGame(), MakeMove(), GetLegalMoves(), GetMoves(), GetFEN(), GetPGN(), GetStatus(), GetSideToMove(), GetPieceAt(), RequestBestMove(), GetBestMoveResult(), GetBestMoveState()
 - Player: GetOpenStore()
 - Player: ReloadResources()
 - Player: GetControllingPlayer()
