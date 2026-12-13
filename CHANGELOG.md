@@ -68,6 +68,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - HTTPClient: Enable three custom fields to pass to response.
 - Core: per-object storage lookups (`nwnxGet`) no longer copy the whole map, or create storage for objects that have none, on every call; this speeds up the Appearance and Player per-object update hooks.
 - Race: the effect-apply hook no longer adds a child-race map entry for every new effect parameter or copies the child list, and does nothing when no child races are set.
+- ItemAppearance: `GetRandomWeaponAppearance()` caches each item class's choice lists, and returns -1 at once for an item class whose rules allow no weapon instead of searching for one on every call.
 
 ### Deprecated
 - N/A

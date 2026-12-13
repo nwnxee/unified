@@ -16,6 +16,7 @@
 #include <climits>
 #include <cstdint>
 #include <iterator>
+#include <map>
 #include <optional>
 #include <random>
 #include <set>
@@ -39,7 +40,7 @@ enum ModelType : uint8_t
 
 constexpr int32_t NUM_PARTS = 3;
 constexpr int32_t RANDOM_WEAPON_TRIES = 1000;
-constexpr int64_t MAX_WEAPON_SEARCH = 5000000; // appearances tried when the random tries fail
+constexpr int64_t MAX_WEAPON_SEARCH = 50000; // appearances tried when the random tries fail
 
 // Inclusive value ranges. Empty means any value.
 using Ranges = std::vector<std::pair<int32_t, int32_t>>;
@@ -66,6 +67,23 @@ struct Appearances
 // Both keyed by the lowercase baseitems.2da ItemClass, like the icon and model names.
 std::unordered_map<std::string, Appearances> s_appearances;
 std::unordered_map<std::string, Rules> s_rules;
+
+// Sorted values with the [first, last) range of each model, so a pick needs no temporary lists.
+struct Choices
+{
+    std::vector<int32_t> values;
+    std::vector<std::pair<uint32_t, uint32_t>> models;
+};
+
+// Built on first use after the appearances or the item class's rules change.
+struct WeaponCache
+{
+    Choices bottoms;
+    std::array<Choices, NUM_PARTS> unsynced;                                  // middle and top for an unsynced bottom
+    std::unordered_map<int32_t, std::array<Choices, NUM_PARTS>> synced;     // by synced bottom model
+    std::vector<int32_t> allowedBottoms; // sorted bottom values that have at least one allowed weapon
+};
+std::unordered_map<std::string, WeaponCache> s_weaponCache;
 std::mt19937 s_rng{std::random_device{}()};
 
 std::string ToLower(std::string s)
@@ -202,6 +220,7 @@ struct ItemInfo
     uint8_t modelType;
     const Appearances *pAppearances;
     const Rules *pRules;
+    std::string itemClass;
 };
 
 // part is only used by composite items.
@@ -213,7 +232,7 @@ std::optional<ItemInfo> GetItemInfo(CNWSItem *pItem, int32_t part)
     if (!pBaseItem)
         return std::nullopt;
 
-    const auto itemClass = GetItemClass(pBaseItem);
+    auto itemClass = GetItemClass(pBaseItem);
     auto it = s_appearances.find(itemClass);
     if (it == s_appearances.end())
         return std::nullopt;
@@ -222,7 +241,8 @@ std::optional<ItemInfo> GetItemInfo(CNWSItem *pItem, int32_t part)
         LOG_WARNING("Invalid weapon part %d", part);
         return std::nullopt;
     }
-    return ItemInfo{pItem, pBaseItem->m_nModelType, &it->second, GetRules(itemClass)};
+    auto *pRules = GetRules(itemClass);
+    return ItemInfo{pItem, pBaseItem->m_nModelType, &it->second, pRules, std::move(itemClass)};
 }
 
 // The values the item's part can take without breaking a rule, keeping its other parts. Sorted.
@@ -283,22 +303,28 @@ int32_t Pick(const std::vector<int32_t>& values)
     return values[dist(s_rng)];
 }
 
-// A value from sorted values with the model picked first, so a model with many colors isn't favored.
-int32_t PickByModel(const std::vector<int32_t>& values)
+Choices MakeChoices(std::vector<int32_t> values)
 {
-    if (values.empty())
-        return -1;
-
-    std::vector<int32_t> models;
-    for (auto value : values)
+    Choices choices;
+    for (uint32_t i = 0; i < values.size(); i++)
     {
-        if (models.empty() || models.back() != value / 10)
-            models.push_back(value / 10);
+        if (choices.models.empty() || values[choices.models.back().first] / 10 != values[i] / 10)
+            choices.models.emplace_back(i, i);
+        choices.models.back().second = i + 1;
     }
-    const auto model = Pick(models);
-    const auto first = std::lower_bound(values.begin(), values.end(), model * 10);
-    const auto last = std::lower_bound(first, values.end(), model * 10 + 10);
-    return Pick(std::vector<int32_t>(first, last));
+    choices.values = std::move(values);
+    return choices;
+}
+
+// A value with the model picked first, so a model with many colors isn't favored.
+int32_t PickByModel(const Choices& choices)
+{
+    if (choices.values.empty())
+        return -1;
+    std::uniform_int_distribution<size_t> modelDist(0, choices.models.size() - 1);
+    const auto [first, last] = choices.models[modelDist(s_rng)];
+    std::uniform_int_distribution<size_t> valueDist(first, last - 1);
+    return choices.values[valueDist(s_rng)];
 }
 
 // Middle or top values for a bottom model: only that model if synced, otherwise any unsynced one.
@@ -391,18 +417,113 @@ Weapon StepWeapon(const ItemInfo& info, bool next)
     return {-1, -1, -1};
 }
 
-// Every allowed weapon in random order until one is found; for when the random tries come up empty.
-std::optional<Weapon> SearchWeapon(const ItemInfo& info)
+const std::array<Choices, NUM_PARTS>& GetCachedChoices(const WeaponCache& cache, int32_t bottomModel)
 {
+    auto it = cache.synced.find(bottomModel);
+    return it == cache.synced.end() ? cache.unsynced : it->second;
+}
+
+// Whether any middle and top from the choices escape every rule. A rule's middle and top ranges forbid a rectangle,
+// so middles covered by the same rules share an answer.
+bool HasAllowedCombination(const std::vector<const Rule*>& rules, const std::vector<int32_t>& middles,
+                           const std::vector<int32_t>& tops)
+{
+    if (middles.empty() || tops.empty())
+        return false;
+    if (rules.empty())
+        return true;
+
+    auto covers = [](const Rule *pRule, int32_t part, int32_t value)
+    {
+        return InRanges(pRule->models[part], value / 10) && InRanges(pRule->colors[part], value % 10);
+    };
+
+    std::set<std::vector<const Rule*>> seen;
+    std::vector<const Rule*> covering;
+    for (auto middle : middles)
+    {
+        covering.clear();
+        for (auto *pRule : rules)
+        {
+            if (covers(pRule, 1, middle))
+                covering.push_back(pRule);
+        }
+        if (!seen.insert(covering).second)
+            continue;
+        for (auto top : tops)
+        {
+            if (std::none_of(covering.begin(), covering.end(), [&](const Rule *pRule) { return covers(pRule, 2, top); }))
+                return true;
+        }
+    }
+    return false;
+}
+
+const WeaponCache& GetWeaponCache(const ItemInfo& info, const std::string& itemClass)
+{
+    if (auto it = s_weaponCache.find(itemClass); it != s_weaponCache.end())
+        return it->second;
+
+    auto& cache = s_weaponCache[itemClass];
     const auto& parts = info.pAppearances->parts;
-    auto bottoms = parts[0];
+    cache.bottoms = MakeChoices(parts[0]);
+    for (int32_t k = 1; k < NUM_PARTS; k++)
+    {
+        std::vector<int32_t> values;
+        std::copy_if(parts[k].begin(), parts[k].end(), std::back_inserter(values),
+                     [&](int32_t value) { return !IsSynced(info.pRules, value / 10); });
+        cache.unsynced[k] = MakeChoices(std::move(values));
+    }
+    for (const auto& [first, last] : cache.bottoms.models)
+    {
+        const int32_t model = cache.bottoms.values[first] / 10;
+        if (IsSynced(info.pRules, model))
+        {
+            auto& choices = cache.synced[model];
+            for (int32_t k = 1; k < NUM_PARTS; k++)
+                choices[k] = MakeChoices(GetWeaponChoices(info.pRules, parts[k], model));
+        }
+    }
+
+    // Bottoms covered by the same rules with the same choices share an answer.
+    std::map<std::pair<std::vector<const Rule*>, const void*>, bool> answers;
+    std::vector<const Rule*> rules;
+    for (auto bottom : cache.bottoms.values)
+    {
+        rules.clear();
+        if (info.pRules)
+        {
+            for (const auto& rule : info.pRules->blacklist)
+            {
+                if (InRanges(rule.models[0], bottom / 10) && InRanges(rule.colors[0], bottom % 10))
+                    rules.push_back(&rule);
+            }
+        }
+        const auto& choices = GetCachedChoices(cache, bottom / 10);
+        auto [it, inserted] = answers.try_emplace({rules, &choices}, false);
+        if (inserted)
+            it->second = HasAllowedCombination(rules, choices[1].values, choices[2].values);
+        if (it->second)
+            cache.allowedBottoms.push_back(bottom);
+    }
+
+    if (cache.allowedBottoms.empty() && !cache.bottoms.values.empty())
+        LOG_WARNING("Item class %s: the rules allow no weapon appearance", itemClass.c_str());
+    return cache;
+}
+
+// Every allowed weapon in random order until one is found; for when the random tries come up empty.
+std::optional<Weapon> SearchWeapon(const ItemInfo& info, const WeaponCache& cache)
+{
+    auto bottoms = cache.allowedBottoms;
     std::shuffle(bottoms.begin(), bottoms.end(), s_rng);
 
     int64_t checked = 0;
     for (auto bottom : bottoms)
     {
-        auto middles = GetWeaponChoices(info.pRules, parts[1], bottom / 10);
-        auto tops = GetWeaponChoices(info.pRules, parts[2], bottom / 10);
+        const auto& choices = GetCachedChoices(cache, bottom / 10);
+        auto middles = choices[1].values;
+        auto tops = choices[2].values;
         std::shuffle(middles.begin(), middles.end(), s_rng);
         std::shuffle(tops.begin(), tops.end(), s_rng);
         for (auto middle : middles)
@@ -489,6 +610,7 @@ NWNX_EXPORT ArgumentStack CacheAppearances(ArgumentStack&&)
 {
     s_appearances.clear();
     s_rules.clear();
+    s_weaponCache.clear();
 
     // Icons: i<class>_<number>, or i<class>_<b|m|t>_<number> for composite items (models <class>_<b|m|t>_<number>).
     std::unordered_map<std::string, std::set<int32_t>> simpleIcons;
@@ -624,7 +746,9 @@ NWNX_EXPORT ArgumentStack BlacklistAppearance(ArgumentStack&& args)
         }
         (k < NUM_PARTS ? rule.models[k] : rule.colors[k - NUM_PARTS]) = *parsed;
     }
-    s_rules[GetItemClass(pBaseItem)].blacklist.push_back(std::move(rule));
+    const auto itemClass = GetItemClass(pBaseItem);
+    s_rules[itemClass].blacklist.push_back(std::move(rule));
+    s_weaponCache.erase(itemClass);
     return {};
 }
 
@@ -646,7 +770,9 @@ NWNX_EXPORT ArgumentStack SyncAppearance(ArgumentStack&& args)
         LOG_WARNING("SyncAppearance: base item %d: invalid range '%s', ignored", baseItem, models.c_str());
         return {};
     }
-    s_rules[GetItemClass(pBaseItem)].sync.push_back(std::move(*parsed));
+    const auto itemClass = GetItemClass(pBaseItem);
+    s_rules[itemClass].sync.push_back(std::move(*parsed));
+    s_weaponCache.erase(itemClass);
     return {};
 }
 
@@ -673,37 +799,32 @@ NWNX_EXPORT ArgumentStack GetRandomWeaponAppearance(ArgumentStack&& args)
     if (parts[0].empty() || parts[1].empty() || parts[2].empty())
         return {weapon[0], weapon[1], weapon[2]};
 
-    // Bottom first: a synced bottom is used for all parts, otherwise synced models are left out of middle and top.
-    std::array<std::vector<int32_t>, NUM_PARTS> unsynced;
-    for (int32_t k = 1; k < NUM_PARTS; k++)
-    {
-        std::copy_if(parts[k].begin(), parts[k].end(), std::back_inserter(unsynced[k]),
-                     [&](int32_t value) { return !IsSynced(info->pRules, value / 10); });
-    }
+    const auto& cache = GetWeaponCache(*info, info->itemClass);
+    if (cache.allowedBottoms.empty())
+        return {weapon[0], weapon[1], weapon[2]};
 
+    // Pick the bottom first. A synced model there is used for all three parts; otherwise synced
+    // models are left out of the middle and top.
     bool found = false;
     for (int32_t i = 0; i < RANDOM_WEAPON_TRIES && !found; i++)
     {
         Weapon candidate;
-        candidate[0] = PickByModel(parts[0]);
-        const bool synced = IsSynced(info->pRules, candidate[0] / 10);
-        found = true;
-        for (int32_t k = 1; k < NUM_PARTS && found; k++)
-        {
-            candidate[k] = PickByModel(synced ? GetWeaponChoices(info->pRules, parts[k], candidate[0] / 10) : unsynced[k]);
-            found = candidate[k] != -1;
-        }
-
-        if (found && IsWeaponAllowed(info->pRules, candidate))
+        candidate[0] = PickByModel(cache.bottoms);
+        // A bottom with no allowed weapon would fail anyway.
+        if (!std::binary_search(cache.allowedBottoms.begin(), cache.allowedBottoms.end(), candidate[0]))
+            continue;
+        const auto& choices = GetCachedChoices(cache, candidate[0] / 10);
+        candidate[1] = PickByModel(choices[1]);
+        candidate[2] = PickByModel(choices[2]);
+        found = IsWeaponAllowed(info->pRules, candidate);
+        if (found)
             weapon = candidate;
-        else
-            found = false;
     }
 
     // Blacklists can leave so few weapons that picking at random rarely finds one.
     if (!found)
     {
-        if (auto searched = SearchWeapon(*info))
+        if (auto searched = SearchWeapon(*info, cache))
             weapon = *searched;
         else
             LOG_WARNING("GetRandomWeaponAppearance: no allowed appearance found for base item %d", info->pItem->m_nBaseItem);
