@@ -142,6 +142,22 @@ void NWNX_Item_SetMinEquipLevelOverride(object oItem, int nOverride, int bPersis
 /// @param oItem The item object.
 int NWNX_Item_GetMinEquipLevelOverride(object oItem);
 
+/// @brief Keep an armour's base AC at nAC whatever chest part it shows.
+/// @note Needs NWNX_ITEM_ARMOR_AC_OVERRIDE=true. Persists, and copies with the item.
+/// @remark The AC sets armor.2da's max Dex, check penalty, spell failure, weight and cost. Set it before the
+/// armour is worn: a creature wearing it keeps the old values until it equips it again.
+/// @param oItem The armour.
+/// @param nAC The base AC.
+void NWNX_Item_SetArmorClassOverride(object oItem, int nAC);
+
+/// @brief Get the base AC an armour keeps whatever its chest part.
+/// @param oItem The armour.
+/// @return The AC, or -1 if it has none (its chest part sets its AC).
+int NWNX_Item_GetArmorClassOverride(object oItem);
+
+/// @brief Let an armour's chest part set its base AC again.
+/// @param oItem The armour.
+void NWNX_Item_ClearArmorClassOverride(object oItem);
 
 /// @}
 
@@ -275,4 +291,24 @@ void NWNX_Item_RefreshWieldedItems(object oCreature)
 {
     NWNXPushObject(oCreature);
     NWNXCall(NWNX_Item, "RefreshWieldedItems");
+}
+
+void NWNX_Item_SetArmorClassOverride(object oItem, int nAC)
+{
+    NWNXPushInt(nAC);
+    NWNXPushObject(oItem);
+    NWNXCall(NWNX_Item, "SetArmorClassOverride");
+}
+
+int NWNX_Item_GetArmorClassOverride(object oItem)
+{
+    NWNXPushObject(oItem);
+    NWNXCall(NWNX_Item, "GetArmorClassOverride");
+    return NWNXPopInt();
+}
+
+void NWNX_Item_ClearArmorClassOverride(object oItem)
+{
+    NWNXPushObject(oItem);
+    NWNXCall(NWNX_Item, "ClearArmorClassOverride");
 }
