@@ -15,6 +15,14 @@
 #include "API/CNWSInventory.hpp"
 #include "API/CNWSPlayerInventoryGUI.hpp"
 #include "API/CNWSPlayerLUOInventory.hpp"
+#include "API/CNWBaseItem.hpp"
+#include "API/CNWBaseItemArray.hpp"
+#include "API/CNWSRules.hpp"
+#include "API/CTwoDimArrays.hpp"
+#include "API/C2DA.hpp"
+
+#include <cmath>
+#include <unordered_map>
 
 using namespace NWNXLib;
 using namespace NWNXLib::API;
@@ -563,4 +571,149 @@ NWNX_EXPORT ArgumentStack GetMinEquipLevelOverride(ArgumentStack&& args)
         return pItem->nwnxGet<int32_t>("MINIMUM_EQUIP_LEVEL_OVERRIDE").value_or(0);
     }
     return 0;
+}
+
+// Armour class override: the chest part's ACBonus normally sets an armour's base AC, so an armour can only show
+// chest models of its own AC. With an override the item keeps its AC (and with it armor.2da's max Dex, check
+// penalty, spell failure, weight and cost) whatever chest it shows.
+static const std::string s_ArmorACKey = "ARMOR_AC_OVERRIDE";
+static bool s_bArmorACOverrideEnabled = false;
+static Hooks::Hook s_ComputeArmorClassHook;
+static Hooks::Hook s_CreatureComputeArmourClassHook;
+static Hooks::Hook s_LoadDataFromGffHook;
+static Hooks::Hook s_CopyItemHook;
+
+static std::optional<int32_t> GetArmorACOverride(CNWSItem *pItem)
+{
+    return pItem->nwnxGet<int32_t>(s_ArmorACKey);
+}
+
+static void RefreshArmorValue(CNWSItem *pItem)
+{
+    pItem->m_nArmorValue = pItem->ComputeArmorClass();
+    pItem->ComputeWeight();
+    pItem->m_bRecalculateCost = true;
+}
+
+// A parts_chest row whose ACBonus is nAC, so the creature's equip code reads the overridden AC.
+static int32_t FindChestRowForAC(int32_t nAC)
+{
+    static std::unordered_map<int32_t, int32_t> s_rows;
+    static const CExoString sACBonus = "ACBonus";
+    auto *pPartsChest = Globals::Rules()->m_p2DArrays->GetPartsChest();
+    auto matches = [&](int32_t nRow)
+    {
+        float fAC;
+        return pPartsChest->GetFLOATEntry(nRow, sACBonus, &fAC) && std::lround(fAC) == nAC;
+    };
+
+    if (auto it = s_rows.find(nAC); it != s_rows.end() && matches(it->second))
+        return it->second;
+
+    for (int32_t nRow = 0; nRow < pPartsChest->m_nNumRows; nRow++)
+    {
+        if (matches(nRow))
+            return s_rows[nAC] = nRow;
+    }
+    return -1;
+}
+
+static void InitArmorACOverride() __attribute__((constructor));
+static void InitArmorACOverride()
+{
+    if (!Config::Get<bool>("ARMOR_AC_OVERRIDE", false))
+        return;
+
+    LOG_INFO("Armour can keep an overridden AC whatever its chest part");
+    s_bArmorACOverrideEnabled = true;
+
+    // Default order so it runs before Tweaks' UNHARDCODE_SHIELDS, which replaces this function (Final).
+    s_ComputeArmorClassHook = Hooks::HookFunction(&CNWSItem::ComputeArmorClass,
+        +[](CNWSItem *pThis) -> int32_t
+        {
+            if (auto nAC = GetArmorACOverride(pThis))
+                return *nAC;
+            return s_ComputeArmorClassHook->CallOriginal<int32_t>(pThis);
+        }, Hooks::Order::Default);
+
+    // Equipping reads the chest's ACBonus itself (spell failure, check penalty, monk and ranger feedback):
+    // show it a chest row of the overridden AC for the duration of the call.
+    s_CreatureComputeArmourClassHook = Hooks::HookFunction(&CNWSCreature::ComputeArmourClass,
+        +[](CNWSCreature *pThis, CNWSItem *pItem, BOOL bEquipping, BOOL bLoading) -> void
+        {
+            auto *pChest = pThis->m_pInventory->GetItemInSlot(Constants::EquipmentSlot::Chest);
+            auto nAC = pChest ? GetArmorACOverride(pChest) : std::nullopt;
+            auto nRow = nAC ? FindChestRowForAC(*nAC) : -1;
+            if (nRow < 0)
+                return s_CreatureComputeArmourClassHook->CallOriginal<void>(pThis, pItem, bEquipping, bLoading);
+
+            auto &nTorso = pChest->m_nArmorModelPart[Constants::ItemAppearance::ArmorModel_Torso];
+            const auto nRealTorso = nTorso;
+            nTorso = nRow;
+            s_CreatureComputeArmourClassHook->CallOriginal<void>(pThis, pItem, bEquipping, bLoading);
+            nTorso = nRealTorso;
+        }, Hooks::Order::Default);
+
+    // The override is in the item's persistent storage, which loads after the engine computed AC and weight.
+    s_LoadDataFromGffHook = Hooks::HookFunction(&CNWSItem::LoadDataFromGff,
+        +[](CNWSItem *pThis, CResGFF *pRes, CResStruct *pStruct, BOOL bLoadOID, BOOL bInContainer) -> BOOL
+        {
+            auto bRet = s_LoadDataFromGffHook->CallOriginal<BOOL>(pThis, pRes, pStruct, bLoadOID, bInContainer);
+            if (GetArmorACOverride(pThis))
+                RefreshArmorValue(pThis);
+            return bRet;
+        }, Hooks::Order::Default);
+
+    // CopyItem() leaves persistent storage behind; a copy must keep the source's AC.
+    s_CopyItemHook = Hooks::HookFunction(&CNWSItem::CopyItem,
+        +[](CNWSItem *pThis, CNWSItem *pSource, BOOL bCopyVars) -> BOOL
+        {
+            auto bRet = s_CopyItemHook->CallOriginal<BOOL>(pThis, pSource, bCopyVars);
+            if (auto nAC = pSource ? GetArmorACOverride(pSource) : std::nullopt)
+            {
+                pThis->nwnxSet(s_ArmorACKey, *nAC, true);
+                RefreshArmorValue(pThis);
+            }
+            return bRet;
+        }, Hooks::Order::Default);
+}
+
+NWNX_EXPORT ArgumentStack SetArmorClassOverride(ArgumentStack&& args)
+{
+    if (auto *pItem = Utils::PopItem(args))
+    {
+        const auto nAC = args.extract<int32_t>();
+        ASSERT_OR_THROW(nAC >= 0);
+
+        if (!s_bArmorACOverrideEnabled)
+        {
+            LOG_WARNING("SetArmorClassOverride: needs NWNX_ITEM_ARMOR_AC_OVERRIDE=true");
+            return {};
+        }
+        auto *pBaseItem = Globals::Rules()->m_pBaseItemArray->GetBaseItem(pItem->m_nBaseItem);
+        if (!pBaseItem || pBaseItem->m_nModelType != Constants::ItemAppearanceType::ArmorModel)
+            return {};
+
+        pItem->nwnxSet(s_ArmorACKey, nAC, true);
+        RefreshArmorValue(pItem);
+    }
+    return {};
+}
+
+NWNX_EXPORT ArgumentStack GetArmorClassOverride(ArgumentStack&& args)
+{
+    if (auto *pItem = Utils::PopItem(args))
+        return GetArmorACOverride(pItem).value_or(-1);
+
+    return -1;
+}
+
+NWNX_EXPORT ArgumentStack ClearArmorClassOverride(ArgumentStack&& args)
+{
+    if (auto *pItem = Utils::PopItem(args); pItem && GetArmorACOverride(pItem))
+    {
+        pItem->nwnxRemove(s_ArmorACKey);
+        RefreshArmorValue(pItem);
+    }
+    return {};
 }
