@@ -30,6 +30,7 @@ add_plugin(Tweaks
     "ItemChargesCost.cpp"
     "LanguageOverride.cpp"
     "MaterialNameNullIsAll.cpp"
+    "OpenBagsWhileSitting.cpp"
     "ParryAllAttacks.cpp"
     "PlayerDyingHitPointLimit.cpp"
     "PreserveActionsOnDMPossess.cpp"
