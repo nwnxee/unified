@@ -58,6 +58,7 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_RESIST_ENERGY_STACKS_WITH_EPIC_ENERGY_RESISTANCE` | true or false | Resist Energy feats stack with Epic Energy Resistance. |
 | `NWNX_TWEAKS_UNHARDCODE_SPECIAL_ABILITY_TARGET_TYPE` | true or false | Allows special abilities to be used on target types other than creatures. |
 | `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` | true or false | Servervault characters will be sorted by last time played date, instead of character name in the character list. |
+| `NWNX_TWEAKS_FIX_CP1252_FROM_UTF8` | true or false | UTF-8 is converted to the whole cp1252 codepage, so ’ “ ” € … and the rest of 0x80-0x9F survive JsonString() -> JsonGetString(), JsonToObject() and NUI text instead of becoming `?`. See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_fix_cp1252_from_utf8). |
 | `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE_NUM_CHARS` | Between 1 and 2097152 | This number of servervault characters will be sorted by date, the rest alphabetically. Defaults to the max value if not set. `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` has to be `true` for this to have an effect. |
 | `NWNX_TWEAKS_FIX_NUI_EVENT_CRASH` | true or false | A NUI event that makes the engine throw an exception (e.g. a string with invalid UTF-8) is dropped instead of aborting the server. |
 | `NWNX_TWEAKS_FIX_SPLIT_ITEM_IN_FOREIGN_CONTAINER` | true or false | Splitting a stack inside a container owned by another object (e.g. a bag in a chest) is refused. The engine puts the new stack in the wrong inventory, which later crashes inventory updates. Splits of items with no owner are refused too. A refused split doesn't fire the `NWNX_ON_ITEM_SPLIT_*` events. |
@@ -152,3 +153,11 @@ Warning: This tweak will disable savegame characters getting sent to the client.
 ## NWNX_TWEAKS_FIX_SKILL_CHECK_DISPLAY
 
 The skill check message only has room for a DC up to 127 and a skill modifier from -128 to 127, so a lock or trap with DC 200 shows as DC 72 in the combat log. The check itself uses the real values. With this tweak, a skill check that doesn't fit is sent as feedback text built from the same TLK strings and name colours as the client's line, with the real numbers. All other skill checks are unchanged, and the Feedback plugin can still hide them.
+
+## NWNX_TWEAKS_FIX_CP1252_FROM_UTF8
+
+The engine stores text as cp1252 and converts it to UTF-8 for json. The conversion to UTF-8 is correct, but the way back treats cp1252 as Latin-1: a character above U+00FF becomes `?`. That loses 27 characters cp1252 has at 0x80-0x9F, including ’ “ ” – — € and …. Everything that reads text from json is affected: JsonGetString(), JsonToObject() and NUI binds (JsonDump() escapes them and is not affected).
+
+The engine converts both ways correctly when the module has an `encoding.2da`. This tweak gives the engine the cp1252 table whenever there is no `encoding.2da` and the server's locale is cp1252. A module's own `encoding.2da` still takes precedence. The server log says which one is in use after each module load.
+
+Without the tweak, U+0080-U+009F come back as bytes 0x80-0x9F, and some tools write ’ as U+0092. With the tweak, they still come back as those bytes.
