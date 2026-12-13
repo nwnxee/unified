@@ -747,7 +747,7 @@ _______________________________________
     ITEM_OBJECT_ID        | object | Convert to object with StringToObject() |
     ITEM_PROPERTY_INDEX   | int    | |
     MOVE_TO_TARGET        | int    | |
-    ACTION_RESULT         | int    | |
+    ACTION_RESULT         | int    | ACTION_IN_PROGRESS=1, ACTION_COMPLETE=2, ACTION_FAILED=3 |
 
 _______________________________________
     ## Healing Events
@@ -930,6 +930,17 @@ _______________________________________
     Event Data Tag        | Type   | Notes
     ----------------------|--------|-------
     TARGET_INVENTORY      | object | Pretty sure this is always the player
+
+_______________________________________
+    ## Inventory Close Events
+    - NWNX_ON_INVENTORY_CLOSE_BEFORE
+    - NWNX_ON_INVENTORY_CLOSE_AFTER
+
+    `OBJECT_SELF` = The player closing the inventory
+
+    Event Data Tag        | Type   | Notes
+    ----------------------|--------|-------
+    TARGET_INVENTORY      | object | The inventory being closed
 
 _______________________________________
     ## Inventory Select Panel Events
@@ -1765,6 +1776,55 @@ _______________________________________
     ----------------------|--------|-------
     OBJECT                | object | The object the creature is jumping to. Convert to object with StringToObject() |
 _______________________________________
+    ## Death Attack Events
+    - NWNX_ON_DEATH_ATTACK_BEFORE
+    - NWNX_ON_DEATH_ATTACK_AFTER
+
+    `OBJECT_SELF` = The creature making the death attack.
+
+    Event Data Tag        | Type   | Notes
+    ----------------------|--------|-------
+    TARGET_OBJECT_ID      | object | The creature saving against paralysis. Convert to object with StringToObject() |
+    DC                    | int    | The Fortitude save DC. In _AFTER, the DC that was rolled against. |
+    SAVE_RESULT           | int    | 0 failed, 1 succeeded, 2 immune; -1 if the BEFORE event was skipped. Only in _AFTER. |
+    BEFORE_SKIPPED        | int    | TRUE/FALSE, only in _AFTER events |
+
+    @note Fires when the game is about to roll the target's save: the first attack of the round,
+    a death attack hit, and a target that isn't in combat yet.
+    @note To change the DC, call NWNX_Events_SetEventResult() with the new DC in the BEFORE event.
+    @note Skipping the BEFORE event rolls no save and applies no paralysis.
+_______________________________________
+    ## Defensive Roll Events
+    - NWNX_ON_DEFENSIVE_ROLL_BEFORE
+    - NWNX_ON_DEFENSIVE_ROLL_AFTER
+
+    `OBJECT_SELF` = The creature using Defensive Roll.
+
+    Event Data Tag        | Type   | Notes
+    ----------------------|--------|-------
+    ATTACKER_OBJECT_ID    | object | The creature that dealt the damage. Convert to object with StringToObject() |
+    DC                    | int    | The Reflex save DC, which the game sets to the damage dealt. In _AFTER, the DC that was rolled against. |
+    SAVE_RESULT           | int    | 0 failed, 1 succeeded (damage halved), 2 immune; -1 if the BEFORE event was skipped. Only in _AFTER. |
+    BEFORE_SKIPPED        | int    | TRUE/FALSE, only in _AFTER events |
+
+    @note Fires when a hit would drop the creature below 1 hit point, it isn't flat-footed and it has a use left.
+    @note To change the DC, call NWNX_Events_SetEventResult() with the new DC in the BEFORE event.
+    @note Skipping the BEFORE event rolls no save, deals full damage and spends no use.
+_______________________________________
+    ## Epic Dodge Events
+    - NWNX_ON_EPIC_DODGE_BEFORE
+    - NWNX_ON_EPIC_DODGE_AFTER
+
+    `OBJECT_SELF` = The creature dodging.
+
+    Event Data Tag        | Type   | Notes
+    ----------------------|--------|-------
+    ATTACKER_OBJECT_ID    | object | The creature whose hit is being dodged. Convert to object with StringToObject() |
+    BEFORE_SKIPPED        | int    | TRUE/FALSE, only in _AFTER events |
+
+    @note Fires on the first damaging hit each round that Epic Dodge is about to turn into a miss.
+    @note Skipping the BEFORE event lets the hit land; the dodge stays available for a later hit this round.
+_______________________________________
     ## Item Property Effect Apply/Remove Events
     - NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_BEFORE
     - NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_AFTER
@@ -1816,6 +1876,19 @@ _______________________________________
     @note The event only fires for players. It might fire a few times during (before) client enter when all the items are equipped and one or more of them have a bonus to abilities. To detect and possibly skip events happening before client enter one can use `GetIsObjectValid(GetArea(OBJECT_SELF))`.
 
     @warning The nwscript function GetAbilityModifier() will return the **old** modifier when used in this event. Use the MOD event data to get the new value.
+    _______________________________________
+    ## Encumbrance Change Events
+    - NWNX_ON_ENCUMBRANCE_CHANGE_AFTER
+
+    `OBJECT_SELF` = The creature whose encumbrance state changed
+
+    Event Data Tag        | Type | Notes
+    ----------------------|------|-------
+    OLD_STATE             | int  | The previous state, see @ref events_encumbrance "Encumbrance States" |
+    NEW_STATE             | int  | The new state, see @ref events_encumbrance "Encumbrance States"      |
+    TOTAL_WEIGHT          | int  | The weight the creature now carries, in tenths of pounds              |
+
+    @note Only fires for player characters and their henchmen. It fires during (before) client enter if the character logs in encumbered.
 */
 
 /// @name Events Event Constants
@@ -2019,6 +2092,8 @@ const string NWNX_ON_QUICKCHAT_BEFORE = "NWNX_ON_QUICKCHAT_BEFORE";
 const string NWNX_ON_QUICKCHAT_AFTER = "NWNX_ON_QUICKCHAT_AFTER";
 const string NWNX_ON_INVENTORY_OPEN_BEFORE = "NWNX_ON_INVENTORY_OPEN_BEFORE";
 const string NWNX_ON_INVENTORY_OPEN_AFTER = "NWNX_ON_INVENTORY_OPEN_AFTER";
+const string NWNX_ON_INVENTORY_CLOSE_BEFORE = "NWNX_ON_INVENTORY_CLOSE_BEFORE";
+const string NWNX_ON_INVENTORY_CLOSE_AFTER = "NWNX_ON_INVENTORY_CLOSE_AFTER";
 const string NWNX_ON_INVENTORY_SELECT_PANEL_BEFORE = "NWNX_ON_INVENTORY_SELECT_PANEL_BEFORE";
 const string NWNX_ON_INVENTORY_SELECT_PANEL_AFTER = "NWNX_ON_INVENTORY_SELECT_PANEL_AFTER";
 const string NWNX_ON_BARTER_START_BEFORE = "NWNX_ON_BARTER_START_BEFORE";
@@ -2166,10 +2241,24 @@ const string NWNX_ON_CREATURE_JUMP_TO_POINT_BEFORE = "NWNX_ON_CREATURE_JUMP_TO_P
 const string NWNX_ON_CREATURE_JUMP_TO_POINT_AFTER = "NWNX_ON_CREATURE_JUMP_TO_POINT_AFTER";
 const string NWNX_ON_CREATURE_JUMP_TO_OBJECT_BEFORE = "NWNX_ON_CREATURE_JUMP_TO_OBJECT_BEFORE";
 const string NWNX_ON_CREATURE_JUMP_TO_OBJECT_AFTER = "NWNX_ON_CREATURE_JUMP_TO_OBJECT_AFTER";
+const string NWNX_ON_DEATH_ATTACK_BEFORE = "NWNX_ON_DEATH_ATTACK_BEFORE";
+const string NWNX_ON_DEATH_ATTACK_AFTER = "NWNX_ON_DEATH_ATTACK_AFTER";
+const string NWNX_ON_DEFENSIVE_ROLL_BEFORE = "NWNX_ON_DEFENSIVE_ROLL_BEFORE";
+const string NWNX_ON_DEFENSIVE_ROLL_AFTER = "NWNX_ON_DEFENSIVE_ROLL_AFTER";
+const string NWNX_ON_EPIC_DODGE_BEFORE = "NWNX_ON_EPIC_DODGE_BEFORE";
+const string NWNX_ON_EPIC_DODGE_AFTER = "NWNX_ON_EPIC_DODGE_AFTER";
 const string NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_BEFORE = "NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_BEFORE";
 const string NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_AFTER = "NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_AFTER";
 const string NWNX_ON_ITEMPROPERTY_EFFECT_REMOVED_BEFORE = "NWNX_ON_ITEMPROPERTY_EFFECT_REMOVED_BEFORE";
 const string NWNX_ON_ITEMPROPERTY_EFFECT_REMOVED_AFTER = "NWNX_ON_ITEMPROPERTY_EFFECT_REMOVED_AFTER";
+/// @}
+
+/// @name Events Encumbrance State Constants
+/// @anchor events_encumbrance
+/// @{
+const int NWNX_EVENTS_ENCUMBRANCE_STATE_NORMAL             = 0;
+const int NWNX_EVENTS_ENCUMBRANCE_STATE_ENCUMBERED         = 1;
+const int NWNX_EVENTS_ENCUMBRANCE_STATE_HEAVILY_ENCUMBERED = 2;
 /// @}
 
 /// @name Events ObjectType Constants
@@ -2281,6 +2370,9 @@ int NWNX_Events_SignalEvent(string evt, object target);
 /// THIS SHOULD ONLY BE CALLED FROM WITHIN AN EVENT HANDLER.
 string NWNX_Events_GetEventData(string tag);
 
+/// Returns true if the event data tag exists for the currently executing script.
+int NWNX_Events_PeekEventData(string tag);
+
 /// Skips execution of the currently executing event.
 /// If this is a NWNX event, that means that the base function call won't be called.
 /// This won't impact any other subscribers, nor dispatch for before / after functions.
@@ -2369,6 +2461,11 @@ void NWNX_Events_AddObjectToDispatchList(string sEvent, string sScriptOrChunk, o
 
 /// Remove oObject from the dispatch list for sEvent+sScript(Chunk).
 void NWNX_Events_RemoveObjectFromDispatchList(string sEvent, string sScriptOrChunk, object oObject);
+
+/// @brief Remove oObject from the dispatch list of every event.
+/// @param oObject The object to remove.
+/// @note The lists themselves stay enabled, they just no longer contain oObject.
+void NWNX_Events_RemoveObjectFromAllDispatchLists(object oObject);
 
 /// @brief Toggle the whitelisting of IDs for sEvent. If whitelisting is enabled, the event will only fire for IDs that are
 /// on its whitelist.
@@ -2462,6 +2559,13 @@ string NWNX_Events_GetEventData(string tag)
     return NWNXPopString();
 }
 
+int NWNX_Events_PeekEventData(string tag)
+{
+    NWNXPushString(tag);
+    NWNXCall(NWNX_Events, "PeekEventData");
+    return NWNXPopInt();
+}
+
 void NWNX_Events_SkipEvent()
 {
     NWNXCall(NWNX_Events, "SkipEvent");
@@ -2501,6 +2605,12 @@ void NWNX_Events_RemoveObjectFromDispatchList(string sEvent, string sScriptOrChu
     NWNXPushString(sScriptOrChunk);
     NWNXPushString(sEvent);
     NWNXCall(NWNX_Events, "RemoveObjectFromDispatchList");
+}
+
+void NWNX_Events_RemoveObjectFromAllDispatchLists(object oObject)
+{
+    NWNXPushObject(oObject);
+    NWNXCall(NWNX_Events, "RemoveObjectFromAllDispatchLists");
 }
 
 void NWNX_Events_ToggleIDWhitelist(string sEvent, int bEnable)

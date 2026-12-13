@@ -30,6 +30,7 @@
 #include "API/CNWSStore.hpp"
 #include "API/CNWSFaction.hpp"
 #include "API/CVirtualMachine.hpp"
+#include "API/JsonEngineStructure.hpp"
 #include <cstring>
 
 using namespace NWNXLib;
@@ -75,6 +76,43 @@ NWNX_EXPORT ArgumentStack GetLocalVariable(ArgumentStack&& args)
         }
     }
     return {type, key};
+}
+
+NWNX_EXPORT ArgumentStack GetLocalVariables(ArgumentStack&& args)
+{
+    json result = json::array();
+    auto *pGameObject = Utils::PopGameObject(args);
+    const auto typeFilter = args.extract<int32_t>();
+    const auto prefix = args.extract<std::string>();
+    if (pGameObject)
+    {
+        auto *pVarTable = Utils::GetScriptVarTable(pGameObject);
+
+        // One name can hold a value of each type at once, so add one entry per type it holds.
+        auto add = [&](const CExoString& key, int32_t type)
+        {
+            if (typeFilter < 0 || typeFilter == type)
+                result.push_back({{"key", key.CStr()}, {"type", type}});
+        };
+
+        for (auto& it : pVarTable->m_vars)
+        {
+            const auto& key = it.first;
+            if (!prefix.empty() &&
+                (key.GetLength() < prefix.size() || std::strncmp(key.CStr(), prefix.c_str(), prefix.size()) != 0))
+                continue;
+
+            const auto& var = it.second;
+            if (var.HasInt())      add(key, 1);
+            if (var.HasFloat())    add(key, 2);
+            if (var.HasString())   add(key, 3);
+            if (var.HasObject())   add(key, 4);
+            if (var.HasLocation()) add(key, 5);
+            if (var.HasJson())     add(key, 6);
+            if (var.HasCswy())     add(key, 0);
+        }
+    }
+    return JsonEngineStructure(std::move(result), CExoString(""));
 }
 
 NWNX_EXPORT ArgumentStack SetPosition(ArgumentStack&& args)
@@ -1263,7 +1301,7 @@ NWNX_EXPORT ArgumentStack GetLocalizedName(ArgumentStack&& args)
 
         return myString;
     }
-    return {};
+    return "";
 }
 
 NWNX_EXPORT ArgumentStack SetLocalizedName(ArgumentStack&& args)
@@ -1289,6 +1327,59 @@ NWNX_EXPORT ArgumentStack SetLocalizedName(ArgumentStack&& args)
         {
             pObject->GetFirstName().RemoveString(nLanguage, nGender);
             pObject->GetFirstName().AddString(nLanguage, myString, nGender);
+        }
+    }
+
+    return {};
+}
+
+NWNX_EXPORT ArgumentStack GetLocalizedDescription(ArgumentStack&& args)
+{
+    if (auto *pGameObject = Utils::PopGameObject(args))
+    {
+        const auto nLanguage = args.extract<int32_t>();
+        const auto nGender   = args.extract<int32_t>();
+        const auto nIdentified = args.extract<int32_t>();
+
+        CExoString myString;
+
+        if (auto *pDoor = Utils::AsNWSDoor(pGameObject))
+            pDoor->GetDescription().GetString(nLanguage, &myString, nGender);
+        else if (auto *pPlaceable = Utils::AsNWSPlaceable(pGameObject))
+            pPlaceable->GetDescription().GetString(nLanguage, &myString, nGender);
+        else if (auto *pItem = Utils::AsNWSItem(pGameObject))
+            pItem->GetDescription(nIdentified).GetString(nLanguage, &myString, nGender);
+
+        return myString;
+    }
+    return "";
+}
+
+NWNX_EXPORT ArgumentStack SetLocalizedDescription(ArgumentStack&& args)
+{
+    if (auto *pGameObject = Utils::PopGameObject(args))
+    {
+        const auto sValue    = args.extract<std::string>();
+        const auto nLanguage = args.extract<int32_t>();
+        const auto nGender   = args.extract<int32_t>();
+        const auto nIdentified = args.extract<int32_t>();
+
+        CExoString myString(sValue);
+
+        if (auto *pDoor = Utils::AsNWSDoor(pGameObject))
+        {
+            pDoor->GetDescription().RemoveString(nLanguage, nGender);
+            pDoor->GetDescription().AddString(nLanguage, myString, nGender);
+        }
+        else if (auto *pPlaceable = Utils::AsNWSPlaceable(pGameObject))
+        {
+            pPlaceable->GetDescription().RemoveString(nLanguage, nGender);
+            pPlaceable->GetDescription().AddString(nLanguage, myString, nGender);
+        }
+        else if (auto *pItem = Utils::AsNWSItem(pGameObject))
+        {
+            pItem->GetDescription(nIdentified).RemoveString(nLanguage, nGender);
+            pItem->GetDescription(nIdentified).AddString(nLanguage, myString, nGender);
         }
     }
 

@@ -21,6 +21,9 @@
 #include <cstdio>
 #include <sstream>
 #include <dlfcn.h>
+#include <atomic>
+#include <pthread.h>
+#include <execinfo.h>
 
 using namespace NWNXLib;
 using namespace NWNXLib::API;
@@ -28,8 +31,35 @@ using namespace NWNXLib::API;
 static uint32_t s_PostFixVersion;
 
 static void (*nwn_crash_handler)(int);
+
+// BASE_GAME_CRASH_HANDLER, read when the handlers are installed: reading the config allocates, which
+// the handler must not do.
+static bool s_chainBaseGameCrashHandler = false;
+
+// The thread currently reporting a crash, 0 when none is. A glibc pthread_t is the address of the
+// thread's descriptor, so 0 never names a live thread.
+static std::atomic<pthread_t> s_crashReportingThread{0};
+static_assert(std::atomic<pthread_t>::is_always_lock_free, "the crash handler needs a lock-free atomic");
+
 extern "C" void nwnx_signal_handler(int sig)
 {
+    const pthread_t self = pthread_self();
+    pthread_t owner = 0;
+    if (!s_crashReportingThread.compare_exchange_strong(owner, self))
+    {
+        // The reporting thread faulted again: its report is what faulted, and on the same fault it
+        // would never stop re-entering, so terminate.
+        if (pthread_equal(owner, self))
+        {
+            std::signal(SIGABRT, SIG_DFL);
+            std::abort();
+        }
+
+        // Another thread is already reporting: let it finish, it ends the process.
+        for (;;)
+            pause();
+    }
+
     const char *err;
     switch (sig)
     {
@@ -55,10 +85,28 @@ extern "C" void nwnx_signal_handler(int sig)
                 NWNX_TARGET_NWN_BUILD_POSTFIX, s_PostFixVersion);
     }
 
-    std::fputs(NWNXLib::Platform::GetStackTrace(20).c_str(), stdout);
+    // stdout is fully buffered when it is not a terminal (under Docker, for one): flush the header now,
+    // so it survives if building the stack trace faults and the re-entry guard aborts.
     std::fflush(stdout);
 
-    if (Config::Get<bool>("BASE_GAME_CRASH_HANDLER", false))
+    // Nothing below allocates. A fault inside malloc or free leaves the allocator lock held, and any
+    // allocation here would wait on it forever: backtrace_symbols_fd writes each frame straight to the
+    // file descriptor instead of building strings.
+    void* frames[20];
+    const int numFrames = backtrace(frames, 20);
+    if (numFrames > 0)
+    {
+        const int fd = fileno(stdout);
+        std::fputs("\n  Backtrace:\n", stdout);
+        for (int i = 0; i < numFrames; ++i)
+        {
+            std::fputs("    ", stdout);
+            std::fflush(stdout);
+            backtrace_symbols_fd(&frames[i], 1, fd);
+        }
+    }
+
+    if (s_chainBaseGameCrashHandler)
     {
         nwn_crash_handler(sig);
     }
@@ -94,6 +142,13 @@ namespace {
 
 void InitCrashHandlers()
 {
+    // The first backtrace() loads libgcc_s, which needs far more stack than a warm call. Make that
+    // call here, so the handler does not have to make it on a small signal stack.
+    void* warmUpFrame[1];
+    backtrace(warmUpFrame, 1);
+
+    s_chainBaseGameCrashHandler = Config::Get<bool>("BASE_GAME_CRASH_HANDLER", false);
+
     nwn_crash_handler = std::signal(SIGABRT, nwnx_signal_handler);
     std::signal(SIGFPE,  nwnx_signal_handler);
     std::signal(SIGSEGV, nwnx_signal_handler);
@@ -235,6 +290,26 @@ void NWNXCore::InitialSetupHooks()
                 MessageBus::Broadcast("NWNX_CORE_SIGNAL", { "ON_MODULE_LOAD_FINISH" });
                 return loadModuleFinishHook->CallOriginal<uint32_t>(pModule);
             }, Hooks::Order::Earliest);
+
+    // AbortRunningScript() leaves RunScriptFile() without restoring the return addresses and stack it does on any
+    // other error, so the caller of an aborted nested script resumes in the dead script's frames and can crash.
+    static Hooks::Hook runScriptFileHook = Hooks::HookFunction(&CVirtualMachine::RunScriptFile,
+            +[](CVirtualMachine *pVirtualMachine, int32_t nInstructionPointer) -> int32_t
+            {
+                const int32_t nStackPointer = pVirtualMachine->m_cRunTimeStack.m_nStackPointer;
+                const int32_t nInstructPtrLevel = pVirtualMachine->m_nInstructPtrLevel;
+                const int32_t retVal = runScriptFileHook->CallOriginal<int32_t>(pVirtualMachine, nInstructionPointer);
+
+                if (pVirtualMachine->m_nInstructPtrLevel != nInstructPtrLevel)
+                {
+                    if (pVirtualMachine->m_cRunTimeStack.m_nStackPointer > nStackPointer)
+                        pVirtualMachine->m_cRunTimeStack.SetStackPointer(nStackPointer);
+                    else
+                        pVirtualMachine->m_cRunTimeStack.m_nStackPointer = nStackPointer;
+                    pVirtualMachine->m_nInstructPtrLevel = nInstructPtrLevel;
+                }
+                return retVal;
+            }, Hooks::Order::Final);
 
     if (!Config::Get<bool>("ALLOW_NWNX_FUNCTIONS_IN_EXECUTE_SCRIPT_CHUNK", false))
     {
@@ -587,6 +662,7 @@ void NWNXCore::CreateServerHandler(CAppManager* app)
     {
         String::SetDefaultLocale(*locale);
     }
+    String::SetBestFit(Config::Get<bool>("ENCODING_BEST_FIT", false));
 
     if (Config::Get<bool>("SKIP", false))
     {

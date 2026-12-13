@@ -57,15 +57,14 @@ static CExoLinkedListNode* FindTURD(std::string playerName, std::string characte
 NWNX_EXPORT ArgumentStack GetPlayerPassword(ArgumentStack&&)
 {
     const CExoString password = Globals::AppManager()->m_pServerExoApp->GetNetLayer()->GetPlayerPassword();
-    LOG_DEBUG("Returned player password '%s'.", password.m_sString);
     return std::string(password.m_sString ? password.m_sString : "");
 }
 
 NWNX_EXPORT ArgumentStack SetPlayerPassword(ArgumentStack&& args)
 {
     const auto newPass = args.extract<std::string>();
-    LOG_NOTICE("Set player password to '%s'.", newPass);
     Globals::AppManager()->m_pServerExoApp->GetNetLayer()->SetPlayerPassword(newPass.c_str());
+    LOG_DEBUG("Set player password.");
     return {};
 }
 
@@ -79,15 +78,14 @@ NWNX_EXPORT ArgumentStack ClearPlayerPassword(ArgumentStack&&)
 NWNX_EXPORT ArgumentStack GetDMPassword(ArgumentStack&&)
 {
     const CExoString password = Globals::AppManager()->m_pServerExoApp->GetNetLayer()->GetGameMasterPassword();
-    LOG_DEBUG("Returned DM password '%s'.", password.m_sString);
     return std::string(password.m_sString ? password.m_sString : "");
 }
 
 NWNX_EXPORT ArgumentStack SetDMPassword(ArgumentStack&& args)
 {
     const auto newPass = args.extract<std::string>();
-    LOG_NOTICE("Set DM password to '%s'.", newPass);
     Globals::AppManager()->m_pServerExoApp->GetNetLayer()->SetGameMasterPassword(newPass.c_str());
+    LOG_DEBUG("Set DM password.");
     return {};
 }
 
@@ -655,5 +653,31 @@ NWNX_EXPORT ArgumentStack SetMaxLevel(ArgumentStack&& args)
     LOG_NOTICE("Set maximum level to %d.", nLevel);
     auto *pServerInfo = Globals::AppManager()->m_pServerExoApp->GetServerInfo();
     pServerInfo->m_JoiningRestrictions.nMaxLevel = nLevel;
+    return {};
+}
+
+NWNX_EXPORT ArgumentStack GetNWSyncAdvertHash(ArgumentStack&&)
+{
+    return Globals::AppManager()->m_pServerExoApp->GetServerInfo()->m_nwsyncAdvertisedData.m_primary_manifest.Hex();
+}
+
+NWNX_EXPORT ArgumentStack GetNWSyncAdvertUrl(ArgumentStack&&)
+{
+    return Globals::AppManager()->m_pServerExoApp->GetServerInfo()->m_nwsyncAdvertisedData.m_url.CStr();
+}
+
+NWNX_EXPORT ArgumentStack SetNWSyncAdvert(ArgumentStack&& args)
+{
+    const auto hash = args.extract<std::string>();
+    const auto url = args.extract<std::string>();
+    ASSERT_OR_THROW(hash.empty() == url.empty());
+    ASSERT_OR_THROW(hash.empty() || (hash.size() == SHA1_DIGEST_SIZE * 2 &&
+                                     hash.find_first_not_of("0123456789abcdefABCDEF") == std::string::npos));
+    LOG_NOTICE("Set NWSync advert to '%s' @ '%s'.", hash, url);
+    auto& advert = Globals::AppManager()->m_pServerExoApp->GetServerInfo()->m_nwsyncAdvertisedData;
+    advert.m_primary_manifest = Hash::SHA1(CExoString(hash));
+    advert.m_url = CExoString(url);
+    // Additional manifests belong to the old primary one.
+    advert.m_additional_manifests.clear();
     return {};
 }

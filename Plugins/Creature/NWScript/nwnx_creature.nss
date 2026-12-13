@@ -60,6 +60,17 @@ const int NWNX_CREATURE_PROJECTILE_VFX_SONIC        = 5;
 const int NWNX_CREATURE_PROJECTILE_VFX_RANDOM       = 6; ///< Random Elemental VFX
 /// @}
 
+/// @name Level Up Bypass Flags
+/// @anchor levelup_bypass_flags
+///
+/// Used with NWNX_Creature_LevelUp() to skip class requirement checks. Combine with a bitwise OR.
+/// @{
+const int NWNX_CREATURE_LEVELUP_BYPASS_NONE          = 0;    ///< Check all class requirements
+const int NWNX_CREATURE_LEVELUP_BYPASS_PREREQUISITES = 1;    ///< Skip prestige class prerequisites
+const int NWNX_CREATURE_LEVELUP_BYPASS_ALIGNMENT     = 2;    ///< Skip class alignment restrictions
+const int NWNX_CREATURE_LEVELUP_BYPASS_ALL           = 0xFF; ///< Skip all class requirements, including the class's MaxLevel and EpicLevel
+/// @}
+
 const int NWNX_CREATURE_ABILITY_NONE = 6;
 
 /// @struct NWNX_Creature_SpecialAbility
@@ -173,15 +184,31 @@ void NWNX_Creature_SetSpecialAbility(object creature, int index, struct NWNX_Cre
 /// @return The class id.
 int NWNX_Creature_GetClassByLevel(object creature, int level);
 
-/// @brief Sets the base AC for the creature.
+/// @brief Sets the base AC of a creature.
 /// @param creature The creature object.
-/// @param ac The base AC to set for the creature.
+/// @param ac The base AC to set.
+/// @note While polymorphed, the engine uses a separate variable for AC calculation.
+/// Use NWNX_Creature_SetBaseACPolymorph() when the creature is polymorphed.
 void NWNX_Creature_SetBaseAC(object creature, int ac);
 
-/// @brief Get the base AC for the creature.
+/// @brief Gets the base AC of a creature.
 /// @param creature The creature object.
 /// @return The base AC.
+/// @note While polymorphed, the engine uses a separate variable for AC calculation.
+/// Use NWNX_Creature_GetBaseACPolymorph() when the creature is polymorphed.
 int NWNX_Creature_GetBaseAC(object creature);
+
+/// @brief Sets the AC of a polymorphed creature.
+/// @param creature The creature object.
+/// @param ac The AC to set.
+/// @note This value is only used by the engine when the creature is polymorphed.
+void NWNX_Creature_SetBaseACPolymorph(object creature, int ac);
+
+/// @brief Gets the AC of a polymorphed creature.
+/// @param creature The creature object.
+/// @return The polymorph AC.
+/// @note This value is only used by the engine when the creature is polymorphed.
+int NWNX_Creature_GetBaseACPolymorph(object creature);
 
 /// @brief Sets the ability score of the creature to the provided value.
 /// @note Does not apply racial bonuses/penalties.
@@ -236,7 +263,7 @@ int NWNX_Creature_GetMaxSpellSlots(object creature, int class, int level);
 /// @param creature The creature object.
 /// @param class The class id from classes.2da. (Not class index 0-2)
 /// @param level The spell level.
-/// @param spellId The spell to remove.
+/// @param spellId The spell to add.
 void NWNX_Creature_AddKnownSpell(object creature, int class, int level, int spellId);
 
 /// @brief Remove a spell from creature's spellbook for class.
@@ -271,6 +298,8 @@ float NWNX_Creature_GetMovementRateFactor(object creature);
 
 /// @brief Sets the creature's current movement rate factor.
 /// @note Base movement rate factor is 1.0.
+/// @note The engine resets this whenever movement speed effects or encumbrance change.
+/// For a lasting change use NWNX_Creature_SetMovementRateFactorModifier().
 /// @param creature The creature object.
 /// @param rate The rate to set.
 void NWNX_Creature_SetMovementRateFactor(object creature, float rate);
@@ -286,6 +315,18 @@ float NWNX_Creature_GetMovementRateFactorCap(object creature);
 /// @param creature The creature object.
 /// @param cap The cap to set.
 void NWNX_Creature_SetMovementRateFactorCap(object creature, float cap);
+
+/// @brief Returns the creature's movement rate factor modifier.
+/// @param creature The creature object.
+/// @return The modifier, 1.0 if not set.
+float NWNX_Creature_GetMovementRateFactorModifier(object creature);
+
+/// @brief Multiplies the creature's movement rate factor by modifier.
+/// @note Applied after the engine's own factor (effects, encumbrance, monk/barbarian speed and caps),
+/// so it keeps working when those change. 1.0 removes it.
+/// @param creature The creature object.
+/// @param modifier The modifier, greater than 0.0.
+void NWNX_Creature_SetMovementRateFactorModifier(object creature, float modifier);
 
 /// @brief Returns the creature's current movement type
 /// @param creature The creature object.
@@ -432,13 +473,15 @@ int NWNX_Creature_GetBaseSavingThrow(object creature, int which);
 /// @param value The base save value.
 void NWNX_Creature_SetBaseSavingThrow(object creature, int which, int value);
 
-/// @brief Add levels of class to the creature, bypassing all validation
+/// @brief Add levels of class to the creature, bypassing level up validation.
 /// @param creature The creature object.
 /// @param class The class id.
 /// @param count The amount of levels of class to add.
 /// @param package The class package to use for leveling up (PACKAGE_INVALID = starting package)
+/// @param bypass The class requirements to skip, a @ref levelup_bypass_flags "Level Up Bypass Flag" or a combination of them.
 /// @note This will not work on player characters.
-void NWNX_Creature_LevelUp(object creature, int class, int count = 1, int package = PACKAGE_INVALID);
+/// @note Unless bypassed, the creature must still be able to take the class: its alignment, the class's prerequisites, MaxLevel and EpicLevel.
+void NWNX_Creature_LevelUp(object creature, int class, int count = 1, int package = PACKAGE_INVALID, int bypass = NWNX_CREATURE_LEVELUP_BYPASS_NONE);
 
 /// @brief Remove last levels from a creature.
 /// @param creature The creature object.
@@ -1036,6 +1079,15 @@ int NWNX_Creature_GetNumberOfBonusSpells(object oCreature, int nMultiClass, int 
 /// @param nDelta The value to change the number of bonus spells by. Can be negative.
 void NWNX_Creature_ModifyNumberBonusSpells(object oCreature, int nMultiClass, int nSpellLevel, int nDelta);
 
+/// @brief Keep a wielded item visible while oCreature casts a spell.
+/// @param oCreature The creature.
+/// @param nInventorySlot INVENTORY_SLOT_RIGHTHAND or INVENTORY_SLOT_LEFTHAND, or -1 to remove.
+/// @param bPersist Whether this should persist to the .bic file (for PCs).
+/// @note The game hides wielded items during casting animations. Spells cast from an item already keep that item visible.
+/// @note Overlay animations of the wielded weapon, such as plpause1 for a staff, keep playing on the arm while the item is visible. Replace them during the cast if they fight the casting animation.
+/// @note Persistence is enabled after a server reset by the first use of this function. Recommended to trigger on a dummy target OnModuleLoad to enable persistence.
+void NWNX_Creature_SetItemVisibleWhileCasting(object oCreature, int nInventorySlot, int bPersist = FALSE);
+
 /// @}
 
 void NWNX_Creature_AddFeat(object creature, int feat)
@@ -1191,6 +1243,20 @@ int NWNX_Creature_GetBaseAC(object creature)
     return NWNXPopInt();
 }
 
+void NWNX_Creature_SetBaseACPolymorph(object creature, int ac)
+{
+    NWNXPushInt(ac);
+    NWNXPushObject(creature);
+    NWNXCall(NWNX_Creature, "SetBaseACPolymorph");
+}
+
+int NWNX_Creature_GetBaseACPolymorph(object creature)
+{
+    NWNXPushObject(creature);
+    NWNXCall(NWNX_Creature, "GetBaseACPolymorph");
+    return NWNXPopInt();
+}
+
 void NWNX_Creature_SetRawAbilityScore(object creature, int ability, int value)
 {
     NWNXPushInt(value);
@@ -1319,6 +1385,20 @@ void NWNX_Creature_SetMovementRateFactorCap(object creature, float cap)
     NWNXPushFloat(cap);
     NWNXPushObject(creature);
     NWNXCall(NWNX_Creature, "SetMovementRateFactorCap");
+}
+
+float NWNX_Creature_GetMovementRateFactorModifier(object creature)
+{
+    NWNXPushObject(creature);
+    NWNXCall(NWNX_Creature, "GetMovementRateFactorModifier");
+    return NWNXPopFloat();
+}
+
+void NWNX_Creature_SetMovementRateFactorModifier(object creature, float modifier)
+{
+    NWNXPushFloat(modifier);
+    NWNXPushObject(creature);
+    NWNXCall(NWNX_Creature, "SetMovementRateFactorModifier");
 }
 
 void NWNX_Creature_SetAlignmentGoodEvil(object creature, int value)
@@ -1499,8 +1579,9 @@ void NWNX_Creature_SetBaseSavingThrow(object creature, int which, int value)
     NWNXCall(NWNX_Creature, "SetBaseSavingThrow");
 }
 
-void NWNX_Creature_LevelUp(object creature, int class, int count = 1, int package = PACKAGE_INVALID)
+void NWNX_Creature_LevelUp(object creature, int class, int count = 1, int package = PACKAGE_INVALID, int bypass = NWNX_CREATURE_LEVELUP_BYPASS_NONE)
 {
+    NWNXPushInt(bypass);
     NWNXPushInt(package);
     NWNXPushInt(count);
     NWNXPushInt(class);
@@ -2278,4 +2359,12 @@ void NWNX_Creature_ModifyNumberBonusSpells(object oCreature, int nMultiClass, in
     NWNXPushInt(nMultiClass);
     NWNXPushObject(oCreature);
     NWNXCall(NWNX_Creature, "ModifyNumberBonusSpells");
+}
+
+void NWNX_Creature_SetItemVisibleWhileCasting(object oCreature, int nInventorySlot, int bPersist = FALSE)
+{
+    NWNXPushInt(bPersist);
+    NWNXPushInt(nInventorySlot);
+    NWNXPushObject(oCreature);
+    NWNXCall(NWNX_Creature, "SetItemVisibleWhileCasting");
 }

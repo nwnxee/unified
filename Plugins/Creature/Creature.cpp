@@ -391,6 +391,26 @@ NWNX_EXPORT ArgumentStack GetBaseAC(ArgumentStack&& args)
     return -1;
 }
 
+NWNX_EXPORT ArgumentStack SetBaseACPolymorph(ArgumentStack&& args)
+{
+    if (auto *pCreature = Utils::PopCreature(args))
+    {
+        const auto ac = args.extract<int32_t>();
+        ASSERT_OR_THROW(ac >= -128);
+        ASSERT_OR_THROW(ac <= 127);
+        pCreature->m_pStats->m_nACPolymorph = static_cast<int8_t>(ac);
+    }
+    return {};
+}
+
+NWNX_EXPORT ArgumentStack GetBaseACPolymorph(ArgumentStack&& args)
+{
+    if (auto *pCreature = Utils::PopCreature(args))
+        return (int32_t)pCreature->m_pStats->m_nACPolymorph;
+
+    return -1;
+}
+
 NWNX_EXPORT ArgumentStack SetRawAbilityScore(ArgumentStack&& args)
 {
     if (auto *pCreature = Utils::PopCreature(args))
@@ -762,6 +782,43 @@ NWNX_EXPORT ArgumentStack SetMovementRateFactorCap(ArgumentStack&& args)
         {
             pCreature->nwnxSet("MOVEMENT_RATE_FACTOR_CAP", fCap, true);
         }
+    }
+
+    return {};
+}
+
+NWNX_EXPORT ArgumentStack GetMovementRateFactorModifier(ArgumentStack&& args)
+{
+    if (auto *pCreature = Utils::PopCreature(args))
+        return pCreature->nwnxGet<float>("MOVEMENT_RATE_FACTOR_MODIFIER").value_or(1.0f);
+
+    return 0.0f;
+}
+
+NWNX_EXPORT ArgumentStack SetMovementRateFactorModifier(ArgumentStack&& args)
+{
+    // Applied on top of the engine's result, which it recomputes on every movement speed change.
+    static Hooks::Hook pGetMovementRateFactor_hook =
+        Hooks::HookFunction(&CNWSCreature::GetMovementRateFactor,
+        +[](CNWSCreature *pThis) -> float
+        {
+            const float fRate = pGetMovementRateFactor_hook->CallOriginal<float>(pThis);
+            if (pThis->m_bCutsceneCameraMode)
+                return fRate;
+
+            auto pModifier = pThis->nwnxGet<float>("MOVEMENT_RATE_FACTOR_MODIFIER");
+            return pModifier ? fRate * *pModifier : fRate;
+        }, Hooks::Order::Early);
+
+    if (auto *pCreature = Utils::PopCreature(args))
+    {
+        const float fModifier = args.extract<float>();
+        ASSERT_OR_THROW(fModifier > 0.0f);
+
+        if (fModifier == 1.0f)
+            pCreature->nwnxRemove("MOVEMENT_RATE_FACTOR_MODIFIER");
+        else
+            pCreature->nwnxSet("MOVEMENT_RATE_FACTOR_MODIFIER", fModifier, true);
     }
 
     return {};
@@ -1222,6 +1279,38 @@ NWNX_EXPORT ArgumentStack SetBaseSavingThrow(ArgumentStack&& args)
     return {};
 }
 
+static uint8_t s_LevelUpBypass;
+constexpr uint8_t LEVELUP_BYPASS_PREREQUISITES = 1;
+constexpr uint8_t LEVELUP_BYPASS_ALIGNMENT = 2;
+constexpr uint8_t LEVELUP_BYPASS_ALL = 0xFF;
+
+static void HookGetIsClassAvailable()
+{
+    static Hooks::Hook s_GetIsClassAvailableHook = Hooks::HookFunction(&CNWSCreatureStats::GetIsClassAvailable,
+    +[](CNWSCreatureStats *pThis, uint8_t nClass) -> BOOL
+    {
+        if (s_LevelUpBypass == LEVELUP_BYPASS_ALL)
+            return true;
+
+        if (pThis->m_bIsPC)
+        {
+            const auto limit = pThis->m_pBaseCreature->nwnxGet<int32_t>("MULTICLASS_LIMIT");
+            if (limit.has_value() && pThis->m_nNumMultiClasses >= limit.value())
+            {
+                for (int i = 0; i < pThis->m_nNumMultiClasses; ++i)
+                {
+                    if (pThis->m_ClassInfo[i].m_nClass == nClass)
+                        return s_GetIsClassAvailableHook->CallOriginal<BOOL>(pThis, nClass);
+                }
+
+                return 0;
+            }
+        }
+
+        return s_GetIsClassAvailableHook->CallOriginal<BOOL>(pThis, nClass);
+    }, Hooks::Order::Late);
+}
+
 NWNX_EXPORT ArgumentStack LevelUp(ArgumentStack&& args)
 {
     static bool bSkipLevelUpValidation = false;
@@ -1261,9 +1350,39 @@ NWNX_EXPORT ArgumentStack LevelUp(ArgumentStack&& args)
         const auto cls = args.extract<int32_t>();
         const auto count = args.extract<int32_t>();
         const auto package = args.extract<int32_t>();
+        const auto bypass = static_cast<uint8_t>(args.extract<int32_t>());
+
+        if (cls < 0 || cls >= Globals::Rules()->m_nNumClasses)
+        {
+            LOG_WARNING("LevelUp() called with invalid class %d", cls);
+            return {};
+        }
+
+        if (bypass)
+        {
+            static Hooks::Hook s_GetMeetsPrestigeClassRequirementsHook = Hooks::HookFunction(&CNWSCreatureStats::GetMeetsPrestigeClassRequirements,
+            +[](CNWSCreatureStats *pThis, CNWClass *pClass) -> BOOL
+            {
+                if (s_LevelUpBypass & LEVELUP_BYPASS_PREREQUISITES)
+                    return true;
+                return s_GetMeetsPrestigeClassRequirementsHook->CallOriginal<BOOL>(pThis, pClass);
+            }, Hooks::Order::Late);
+
+            static Hooks::Hook s_GetIsAlignmentAllowedHook = Hooks::HookFunction(&CNWClass::GetIsAlignmentAllowed,
+            +[](CNWClass *pThis, uint8_t nGoodEvil, uint8_t nLawChaos) -> BOOL
+            {
+                if (s_LevelUpBypass & LEVELUP_BYPASS_ALIGNMENT)
+                    return true;
+                return s_GetIsAlignmentAllowedHook->CallOriginal<BOOL>(pThis, nGoodEvil, nLawChaos);
+            }, Hooks::Order::Late);
+
+            if (bypass == LEVELUP_BYPASS_ALL)
+                HookGetIsClassAvailable();
+        }
 
         // Allow leveling outside of regular rules
         bSkipLevelUpValidation = true;
+        s_LevelUpBypass = bypass;
         for (int32_t i = 0; i < count; i++)
         {
             if (!pCreature->m_pStats->LevelUpAutomatic(cls, true, package))
@@ -1274,6 +1393,7 @@ NWNX_EXPORT ArgumentStack LevelUp(ArgumentStack&& args)
         }
         // Restore leveling restrictions
         bSkipLevelUpValidation = false;
+        s_LevelUpBypass = 0;
     }
     return {};
 }
@@ -3586,26 +3706,7 @@ NWNX_EXPORT ArgumentStack GetMulticlassLimit(ArgumentStack&& args)
 
 NWNX_EXPORT ArgumentStack SetMulticlassLimit(ArgumentStack&& args)
 {
-    static Hooks::Hook s_GetIsClassAvailableHook = Hooks::HookFunction(&CNWSCreatureStats::GetIsClassAvailable,
-    +[](CNWSCreatureStats *pThis, uint8_t nClass) -> BOOL
-    {
-        if (pThis->m_bIsPC)
-        {
-            const auto limit = pThis->m_pBaseCreature->nwnxGet<int32_t>("MULTICLASS_LIMIT");
-            if (limit.has_value() && pThis->m_nNumMultiClasses >= limit.value())
-            {
-                for (int i = 0; i < pThis->m_nNumMultiClasses; ++i)
-                {
-                    if (pThis->m_ClassInfo[i].m_nClass == nClass)
-                        return s_GetIsClassAvailableHook->CallOriginal<BOOL>(pThis, nClass);
-                }
-
-                return 0;
-            }
-        }
-
-        return s_GetIsClassAvailableHook->CallOriginal<BOOL>(pThis, nClass);
-    }, Hooks::Order::Late);
+    HookGetIsClassAvailable();
 
     if (auto *pCreature = Utils::PopCreature(args))
     {
@@ -3663,6 +3764,49 @@ NWNX_EXPORT ArgumentStack ModifyNumberBonusSpells(ArgumentStack&& args)
         const auto nDelta = args.extract<int32_t>();
 
         pCreature->m_pStats->ModifyNumberBonusSpells(nMultiClass, nSpellLevel, nDelta);
+    }
+
+    return {};
+}
+
+NWNX_EXPORT ArgumentStack SetItemVisibleWhileCasting(ArgumentStack&& args)
+{
+    // The client hides wielded items during a casting animation unless one of
+    // them is the item the spell is cast from. Report the chosen hand's item as
+    // the cast item, only in the update sent to clients.
+    static Hooks::Hook s_WriteGameObjUpdate_UpdateObjectHook =
+            Hooks::HookFunction(&CNWSMessage::WriteGameObjUpdate_UpdateObject,
+            +[](CNWSMessage *pMessage, CNWSPlayer *pPlayer, CNWSObject *pAreaObject, CLastUpdateObject *pLastUpdateObject,
+                uint32_t nObjectUpdatesRequired, uint32_t nObjectAppearanceUpdatesRequired) -> void
+            {
+                auto *pCreature = Utils::AsNWSCreature(pAreaObject);
+                CNWSItem *pItem = nullptr;
+                if (pCreature && pCreature->m_pInventory && pCreature->m_oidLastSpellCastItem == Constants::OBJECT_INVALID)
+                {
+                    if (auto slot = pCreature->nwnxGet<int32_t>("IVWC"))
+                        pItem = pCreature->m_pInventory->GetItemInSlot(1 << *slot);
+                }
+
+                if (!pItem)
+                    return s_WriteGameObjUpdate_UpdateObjectHook->CallOriginal<void>(pMessage, pPlayer, pAreaObject,
+                            pLastUpdateObject, nObjectUpdatesRequired, nObjectAppearanceUpdatesRequired);
+
+                pCreature->m_oidLastSpellCastItem = pItem->m_idSelf;
+                s_WriteGameObjUpdate_UpdateObjectHook->CallOriginal<void>(pMessage, pPlayer, pAreaObject,
+                        pLastUpdateObject, nObjectUpdatesRequired, nObjectAppearanceUpdatesRequired);
+                pCreature->m_oidLastSpellCastItem = Constants::OBJECT_INVALID;
+            }, Hooks::Order::Late);
+
+    if (auto *pCreature = Utils::PopCreature(args))
+    {
+        const auto slot = args.extract<int32_t>();
+          ASSERT_OR_THROW(slot < 0 || slot == Constants::InventorySlot::RightHand || slot == Constants::InventorySlot::LeftHand);
+        const auto persist = !!args.extract<int32_t>();
+
+        if (slot < 0)
+            pCreature->nwnxRemove("IVWC");
+        else
+            pCreature->nwnxSet("IVWC", slot, persist);
     }
 
     return {};
