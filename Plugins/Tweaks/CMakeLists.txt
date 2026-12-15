@@ -17,6 +17,7 @@ add_plugin(Tweaks
     "FixGreaterSanctuaryBug.cpp"
     "FixInventoryPanelOwnerCrash.cpp"
     "FixNuiEventCrash.cpp"
+    "FixMessageStringLength.cpp"
     "FixSkillCheckDisplay.cpp"
     "FixSplitItemInForeignContainer.cpp"
     "FixStaleItemsInItemRepository.cpp"
