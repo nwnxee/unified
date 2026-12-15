@@ -16,6 +16,7 @@ add_plugin(Tweaks
     "FixDispelEffectLevels.cpp"
     "FixGreaterSanctuaryBug.cpp"
     "FixInventoryPanelOwnerCrash.cpp"
+    "FixItemPropertyRemovedStaleEffects.cpp"
     "FixNuiEventCrash.cpp"
     "FixSkillCheckDisplay.cpp"
     "FixSplitItemInForeignContainer.cpp"
