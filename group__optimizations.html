@@ -122,7 +122,7 @@ Environment Variables</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>NWNX_OPTIMIZATIONS_CACHE_DEBUGGER_INSTANCES</code>   </td><td class="markdownTableBodyCenter">true/false   </td><td class="markdownTableBodyNone">Caches all nwscript debugger instances, improving GetScriptBacktrace() performance    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>NWNX_OPTIMIZATIONS_CACHE_SCRIPTS</code>   </td><td class="markdownTableBodyCenter">true/false   </td><td class="markdownTableBodyNone">Caches all scripts, improving performance    </td></tr>
+<td class="markdownTableBodyNone"><code>NWNX_OPTIMIZATIONS_CACHE_SCRIPTS</code>   </td><td class="markdownTableBodyCenter">true/false   </td><td class="markdownTableBodyNone">Caches compiled scripts by name instead of reading them from disk on every run. An entry is dropped when ResMan's sources change (folders, haks, NWSync, overrides, a compiler writing the script), and a script served from a loose file is re-checked (one <code>stat</code>) at most once a second, so a file replaced in <code>development/</code> runs within a second    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG</code>   </td><td class="markdownTableBodyCenter">true/false   </td><td class="markdownTableBodyNone">Keeps the tag lookup table in a hash map, speeding up <code>GetObjectByTag()</code> and the creation and destruction of tagged objects. Results and their order are the same as without it   </td></tr>
 </table>
@@ -132,7 +132,7 @@ Environment Variables</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Thu Dec 10 2026 03:05:10 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Sun Dec 20 2026 04:16:27 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="dark/">Dark version</a>
 				</li>

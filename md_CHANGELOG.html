@@ -188,6 +188,7 @@ Removed</h2>
 <h2><a class="anchor" id="autotoc_md17"></a>
 Fixed</h2>
 <ul>
+<li>Optimizations: <code>CACHE_SCRIPTS</code> and <code>CACHE_SCRIPT_CHUNKS</code> key their caches by script name and chunk text instead of a 32-bit hash, so two names can no longer run each other's code, and drop cached scripts when ResMan's sources change (folders, haks, NWSync, overrides, compiler writes, files changed in a folder).</li>
 <li>Player: <code>PossessCreature()</code> with <code>bMindImmune = FALSE</code> now removes the possessor's mind immunity, and the immunity no longer stays after unpossessing when <code>PossessCreature()</code> was called from a spell script.</li>
 <li>Ruby: the plugin is skipped when the Ruby headers aren't found, instead of failing the build on <code>ruby.h</code>.</li>
 <li>Race: favored enemy bonuses now use each race's <code>FavoredEnemyFeat</code> from racialtypes.2da, as the engine does, instead of a hardcoded list of the base races.</li>
@@ -1774,7 +1775,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Thu Dec 10 2026 03:05:10 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Sun Dec 20 2026 04:16:27 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="dark/">Dark version</a>
 				</li>
