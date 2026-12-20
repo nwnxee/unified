@@ -6,6 +6,7 @@
 #include "API/CNWSObject.hpp"
 #include "tsl/robin_map.h"
 #include <algorithm>
+#include <string_view>
 
 namespace Optimizations
 {
@@ -22,24 +23,109 @@ using namespace NWNXLib::API::Constants;
 //   most recently added object, and SetTag() (a remove and an add) moves an object to the front.
 // Each bucket is kept oldest first, so adding is a push_back and stock ordinal n is bucket[size - 1 - n].
 
-static constexpr int32_t MAX_TAG_LENGTH = 64;
+static constexpr uint32_t MAX_TAG_LENGTH = 64;
 
-static tsl::robin_pg_map<CExoString, std::vector<OBJECT_ID>> s_lookupTable;
+// The table key: the tag's first 64 characters, viewed in place so lookups don't allocate.
+static std::string_view TableKey(const CExoString& sTag)
+{
+    return {sTag.CStr(), std::min(sTag.GetLength(), MAX_TAG_LENGTH)};
+}
+
+struct TagHash
+{
+    using is_transparent = void;
+    size_t operator()(std::string_view s) const { return std::hash<std::string_view>{}(s); }
+    size_t operator()(const CExoString& s) const { return (*this)(std::string_view(s.CStr(), s.GetLength())); }
+};
+
+struct TagEqual
+{
+    using is_transparent = void;
+    static std::string_view View(std::string_view s) { return s; }
+    static std::string_view View(const CExoString& s) { return {s.CStr(), s.GetLength()}; }
+    template <typename A, typename B>
+    bool operator()(const A& a, const B& b) const { return View(a) == View(b); }
+};
+
+static tsl::robin_pg_map<CExoString, std::vector<OBJECT_ID>, TagHash, TagEqual> s_lookupTable;
 static Hooks::Hook s_loadModuleStartHook;
 
-static CExoString TableKey(const CExoString& sTag)
+// Untagged objects can be most of the table, so they get a list with cheap removal: removed slots are
+// left as holes and compacted later, keeping the oldest first order.
+struct UntaggedList
 {
-    return sTag.GetLength() > MAX_TAG_LENGTH ? sTag.Left(MAX_TAG_LENGTH) : sTag;
-}
+    struct Where { uint32_t newest; uint32_t copies; };
+
+    std::vector<OBJECT_ID> slots;
+    tsl::robin_map<OBJECT_ID, Where> where;
+    size_t holes = 0;
+
+    void Add(OBJECT_ID oid)
+    {
+        auto& w = where[oid];
+        w.newest = slots.size();
+        w.copies++;
+        slots.push_back(oid);
+    }
+
+    bool Remove(OBJECT_ID oid)
+    {
+        auto it = where.find(oid);
+        if (it == where.end())
+            return false;
+
+        const uint32_t pos = it->second.newest;
+        slots[pos] = OBJECT_INVALID;
+        holes++;
+        if (--it.value().copies == 0)
+            where.erase(it);
+        else
+            it.value().newest = std::find(slots.rbegin() + (slots.size() - pos), slots.rend(), oid).base() - slots.begin() - 1;
+
+        if (holes > 1024 && holes * 2 > slots.size())
+            Compact();
+        return true;
+    }
+
+    void Compact()
+    {
+        slots.erase(std::remove(slots.begin(), slots.end(), OBJECT_INVALID), slots.end());
+        holes = 0;
+        for (uint32_t i = 0; i < slots.size(); i++)
+            where[slots[i]].newest = i;
+    }
+
+    void Clear()
+    {
+        slots.clear();
+        where.clear();
+        holes = 0;
+    }
+};
+static UntaggedList s_untagged;
 
 static BOOL AddObjectToLookupTable(CNWSModule*, CExoString sTag, OBJECT_ID oidObject)
 {
-    s_lookupTable[TableKey(sTag)].push_back(oidObject);
+    if (sTag.IsEmpty())
+    {
+        s_untagged.Add(oidObject);
+        return true;
+    }
+
+    const auto key = TableKey(sTag);
+    auto iter = s_lookupTable.find(key);
+    if (iter == std::end(s_lookupTable))
+        iter = s_lookupTable.emplace(sTag.GetLength() > MAX_TAG_LENGTH ? CExoString(key.data(), key.size()) : std::move(sTag),
+                                     std::vector<OBJECT_ID>{}).first;
+    iter.value().push_back(oidObject);
     return true;
 }
 
 static BOOL RemoveObjectFromLookupTable(CNWSModule*, CExoString sTag, OBJECT_ID oidObject)
 {
+    if (sTag.IsEmpty())
+        return s_untagged.Remove(oidObject);
+
     if (auto iter = s_lookupTable.find(TableKey(sTag)); iter != std::end(s_lookupTable))
     {
         std::vector<OBJECT_ID>& bucket = iter.value();
@@ -70,21 +156,29 @@ static OBJECT_ID FindObjectByTagOrdinal(CNWSModule*, const CExoString& sTag, uin
     return OBJECT_INVALID;
 }
 
+static OBJECT_ID FindNthOfType(const std::vector<OBJECT_ID>& bucket, int32_t nObjectType, uint32_t nNth)
+{
+    for (auto it = bucket.rbegin(); it != bucket.rend(); ++it)
+    {
+        if (*it == OBJECT_INVALID)
+            continue;
+        if (CGameObject* obj = Utils::GetGameObject(*it); obj && obj->m_nObjectType == nObjectType)
+        {
+            if (nNth-- == 0)
+                return *it;
+        }
+    }
+    return OBJECT_INVALID;
+}
+
 // Used by the game to find waypoint and transition targets. Stock has no empty tag check here, so neither do we.
 static OBJECT_ID FindObjectByTagTypeOrdinal(CNWSModule*, const CExoString& sTag, int32_t nObjectType, uint32_t nNth)
 {
+    if (sTag.IsEmpty())
+        return FindNthOfType(s_untagged.slots, nObjectType, nNth);
+
     if (auto iter = s_lookupTable.find(TableKey(sTag)); iter != std::end(s_lookupTable))
-    {
-        const std::vector<OBJECT_ID>& bucket = iter->second;
-        for (auto it = bucket.rbegin(); it != bucket.rend(); ++it)
-        {
-            if (CGameObject* obj = Utils::GetGameObject(*it); obj && obj->m_nObjectType == nObjectType)
-            {
-                if (nNth-- == 0)
-                    return *it;
-            }
-        }
-    }
+        return FindNthOfType(iter->second, nObjectType, nNth);
 
     return OBJECT_INVALID;
 }
@@ -94,6 +188,7 @@ static uint32_t LoadModuleStart(CNWSModule* pModule, CExoString sModuleName, BOO
                                 const NWSync::Advertisement& nwsyncModuleSourceAdvert)
 {
     s_lookupTable.clear();
+    s_untagged.Clear();
     return s_loadModuleStartHook->CallOriginal<uint32_t>(pModule, sModuleName, bIsSaveGame, nSourceType, nwsyncModuleSourceAdvert);
 }
 

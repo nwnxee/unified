@@ -20,6 +20,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Tweaks: added `NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH` which fixes a server crash when an open inventory panel's owner is not (or no longer) a creature.
 - Tweaks: added `NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH` which fixes a server crash when a creature jumps to another area while linked to an area of effect that is in no area.
 - Tweaks: added `NWNX_TWEAKS_FIX_CP1252_FROM_UTF8` so ’ “ ” € … and the rest of cp1252 0x80-0x9F survive the engine's UTF-8 conversion (JsonGetString(), JsonToObject(), NUI) instead of becoming `?`.
+- Tweaks: added `NWNX_TWEAKS_FIX_SANCTUARY_TURNED_HOSTILE` so sanctuary hides its target from creatures that saw it before turning hostile.
 - Events: Added events `NWNX_ON_ABILITY_CHANGE_{BEFORE|AFTER}` which fire when an ability of a player changes.
 - Events: Added `NWNX_EVENT_INIT_ON_FIRST_SUBSCRIBE` messagebus message as a wrapper for the `InitOnFirstSubscribe` function. Broadcasts `NWNX_EVENT_INIT_ON_FIRST_SUBSCRIBE_CALLBACK` message when a registered event gets subscribed to.
 - Tweaks: Added `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` to enable character list sorting by last played date
@@ -69,6 +70,8 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - HTTPClient: Enable three custom fields to pass to response.
 - Core: per-object storage lookups (`nwnxGet`) no longer copy the whole map, or create storage for objects that have none, on every call; this speeds up the Appearance and Player per-object update hooks.
 - Race: the effect-apply hook no longer adds a child-race map entry for every new effect parameter or copies the child list, and does nothing when no child races are set.
+- ItemAppearance: `GetRandomWeaponAppearance()` caches each item class's choice lists, and returns -1 at once for an item class whose rules allow no weapon instead of searching for one on every call.
+- Optimizations: `NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG` no longer copies the tag on every lookup, add and remove, and keeps untagged objects in a list of their own so removing one is cheap.
 
 ### Deprecated
 - N/A
@@ -77,6 +80,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Removed NWNX_Lua and NWNX_SpellChecker due to presumably being unused and bitrotten.
 
 ### Fixed
+- Optimizations: `CACHE_SCRIPTS` and `CACHE_SCRIPT_CHUNKS` key their caches by script name and chunk text instead of a 32-bit hash, so two names can no longer run each other's code, and drop cached scripts when ResMan's sources change (folders, haks, NWSync, overrides, compiler writes, files changed in a folder).
 - Player: `PossessCreature()` with `bMindImmune = FALSE` now removes the possessor's mind immunity, and the immunity no longer stays after unpossessing when `PossessCreature()` was called from a spell script.
 - Ruby: the plugin is skipped when the Ruby headers aren't found, instead of failing the build on `ruby.h`.
 - Race: favored enemy bonuses now use each race's `FavoredEnemyFeat` from racialtypes.2da, as the engine does, instead of a hardcoded list of the base races.

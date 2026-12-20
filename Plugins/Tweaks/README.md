@@ -22,6 +22,7 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_DEAD_CREATURES_TRIGGER_ON_AREA_EXIT` | true or false | Dead creatures will fire the on area exit event. |
 | `NWNX_TWEAKS_PRESERVE_ACTIONS_ON_DM_POSSESS` | true or false | DMs possessing a creature will not clear their actions. |
 | `NWNX_TWEAKS_FIX_GREATER_SANCTUARY_BUG` | true or false | Fixes a bug with greater sanctuary. |
+| `NWNX_TWEAKS_FIX_SANCTUARY_TURNED_HOSTILE` | true or false | Sanctuary (and EffectEthereal) hides its target from a creature that saw the target while neutral and then turned hostile. Without it the engine never records the sanctuary result for that creature, which keeps seeing and attacking the target until it loses track of it. |
 | `NWNX_TWEAKS_FAST_ITEM_REPOSITORY_FIND_POSITION` | true or false | Finding a free spot in a store, container or inventory takes time linear in the number of items instead of quadratic. See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_fast_item_repository_find_position). |
 | `NWNX_TWEAKS_FIX_SKILL_CHECK_DISPLAY` | true or false | Skill check feedback with a DC over 127 (or a modifier outside -128..127) is shown with the real numbers. See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_fix_skill_check_display). |
 | `NWNX_TWEAKS_ITEM_CHARGES_COST_MODE` | Between 1 and 3 | See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_item_charges_cost_mode). |
