@@ -12,6 +12,7 @@ add_plugin(Tweaks
     "DisplayNumAttacksOverrideInCharacterSheet.cpp"
     "FixAoEJumpWithoutAreaCrash.cpp"
     "FixArmorDexBonusUnderOne.cpp"
+    "FixCp1252FromUTF8.cpp"
     "FastItemRepositoryFindPosition.cpp"
     "FixDispelEffectLevels.cpp"
     "FixGreaterSanctuaryBug.cpp"
