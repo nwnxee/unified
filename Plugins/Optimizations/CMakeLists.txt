@@ -6,5 +6,6 @@ add_plugin(Optimizations
         "CacheScriptChunks.cpp"
         "CacheDebuggerInstances.cpp"
         "CacheScripts.cpp"
+        "ScriptCacheInvalidation.cpp"
         "GetObjectByTag.cpp"
 )
