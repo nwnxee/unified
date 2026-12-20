@@ -218,6 +218,7 @@ Fixed</h2>
 <li>ELC: fixed a crash when an ELC script skipped an INVALID_FEAT/INVALID_SPELL failure, or NON_PLAYER_RACE/CLASS for an id outside the 2da.</li>
 <li>Area/Optimizations: fixed player TURDs being treated as sound objects (crash in NWNX_Area_ExportGIT after a player logged out, corruption in RotateArea).</li>
 <li>Core: Fixed codepage &lt;-&gt; UTF-8 conversion: cp1252 0x80-0x9F (€ ’ “ ” — … ™), cp1250/cp1251 characters above U+07FF, and U+0080-U+00FF on cp1250/cp1251 now convert correctly; malformed UTF-8 no longer corrupts the next character. Conversion is also several times faster.</li>
+<li>Core: cp1252 conversion from UTF-8 reads U+0080-U+009F back as bytes 0x80-0x9F, so text that older NWNX stored that way (e.g. ’ as U+0092 with <code>NWNX_SQL_USE_UTF8</code>) comes back intact instead of as <code>?</code>.</li>
 <li>Core: <code>NWNX_CORE_LOCALE</code> is now case-insensitive, accepts <code>cs</code> for Czech, and warns about unknown values.</li>
 <li>Player: <code>OpenInventory()</code> no longer opens the inventory of a target that isn't a creature, which crashed the server.</li>
 <li>Race: Fixed a heap overflow when an effect with more than 8 integers (e.g. loaded from a character file) was copied from a parent race to its child races.</li>
@@ -1782,7 +1783,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Sun Dec 20 2026 16:28:03 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Sun Dec 20 2026 16:28:35 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="dark/">Dark version</a>
 				</li>
