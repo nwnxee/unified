@@ -59,6 +59,7 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_RESIST_ENERGY_STACKS_WITH_EPIC_ENERGY_RESISTANCE` | true or false | Resist Energy feats stack with Epic Energy Resistance. |
 | `NWNX_TWEAKS_UNHARDCODE_SPECIAL_ABILITY_TARGET_TYPE` | true or false | Allows special abilities to be used on target types other than creatures. |
 | `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` | true or false | Servervault characters will be sorted by last time played date, instead of character name in the character list. |
+| `NWNX_TWEAKS_OPEN_BAGS_WHILE_SITTING` | true or false | A player sitting on a seat can open and close the bags they carry without standing up. Not while paralysed, stunned, asleep, petrified or uncommandable. |
 | `NWNX_TWEAKS_FIX_CP1252_FROM_UTF8` | true or false | UTF-8 is converted to the whole cp1252 codepage, so ’ “ ” € … and the rest of 0x80-0x9F survive JsonString() -> JsonGetString(), JsonToObject() and NUI text instead of becoming `?`. See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_fix_cp1252_from_utf8). |
 | `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE_NUM_CHARS` | Between 1 and 2097152 | This number of servervault characters will be sorted by date, the rest alphabetically. Defaults to the max value if not set. `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` has to be `true` for this to have an effect. |
 | `NWNX_TWEAKS_FIX_NUI_EVENT_CRASH` | true or false | A NUI event that makes the engine throw an exception (e.g. a string with invalid UTF-8) is dropped instead of aborting the server. |

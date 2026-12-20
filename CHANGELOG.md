@@ -19,6 +19,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Tweaks: added `NWNX_TWEAKS_FIX_STALE_ITEMS_IN_ITEM_REPOSITORY` which fixes a server crash when an inventory holds an item ID that no longer resolves to an item.
 - Tweaks: added `NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH` which fixes a server crash when an open inventory panel's owner is not (or no longer) a creature.
 - Tweaks: added `NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH` which fixes a server crash when a creature jumps to another area while linked to an area of effect that is in no area.
+- Tweaks: added `NWNX_TWEAKS_OPEN_BAGS_WHILE_SITTING` so a player sitting on a seat can open and close their bags without standing up.
 - Tweaks: added `NWNX_TWEAKS_FIX_CP1252_FROM_UTF8` so ’ “ ” € … and the rest of cp1252 0x80-0x9F survive the engine's UTF-8 conversion (JsonGetString(), JsonToObject(), NUI) instead of becoming `?`.
 - Tweaks: added `NWNX_TWEAKS_FIX_SANCTUARY_TURNED_HOSTILE` so sanctuary hides its target from creatures that saw it before turning hostile.
 - Events: Added events `NWNX_ON_ABILITY_CHANGE_{BEFORE|AFTER}` which fire when an ability of a player changes.
