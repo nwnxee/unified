@@ -105,7 +105,12 @@ $(document).ready(function(){initNavTree('group__item.html',''); initResizable()
 <div class="contents">
 
 
-<h3><a id="item"></a>readme</h3><div class="textblock">Functions exposing additional item properties. </div><table class="memberdecls">
+<h3><a id="item"></a>readme</h3><div class="textblock">Functions exposing additional item properties.<h2><a class="anchor" id="autotoc_md519"></a>
+Environment Variables</h2>
+<ul>
+<li><code>NWNX_ITEM_ARMOR_AC_OVERRIDE</code>: true or false. Defaults to false. Lets <code><a class="el" href="group__item.html#ga07867666ec2792ca6342da96849e0ab6" title="Keep an armour&#39;s base AC at nAC whatever chest part it shows.">NWNX_Item_SetArmorClassOverride()</a></code> give an armour a base AC its chest part no longer sets, so it can show any chest model and keep its protection, weight and cost. </li>
+</ul>
+</div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:nwnx__item_8nss"><td class="memItemLeft" align="right" valign="top">file &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="nwnx__item_8nss.html">nwnx_item.nss</a></td></tr>
@@ -167,6 +172,15 @@ Functions</h2></td></tr>
 <tr class="memitem:ga7b59387de39625b53c1c99f56c427eeb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__item.html#ga7b59387de39625b53c1c99f56c427eeb">NWNX_Item_GetMinEquipLevelOverride</a> (object oItem)</td></tr>
 <tr class="memdesc:ga7b59387de39625b53c1c99f56c427eeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the applied override to the Minimum Level to Equip (Item Level Restriction).  <a href="group__item.html#ga7b59387de39625b53c1c99f56c427eeb">More...</a><br /></td></tr>
 <tr class="separator:ga7b59387de39625b53c1c99f56c427eeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga07867666ec2792ca6342da96849e0ab6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__item.html#ga07867666ec2792ca6342da96849e0ab6">NWNX_Item_SetArmorClassOverride</a> (object oItem, int nAC)</td></tr>
+<tr class="memdesc:ga07867666ec2792ca6342da96849e0ab6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep an armour's base AC at nAC whatever chest part it shows.  <a href="group__item.html#ga07867666ec2792ca6342da96849e0ab6">More...</a><br /></td></tr>
+<tr class="separator:ga07867666ec2792ca6342da96849e0ab6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga402c9c1f7d988154f9eb71b24371e77d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__item.html#ga402c9c1f7d988154f9eb71b24371e77d">NWNX_Item_GetArmorClassOverride</a> (object oItem)</td></tr>
+<tr class="memdesc:ga402c9c1f7d988154f9eb71b24371e77d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the base AC an armour keeps whatever its chest part.  <a href="group__item.html#ga402c9c1f7d988154f9eb71b24371e77d">More...</a><br /></td></tr>
+<tr class="separator:ga402c9c1f7d988154f9eb71b24371e77d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1cf4b4483e7844ee506bfb722a240381"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__item.html#ga1cf4b4483e7844ee506bfb722a240381">NWNX_Item_ClearArmorClassOverride</a> (object oItem)</td></tr>
+<tr class="memdesc:ga1cf4b4483e7844ee506bfb722a240381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Let an armour's chest part set its base AC again.  <a href="group__item.html#ga1cf4b4483e7844ee506bfb722a240381">More...</a><br /></td></tr>
+<tr class="separator:ga1cf4b4483e7844ee506bfb722a240381"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="ga9464b3a05fa000e593e9b5780c16c13e"></a>
@@ -205,7 +219,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00148">148</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00164">164</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -250,7 +264,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00155">155</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00171">171</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -291,7 +305,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00162">162</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00178">178</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -320,7 +334,7 @@ This value will also revert if item is identified or player relogs into server. 
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The base gold piece value for the item. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00169">169</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00185">185</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -349,7 +363,7 @@ This value will also revert if item is identified or player relogs into server. 
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The additional gold piece value for the item. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00176">176</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00192">192</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -389,7 +403,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00183">183</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00199">199</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -459,7 +473,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00190">190</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00206">206</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -488,7 +502,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00268">268</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00284">284</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -517,7 +531,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00274">274</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00290">290</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -547,7 +561,7 @@ This value will also revert if item is identified or player relogs into server. 
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A string representing the item's appearance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00200">200</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00216">216</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -586,7 +600,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00207">207</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00223">223</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -615,7 +629,7 @@ This value will also revert if item is identified or player relogs into server. 
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The base armor class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00214">214</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00230">230</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -644,7 +658,7 @@ This value will also revert if item is identified or player relogs into server. 
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The minimum level required to equip the item. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00221">221</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00237">237</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -692,7 +706,7 @@ This value will also revert if item is identified or player relogs into server. 
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>TRUE if the item was successfully moved to the target, otherwise FALSE </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00228">228</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00244">244</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -740,7 +754,7 @@ This value will also revert if item is identified or player relogs into server. 
 <dl class="section note"><dt>Note</dt><dd>This function (or override partner) must be used each server reset to re-enable persistence. Recommended use on OBJECT_INVALID OnModuleLoad. </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>if Persistence is FALSE, or not re-enabled, beware characters may trigger ELC logging in with now-invalid ItemLevelRestrictions equipped. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00237">237</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00253">253</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -768,7 +782,7 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00245">245</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00261">261</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -816,7 +830,7 @@ This value will also revert if item is identified or player relogs into server. 
 <dl class="section note"><dt>Note</dt><dd>This function (or modifier partner) must be used each server reset to re-enable persistence. Recommended use on OBJECT_INVALID OnModuleLoad. </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>if Persistence is FALSE, or not re-enabled, beware characters may trigger ELC logging in with now-invalid ItemLevelRestrictions equipped. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00252">252</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00268">268</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -844,7 +858,105 @@ This value will also revert if item is identified or player relogs into server. 
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00261">261</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00277">277</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+
+</div>
+</div>
+<a id="ga07867666ec2792ca6342da96849e0ab6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga07867666ec2792ca6342da96849e0ab6">&#9670;&nbsp;</a></span>NWNX_Item_SetArmorClassOverride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NWNX_Item_SetArmorClassOverride </td>
+          <td>(</td>
+          <td class="paramtype">object&#160;</td>
+          <td class="paramname"><em>oItem</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>nAC</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Keep an armour's base AC at nAC whatever chest part it shows. </p>
+<dl class="section note"><dt>Note</dt><dd>Needs NWNX_ITEM_ARMOR_AC_OVERRIDE=true. Persists, and copies with the item. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>The AC sets armor.2da's max Dex, check penalty, spell failure, weight and cost. Set it before the armour is worn: a creature wearing it keeps the old values until it equips it again. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">oItem</td><td>The armour. </td></tr>
+    <tr><td class="paramname">nAC</td><td>The base AC. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00296">296</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+
+</div>
+</div>
+<a id="ga402c9c1f7d988154f9eb71b24371e77d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga402c9c1f7d988154f9eb71b24371e77d">&#9670;&nbsp;</a></span>NWNX_Item_GetArmorClassOverride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int NWNX_Item_GetArmorClassOverride </td>
+          <td>(</td>
+          <td class="paramtype">object&#160;</td>
+          <td class="paramname"><em>oItem</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the base AC an armour keeps whatever its chest part. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">oItem</td><td>The armour. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The AC, or -1 if it has none (its chest part sets its AC). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00303">303</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
+
+</div>
+</div>
+<a id="ga1cf4b4483e7844ee506bfb722a240381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1cf4b4483e7844ee506bfb722a240381">&#9670;&nbsp;</a></span>NWNX_Item_ClearArmorClassOverride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NWNX_Item_ClearArmorClassOverride </td>
+          <td>(</td>
+          <td class="paramtype">object&#160;</td>
+          <td class="paramname"><em>oItem</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Let an armour's chest part set its base AC again. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">oItem</td><td>The armour. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="nwnx__item_8nss_source.html#l00310">310</a> of file <a class="el" href="nwnx__item_8nss_source.html">nwnx_item.nss</a>.</p>
 
 </div>
 </div>
@@ -854,7 +966,7 @@ This value will also revert if item is identified or player relogs into server. 
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Sun Dec 20 2026 16:27:36 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Sun Dec 20 2026 16:28:05 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>

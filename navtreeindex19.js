@@ -1,5 +1,12 @@
 var NAVTREEINDEX19 =
 {
+"structNWNX__Area__AreaWind.html":[0,5,3],
+"structNWNX__Area__AreaWind.html#a744389d2f740e111f565e55d52f65a80":[0,5,3,3],
+"structNWNX__Area__AreaWind.html#a95e64a6c93e72aaf96cd4cdd4706fc23":[0,5,3,2],
+"structNWNX__Area__AreaWind.html#aae39cd5f7fec88ca3b99388667d5c906":[0,5,3,1],
+"structNWNX__Area__AreaWind.html#ad703008e4250d2752b1c49c3a73116ef":[0,5,3,0],
+"structNWNX__Area__TileInfo.html":[0,5,2],
+"structNWNX__Area__TileInfo.html#a2272f4e3492d04d21fd90b15fe1db78d":[0,5,2,0],
 "structNWNX__Area__TileInfo.html#a3d62c52ed6d20acdfd5468396e6d62a1":[0,5,2,2],
 "structNWNX__Area__TileInfo.html#a8f251dcba2c20218ca755ad14ac30bf6":[0,5,2,3],
 "structNWNX__Area__TileInfo.html#a9401d512230306a66f9896d24847f2f2":[0,5,2,4],
@@ -242,12 +249,5 @@ var NAVTREEINDEX19 =
 "structNWNX__SkillRanks__SkillFeat.html#a22471ab7b2b7e7d3ea8b9b3a2c14fd07":[0,38,2,3],
 "structNWNX__SkillRanks__SkillFeat.html#a349f2205b03ebd3c5ed0635dff56d2d2":[0,38,2,5],
 "structNWNX__SkillRanks__SkillFeat.html#a534688bf4035fb5b6040e3c798605369":[0,38,2,7],
-"structNWNX__SkillRanks__SkillFeat.html#a73f5be9c11646af553b30000b2a72da7":[0,38,2,0],
-"structNWNX__SkillRanks__SkillFeat.html#a7dd800dcb05d188252a50c070ae71f2b":[0,38,2,9],
-"structNWNX__SkillRanks__SkillFeat.html#aae9925da408c3283b3fde29b1ebfec20":[0,38,2,4],
-"structNWNX__SkillRanks__SkillFeat.html#ac10e1f8652735b57a5bd1f1533a80742":[0,38,2,2],
-"structNWNX__SkillRanks__SkillFeat.html#af739ed67510b85727943101c94b4b1f3":[0,38,2,8],
-"structNWNX__SkillRanks__SkillFeat.html#af74a42efd47b5f9bc738cd7b6759a4b7":[0,38,2,6],
-"structNWNX__Tileset__CustomTileData.html":[0,42,6],
-"structNWNX__Tileset__CustomTileData.html#a031372788579109aea15190cc9f669e1":[0,42,6,3]
+"structNWNX__SkillRanks__SkillFeat.html#a73f5be9c11646af553b30000b2a72da7":[0,38,2,0]
 };

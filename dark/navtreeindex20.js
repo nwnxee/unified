@@ -1,5 +1,12 @@
 var NAVTREEINDEX20 =
 {
+"structNWNX__SkillRanks__SkillFeat.html#a7dd800dcb05d188252a50c070ae71f2b":[0,38,2,9],
+"structNWNX__SkillRanks__SkillFeat.html#aae9925da408c3283b3fde29b1ebfec20":[0,38,2,4],
+"structNWNX__SkillRanks__SkillFeat.html#ac10e1f8652735b57a5bd1f1533a80742":[0,38,2,2],
+"structNWNX__SkillRanks__SkillFeat.html#af739ed67510b85727943101c94b4b1f3":[0,38,2,8],
+"structNWNX__SkillRanks__SkillFeat.html#af74a42efd47b5f9bc738cd7b6759a4b7":[0,38,2,6],
+"structNWNX__Tileset__CustomTileData.html":[0,42,6],
+"structNWNX__Tileset__CustomTileData.html#a031372788579109aea15190cc9f669e1":[0,42,6,3],
 "structNWNX__Tileset__CustomTileData.html#a03d7816f7820a8a5ce99e487c490da55":[0,42,6,2],
 "structNWNX__Tileset__CustomTileData.html#a1aed6d385d1dabe3ebd93d34db2b471b":[0,42,6,4],
 "structNWNX__Tileset__CustomTileData.html#a1bee0e1c334d3b979be6aca7649c7151":[0,42,6,0],

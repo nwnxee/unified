@@ -55,15 +55,15 @@ var NAVTREEINDEX =
 "group__feat.html#autotoc_md505",
 "group__feedback.html#ga493f12d5222d93ef969bda5b2dc77df9",
 "group__feedback.html#gabad2794ffc6d911e3cea67a71ed7181f",
-"group__itemappearance.html#ga50dbbd7cdb66a00afc69b101de39350d",
-"group__object.html#gaf0263fbe80a9703b80532502160c1fd7",
-"group__player.html#gadd7e638820452402763d64737369bde8",
-"group__sql.html#autotoc_md644",
-"group__util.html#gac7c3717541176f4e20e5824aa2668dd0",
-"nwnx__race_8nss_source.html",
-"nwnx__redis__short_8nss.html#a17b9dfcc5cb7170f358f2156f090434c",
-"structNWNX__Area__TileInfo.html#a3d62c52ed6d20acdfd5468396e6d62a1",
-"structNWNX__Tileset__CustomTileData.html#a03d7816f7820a8a5ce99e487c490da55"
+"group__itemappearance.html#ga0ee17ff98d66cd71a9ebbadff9e813db",
+"group__object.html#gae1de0d766b2f4a005f7c7a3fdab53b0b",
+"group__player.html#gacf6c81cfaffdfcc9380e54332738148f",
+"group__skillranks.html#gaf46fd7507a97f894f3e17b0d2c0e8eea",
+"group__util.html#gabe413b0610a460dfc310fafc1149ba6d",
+"nwnx__player_8nss.html#a298b9ee34689c819b0b7a374319dccf4",
+"nwnx__redis__short_8nss.html#a095de03bdae6ab47dc5c839884888bef",
+"structNWNX__Area__AreaWind.html",
+"structNWNX__SkillRanks__SkillFeat.html#a7dd800dcb05d188252a50c070ae71f2b"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

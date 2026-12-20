@@ -19,5 +19,8 @@ var group__item =
     [ "NWNX_Item_SetMinEquipLevelModifier", "group__item.html#gacca0831113a52a693aaba0e3ba87a443", null ],
     [ "NWNX_Item_GetMinEquipLevelModifier", "group__item.html#ga5b4f55969e0d549e48614af7e429e2ba", null ],
     [ "NWNX_Item_SetMinEquipLevelOverride", "group__item.html#ga8efd8d37305d3226837d977f081043ea", null ],
-    [ "NWNX_Item_GetMinEquipLevelOverride", "group__item.html#ga7b59387de39625b53c1c99f56c427eeb", null ]
+    [ "NWNX_Item_GetMinEquipLevelOverride", "group__item.html#ga7b59387de39625b53c1c99f56c427eeb", null ],
+    [ "NWNX_Item_SetArmorClassOverride", "group__item.html#ga07867666ec2792ca6342da96849e0ab6", null ],
+    [ "NWNX_Item_GetArmorClassOverride", "group__item.html#ga402c9c1f7d988154f9eb71b24371e77d", null ],
+    [ "NWNX_Item_ClearArmorClassOverride", "group__item.html#ga1cf4b4483e7844ee506bfb722a240381", null ]
 ];
