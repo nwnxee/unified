@@ -119,6 +119,7 @@ Added</h2>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_STALE_ITEMS_IN_ITEM_REPOSITORY</code> which fixes a server crash when an inventory holds an item ID that no longer resolves to an item.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH</code> which fixes a server crash when an open inventory panel's owner is not (or no longer) a creature.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH</code> which fixes a server crash when a creature jumps to another area while linked to an area of effect that is in no area.</li>
+<li>Tweaks: added <code>NWNX_TWEAKS_FIX_CP1252_FROM_UTF8</code> so ’ “ ” € … and the rest of cp1252 0x80-0x9F survive the engine's UTF-8 conversion (JsonGetString(), JsonToObject(), NUI) instead of becoming <code>?</code>.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_SANCTUARY_TURNED_HOSTILE</code> so sanctuary hides its target from creatures that saw it before turning hostile.</li>
 <li>Events: Added events <code>NWNX_ON_ABILITY_CHANGE_{BEFORE|AFTER}</code> which fire when an ability of a player changes.</li>
 <li>Events: Added <code>NWNX_EVENT_INIT_ON_FIRST_SUBSCRIBE</code> messagebus message as a wrapper for the <code>InitOnFirstSubscribe</code> function. Broadcasts <code>NWNX_EVENT_INIT_ON_FIRST_SUBSCRIBE_CALLBACK</code> message when a registered event gets subscribed to.</li>
@@ -1778,7 +1779,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Sun Dec 20 2026 05:54:32 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Sun Dec 20 2026 08:35:46 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="dark/">Dark version</a>
 				</li>

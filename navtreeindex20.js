@@ -1,5 +1,6 @@
 var NAVTREEINDEX20 =
 {
+"structNWNX__Tileset__CustomTileData.html#a03d7816f7820a8a5ce99e487c490da55":[0,42,6,2],
 "structNWNX__Tileset__CustomTileData.html#a1aed6d385d1dabe3ebd93d34db2b471b":[0,42,6,4],
 "structNWNX__Tileset__CustomTileData.html#a1bee0e1c334d3b979be6aca7649c7151":[0,42,6,0],
 "structNWNX__Tileset__CustomTileData.html#a30505568a8b8de5ae31632768738ff65":[0,42,6,1],

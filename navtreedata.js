@@ -59,11 +59,11 @@ var NAVTREEINDEX =
 "group__object.html#gaf0263fbe80a9703b80532502160c1fd7",
 "group__player.html#gadd7e638820452402763d64737369bde8",
 "group__sql.html#autotoc_md644",
-"group__util.html#gaca752230017233486e3563b2a278e328",
-"nwnx__race__2da_8nss.html",
-"nwnx__redis__short_8nss.html#a17db5fc0aa1b751f6b500ac6d2e25c4c",
-"structNWNX__Area__TileInfo.html#a8f251dcba2c20218ca755ad14ac30bf6",
-"structNWNX__Tileset__CustomTileData.html#a1aed6d385d1dabe3ebd93d34db2b471b"
+"group__util.html#gac7c3717541176f4e20e5824aa2668dd0",
+"nwnx__race_8nss_source.html",
+"nwnx__redis__short_8nss.html#a17b9dfcc5cb7170f358f2156f090434c",
+"structNWNX__Area__TileInfo.html#a3d62c52ed6d20acdfd5468396e6d62a1",
+"structNWNX__Tileset__CustomTileData.html#a03d7816f7820a8a5ce99e487c490da55"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

@@ -1,5 +1,6 @@
 var NAVTREEINDEX19 =
 {
+"structNWNX__Area__TileInfo.html#a3d62c52ed6d20acdfd5468396e6d62a1":[0,5,2,2],
 "structNWNX__Area__TileInfo.html#a8f251dcba2c20218ca755ad14ac30bf6":[0,5,2,3],
 "structNWNX__Area__TileInfo.html#a9401d512230306a66f9896d24847f2f2":[0,5,2,4],
 "structNWNX__Area__TileInfo.html#af58eb65e41d9b1cec04ba3af9ff11025":[0,5,2,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX19 =
 "structNWNX__SkillRanks__SkillFeat.html#af739ed67510b85727943101c94b4b1f3":[0,38,2,8],
 "structNWNX__SkillRanks__SkillFeat.html#af74a42efd47b5f9bc738cd7b6759a4b7":[0,38,2,6],
 "structNWNX__Tileset__CustomTileData.html":[0,42,6],
-"structNWNX__Tileset__CustomTileData.html#a031372788579109aea15190cc9f669e1":[0,42,6,3],
-"structNWNX__Tileset__CustomTileData.html#a03d7816f7820a8a5ce99e487c490da55":[0,42,6,2]
+"structNWNX__Tileset__CustomTileData.html#a031372788579109aea15190cc9f669e1":[0,42,6,3]
 };
