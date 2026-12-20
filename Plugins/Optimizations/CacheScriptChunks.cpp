@@ -1,4 +1,4 @@
-#include "nwnx.hpp"
+#include "ScriptCache.hpp"
 
 #include "API/CVirtualMachine.hpp"
 #include "API/CScriptCompiler.hpp"
@@ -10,7 +10,8 @@ namespace Optimizations {
 using namespace NWNXLib;
 using namespace NWNXLib::API;
 
-static std::unordered_map<int32_t, std::pair<DataBlockRef, DataBlockRef>> s_CachedScriptChunks;
+// Keyed by the chunk text itself: a 32-bit hash key ran another chunk's code on a collision.
+static std::unordered_map<std::string, std::pair<DataBlockRef, DataBlockRef>> s_CachedScriptChunks;
 
 void CacheScriptChunks() __attribute__((constructor));
 void CacheScriptChunks()
@@ -18,6 +19,7 @@ void CacheScriptChunks()
     if (Config::Get<bool>("CACHE_SCRIPT_CHUNKS", false))
     {
         LOG_INFO("Caching script chunks");
+        InstallScriptCacheInvalidation();
 
         static Hooks::Hook s_SetUpJITCompiledScript = Hooks::HookFunction(&CVirtualMachine::SetUpJITCompiledScript,
         +[](CVirtualMachine *pVirtualMachine, const CExoString& sScriptChunk, BOOL bWrapIntoMain) -> int32_t
@@ -29,9 +31,9 @@ void CacheScriptChunks()
                 return -633;
             }
 
-            int32_t nHash = sScriptChunk.GetHash();
+            std::string sKey(sScriptChunk.CStr(), sScriptChunk.GetLength());
 
-            auto cachedScript = s_CachedScriptChunks.find(nHash);
+            auto cachedScript = s_CachedScriptChunks.find(sKey);
             if (cachedScript != s_CachedScriptChunks.end())
             {
                 pVirtualMachine->m_pVirtualMachineScript[pVirtualMachine->m_nRecursionLevel].m_sScriptName = "!Chunk";
@@ -74,7 +76,7 @@ void CacheScriptChunks()
 
                 auto pNDB = Globals::ExoResMan()->Get("!Chunk", pVirtualMachine->m_nResTypeDebug);
 
-                s_CachedScriptChunks[nHash] = std::make_pair(pScriptDataBlock, pNDB);
+                s_CachedScriptChunks[std::move(sKey)] = std::make_pair(pScriptDataBlock, pNDB);
 
                 pVirtualMachine->m_pVirtualMachineScript[pVirtualMachine->m_nRecursionLevel].m_sScriptName = "!Chunk";
                 pVirtualMachine->m_pVirtualMachineScript[pVirtualMachine->m_nRecursionLevel].m_nScriptEventID = 0;
@@ -89,6 +91,11 @@ void CacheScriptChunks()
     }
 }
 
+void FlushScriptChunkCache()
+{
+    s_CachedScriptChunks.clear();
+}
+
 // No nwscript export, call it manually.
 extern "C" ArgumentStack FlushCachedChunks(ArgumentStack&& args)
 {
@@ -97,9 +104,7 @@ extern "C" ArgumentStack FlushCachedChunks(ArgumentStack&& args)
     if (scriptChunk.empty())
         s_CachedScriptChunks.clear();
     else
-    {
-        s_CachedScriptChunks.erase(CExoString(scriptChunk).GetHash());
-    }
+        s_CachedScriptChunks.erase(scriptChunk);
 
     return {};
 }
@@ -112,9 +117,7 @@ extern "C" ArgumentStack CacheScriptChunk(ArgumentStack&& args)
     if (scriptChunk.empty())
         return "";
 
-    int32_t nHash = CExoString(scriptChunk).GetHash();
-
-    if (s_CachedScriptChunks.find(nHash) != s_CachedScriptChunks.end())
+    if (s_CachedScriptChunks.find(scriptChunk) != s_CachedScriptChunks.end())
         return "";
 
     int32_t nReturnValue = Globals::VirtualMachine()->m_pJitCompiler->CompileScriptChunk(scriptChunk, wrapIntoMain);
@@ -152,7 +155,7 @@ extern "C" ArgumentStack CacheScriptChunk(ArgumentStack&& args)
 
         auto pNDB = Globals::ExoResMan()->Get("!Chunk", Constants::ResRefType::NDB);
 
-        s_CachedScriptChunks[nHash] = std::make_pair(pScriptDataBlock, pNDB);
+        s_CachedScriptChunks[scriptChunk] = std::make_pair(pScriptDataBlock, pNDB);
     }
 
     return "";

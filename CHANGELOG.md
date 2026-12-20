@@ -69,6 +69,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Core: per-object storage lookups (`nwnxGet`) no longer copy the whole map, or create storage for objects that have none, on every call; this speeds up the Appearance and Player per-object update hooks.
 - Race: the effect-apply hook no longer adds a child-race map entry for every new effect parameter or copies the child list, and does nothing when no child races are set.
 - ItemAppearance: `GetRandomWeaponAppearance()` caches each item class's choice lists, and returns -1 at once for an item class whose rules allow no weapon instead of searching for one on every call.
+- Optimizations: `NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG` no longer copies the tag on every lookup, add and remove, and keeps untagged objects in a list of their own so removing one is cheap.
 
 ### Deprecated
 - N/A
@@ -77,6 +78,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Removed NWNX_Lua and NWNX_SpellChecker due to presumably being unused and bitrotten.
 
 ### Fixed
+- Optimizations: `CACHE_SCRIPTS` and `CACHE_SCRIPT_CHUNKS` key their caches by script name and chunk text instead of a 32-bit hash, so two names can no longer run each other's code, and drop cached scripts when ResMan's sources change (folders, haks, NWSync, overrides, compiler writes, files changed in a folder).
 - Player: `PossessCreature()` with `bMindImmune = FALSE` now removes the possessor's mind immunity, and the immunity no longer stays after unpossessing when `PossessCreature()` was called from a spell script.
 - Ruby: the plugin is skipped when the Ruby headers aren't found, instead of failing the build on `ruby.h`.
 - Race: favored enemy bonuses now use each race's `FavoredEnemyFeat` from racialtypes.2da, as the engine does, instead of a hardcoded list of the base races.
