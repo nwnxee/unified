@@ -39,10 +39,12 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Item: added `NWNX_ITEM_ARMOR_AC_OVERRIDE` and `NWNX_Item_{Set|Get|Clear}ArmorClassOverride()` so an armour keeps its base AC (and with it max Dex, check penalty, spell failure, weight and cost) whatever chest part it shows.
 
 ##### New Plugins
+- Chess: Chess games in plugin memory (legal moves, check, mate, the draw rules, FEN and PGN, using the vendored header-only chess-library) and engine moves from a user-installed Stockfish, computed on a worker thread and delivered by polling or the `NWNX_ON_CHESS_BESTMOVE` event.
 - Watchcat: Improved hang detection. When the main loop stalls, Watchcat repeatedly samples the main thread’s callstack, aggregates the most frequent stacks, and logs them to pinpoint the cause. Stalls that never recover force a fatal shutdown. Do not run alongside the Watchdog: They really don't get along.
 - ItemAppearance: Lists the appearances an item can take, with blacklist and sync rules, and gets the next, previous or a random one for simple items and weapons.
 
 ##### New NWScript Functions
+- Chess: NewGame(), EndGame(), MakeMove(), GetLegalMoves(), GetMoves(), GetFEN(), GetPGN(), GetStatus(), GetSideToMove(), GetPieceAt(), RequestBestMove(), GetBestMoveResult(), GetBestMoveState()
 - Player: GetOpenStore()
 - Player: ReloadResources()
 - Player: GetControllingPlayer()
