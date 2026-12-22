@@ -15,6 +15,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Tweaks: added `NWNX_TWEAKS_FIX_GRID_SEARCH_OUT_OF_BOUNDS` to keep the grid pathfinder (CNWSArea::PlotGridPath) from writing a searched mark outside its array, a heap overflow that crashes the server later, elsewhere.
 - Tweaks: added `NWNX_TWEAKS_FIX_SKILL_CHECK_DISPLAY` to show skill checks with a DC over 127 with the real DC in the combat log.
 - Tweaks: added `NWNX_TWEAKS_FIX_NUI_EVENT_CRASH` which fixes a server crash when a NUI event holds invalid UTF-8.
+- Tweaks: added `NWNX_TWEAKS_FIX_MESSAGE_STRING_LENGTH` which fixes a server crash when a string in a client message is longer than the message.
 - Tweaks: added `NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS` which fixes a server crash when removing an item property frees one of its effects twice.
 - Tweaks: added `NWNX_TWEAKS_FIX_SPLIT_ITEM_IN_FOREIGN_CONTAINER` which refuses to split a stack inside a container owned by another object, as the engine puts the new stack in the wrong inventory, and refuses splits of items with no owner.
 - Tweaks: added `NWNX_TWEAKS_FIX_STALE_ITEMS_IN_ITEM_REPOSITORY` which fixes a server crash when an inventory holds an item ID that no longer resolves to an item.
@@ -84,6 +85,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Removed NWNX_Lua and NWNX_SpellChecker due to presumably being unused and bitrotten.
 
 ### Fixed
+- Events: client message reads stop at the end of the message; the `NWNX_ON_CLIENT_SET_DEVICE_PROPERTY_*` events report the property name lowercased, as the game stores it, and don't fire for a message without a whole property name.
 - Optimizations: `CACHE_SCRIPTS` and `CACHE_SCRIPT_CHUNKS` key their caches by script name and chunk text instead of a 32-bit hash, so two names can no longer run each other's code, and drop cached scripts when ResMan's sources change (folders, haks, NWSync, overrides, compiler writes, files changed in a folder).
 - Player: `PossessCreature()` with `bMindImmune = FALSE` now removes the possessor's mind immunity, and the immunity no longer stays after unpossessing when `PossessCreature()` was called from a spell script.
 - Ruby: the plugin is skipped when the Ruby headers aren't found, instead of failing the build on `ruby.h`.
