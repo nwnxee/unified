@@ -22,6 +22,7 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_DEAD_CREATURES_TRIGGER_ON_AREA_EXIT` | true or false | Dead creatures will fire the on area exit event. |
 | `NWNX_TWEAKS_PRESERVE_ACTIONS_ON_DM_POSSESS` | true or false | DMs possessing a creature will not clear their actions. |
 | `NWNX_TWEAKS_FIX_GREATER_SANCTUARY_BUG` | true or false | Fixes a bug with greater sanctuary. |
+| `NWNX_TWEAKS_FIX_SANCTUARY_TURNED_HOSTILE` | true or false | Sanctuary (and EffectEthereal) hides its target from a creature that saw the target while neutral and then turned hostile. Without it the engine never records the sanctuary result for that creature, which keeps seeing and attacking the target until it loses track of it. |
 | `NWNX_TWEAKS_FAST_ITEM_REPOSITORY_FIND_POSITION` | true or false | Finding a free spot in a store, container or inventory takes time linear in the number of items instead of quadratic. See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_fast_item_repository_find_position). |
 | `NWNX_TWEAKS_FIX_SKILL_CHECK_DISPLAY` | true or false | Skill check feedback with a DC over 127 (or a modifier outside -128..127) is shown with the real numbers. See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_fix_skill_check_display). |
 | `NWNX_TWEAKS_ITEM_CHARGES_COST_MODE` | Between 1 and 3 | See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_item_charges_cost_mode). |
@@ -58,6 +59,8 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_RESIST_ENERGY_STACKS_WITH_EPIC_ENERGY_RESISTANCE` | true or false | Resist Energy feats stack with Epic Energy Resistance. |
 | `NWNX_TWEAKS_UNHARDCODE_SPECIAL_ABILITY_TARGET_TYPE` | true or false | Allows special abilities to be used on target types other than creatures. |
 | `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` | true or false | Servervault characters will be sorted by last time played date, instead of character name in the character list. |
+| `NWNX_TWEAKS_OPEN_BAGS_WHILE_SITTING` | true or false | A player sitting on a seat can open and close the bags they carry without standing up. Not while paralysed, stunned, asleep, petrified or uncommandable. |
+| `NWNX_TWEAKS_FIX_CP1252_FROM_UTF8` | true or false | UTF-8 is converted to the whole cp1252 codepage, so ’ “ ” € … and the rest of 0x80-0x9F survive JsonString() -> JsonGetString(), JsonToObject() and NUI text instead of becoming `?`. See [here](https://github.com/nwnxee/unified/tree/master/Plugins/Tweaks#nwnx_tweaks_fix_cp1252_from_utf8). |
 | `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE_NUM_CHARS` | Between 1 and 2097152 | This number of servervault characters will be sorted by date, the rest alphabetically. Defaults to the max value if not set. `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` has to be `true` for this to have an effect. |
 | `NWNX_TWEAKS_FIX_NUI_EVENT_CRASH` | true or false | A NUI event that makes the engine throw an exception (e.g. a string with invalid UTF-8) is dropped instead of aborting the server. |
 | `NWNX_TWEAKS_FIX_MESSAGE_STRING_LENGTH` | true or false | A string in a client message whose length runs past the end of the message is read as empty instead of crashing the server. |
@@ -65,6 +68,7 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_FIX_STALE_ITEMS_IN_ITEM_REPOSITORY` | true or false | Item IDs that no longer resolve to an item are removed from an inventory before it is sent to a player (`CNWSMessage::WriteRepositoryUpdate`), instead of crashing the server. The removed `NWNX_TWEAKS_FIX_ITEM_NULLPTR_IN_CITEMREPOSITORY` covered `CItemRepository::CalculateContentsWeight`, which the engine now null-checks itself; `WriteRepositoryUpdate` still lacks that check in 8193.37-17. |
 | `NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH` | true or false | An open inventory panel whose owner is not (or no longer) a creature is closed instead of crashing the server. |
 | `NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH` | true or false | A creature jumping to another area while linked to an area of effect that is in no area no longer crashes the server. |
+| `NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS` | true or false | Removing an item property (e.g. unequipping a True Seeing or darkvision item while Darkness has left an inactive blindness) no longer frees one of its effects twice, which crashes the server. |
 
 ## Environment variable values
 
@@ -153,3 +157,11 @@ Warning: This tweak will disable savegame characters getting sent to the client.
 ## NWNX_TWEAKS_FIX_SKILL_CHECK_DISPLAY
 
 The skill check message only has room for a DC up to 127 and a skill modifier from -128 to 127, so a lock or trap with DC 200 shows as DC 72 in the combat log. The check itself uses the real values. With this tweak, a skill check that doesn't fit is sent as feedback text built from the same TLK strings and name colours as the client's line, with the real numbers. All other skill checks are unchanged, and the Feedback plugin can still hide them.
+
+## NWNX_TWEAKS_FIX_CP1252_FROM_UTF8
+
+The engine stores text as cp1252 and converts it to UTF-8 for json. The conversion to UTF-8 is correct, but the way back treats cp1252 as Latin-1: a character above U+00FF becomes `?`. That loses 27 characters cp1252 has at 0x80-0x9F, including ’ “ ” – — € and …. Everything that reads text from json is affected: JsonGetString(), JsonToObject() and NUI binds (JsonDump() escapes them and is not affected).
+
+The engine converts both ways correctly when the module has an `encoding.2da`. This tweak gives the engine the cp1252 table whenever there is no `encoding.2da` and the server's locale is cp1252. A module's own `encoding.2da` still takes precedence. The server log says which one is in use after each module load.
+
+Without the tweak, U+0080-U+009F come back as bytes 0x80-0x9F, and some tools write ’ as U+0092. With the tweak, they still come back as those bytes.

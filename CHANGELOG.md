@@ -16,10 +16,14 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Tweaks: added `NWNX_TWEAKS_FIX_SKILL_CHECK_DISPLAY` to show skill checks with a DC over 127 with the real DC in the combat log.
 - Tweaks: added `NWNX_TWEAKS_FIX_NUI_EVENT_CRASH` which fixes a server crash when a NUI event holds invalid UTF-8.
 - Tweaks: added `NWNX_TWEAKS_FIX_MESSAGE_STRING_LENGTH` which fixes a server crash when a string in a client message is longer than the message.
+- Tweaks: added `NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS` which fixes a server crash when removing an item property frees one of its effects twice.
 - Tweaks: added `NWNX_TWEAKS_FIX_SPLIT_ITEM_IN_FOREIGN_CONTAINER` which refuses to split a stack inside a container owned by another object, as the engine puts the new stack in the wrong inventory, and refuses splits of items with no owner.
 - Tweaks: added `NWNX_TWEAKS_FIX_STALE_ITEMS_IN_ITEM_REPOSITORY` which fixes a server crash when an inventory holds an item ID that no longer resolves to an item.
 - Tweaks: added `NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH` which fixes a server crash when an open inventory panel's owner is not (or no longer) a creature.
 - Tweaks: added `NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH` which fixes a server crash when a creature jumps to another area while linked to an area of effect that is in no area.
+- Tweaks: added `NWNX_TWEAKS_OPEN_BAGS_WHILE_SITTING` so a player sitting on a seat can open and close their bags without standing up.
+- Tweaks: added `NWNX_TWEAKS_FIX_CP1252_FROM_UTF8` so ’ “ ” € … and the rest of cp1252 0x80-0x9F survive the engine's UTF-8 conversion (JsonGetString(), JsonToObject(), NUI) instead of becoming `?`.
+- Tweaks: added `NWNX_TWEAKS_FIX_SANCTUARY_TURNED_HOSTILE` so sanctuary hides its target from creatures that saw it before turning hostile.
 - Events: Added events `NWNX_ON_ABILITY_CHANGE_{BEFORE|AFTER}` which fire when an ability of a player changes.
 - Events: Added `NWNX_EVENT_INIT_ON_FIRST_SUBSCRIBE` messagebus message as a wrapper for the `InitOnFirstSubscribe` function. Broadcasts `NWNX_EVENT_INIT_ON_FIRST_SUBSCRIBE_CALLBACK` message when a registered event gets subscribed to.
 - Tweaks: Added `NWNX_TWEAKS_CHARLIST_SORT_BY_LAST_PLAYED_DATE` to enable character list sorting by last played date
@@ -33,6 +37,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Tweaks: added `NWNX_TWEAKS_FIX_TRIGGER_POINT_TEST` to fix the point-in-trigger test giving the wrong answer for points straight south of a trigger corner.
 - SQL: Added `NWNX_SQL_QUERY_METRICS_ID_AS_FIELD` to send the query ID of `NWNX_SQL_QUERY_METRICS` as a field instead of a tag, so a long running server doesn't hit InfluxDB's `max-values-per-tag` limit.
 - Optimizations: added `NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG` to keep the tag lookup table in a hash map, which makes `GetObjectByTag()` and adding or removing tagged objects faster on modules with many objects.
+- Item: added `NWNX_ITEM_ARMOR_AC_OVERRIDE` and `NWNX_Item_{Set|Get|Clear}ArmorClassOverride()` so an armour keeps its base AC (and with it max Dex, check penalty, spell failure, weight and cost) whatever chest part it shows.
 
 ##### New Plugins
 - Watchcat: Improved hang detection. When the main loop stalls, Watchcat repeatedly samples the main thread’s callstack, aggregates the most frequent stacks, and logs them to pinpoint the cause. Stalls that never recover force a fatal shutdown. Do not run alongside the Watchdog: They really don't get along.
@@ -57,6 +62,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Encounter: Set{Min|Max}NumSpawned()
 - Item: RefreshInventoryWindow(), RefreshWieldedItems()
 - Creature: SetItemVisibleWhileCasting()
+- Item: SetArmorClassOverride(), GetArmorClassOverride(), ClearArmorClassOverride()
 
 ### Changed
 - Creature: added a `bypass` parameter to `LevelUp()` to skip class prerequisites, alignment restrictions or all class requirements.
@@ -69,6 +75,8 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - HTTPClient: Enable three custom fields to pass to response.
 - Core: per-object storage lookups (`nwnxGet`) no longer copy the whole map, or create storage for objects that have none, on every call; this speeds up the Appearance and Player per-object update hooks.
 - Race: the effect-apply hook no longer adds a child-race map entry for every new effect parameter or copies the child list, and does nothing when no child races are set.
+- ItemAppearance: `GetRandomWeaponAppearance()` caches each item class's choice lists, and returns -1 at once for an item class whose rules allow no weapon instead of searching for one on every call.
+- Optimizations: `NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG` no longer copies the tag on every lookup, add and remove, and keeps untagged objects in a list of their own so removing one is cheap.
 
 ### Deprecated
 - N/A
@@ -78,6 +86,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 
 ### Fixed
 - Events: client message reads stop at the end of the message; the `NWNX_ON_CLIENT_SET_DEVICE_PROPERTY_*` events report the property name lowercased, as the game stores it, and don't fire for a message without a whole property name.
+- Optimizations: `CACHE_SCRIPTS` and `CACHE_SCRIPT_CHUNKS` key their caches by script name and chunk text instead of a 32-bit hash, so two names can no longer run each other's code, and drop cached scripts when ResMan's sources change (folders, haks, NWSync, overrides, compiler writes, files changed in a folder).
 - Player: `PossessCreature()` with `bMindImmune = FALSE` now removes the possessor's mind immunity, and the immunity no longer stays after unpossessing when `PossessCreature()` was called from a spell script.
 - Ruby: the plugin is skipped when the Ruby headers aren't found, instead of failing the build on `ruby.h`.
 - Race: favored enemy bonuses now use each race's `FavoredEnemyFeat` from racialtypes.2da, as the engine does, instead of a hardcoded list of the base races.
@@ -100,6 +109,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - ELC: fixed a crash when an ELC script skipped an INVALID_FEAT/INVALID_SPELL failure, or NON_PLAYER_RACE/CLASS for an id outside the 2da.
 - Area/Optimizations: fixed player TURDs being treated as sound objects (crash in NWNX_Area_ExportGIT after a player logged out, corruption in RotateArea).
 - Core: Fixed codepage <-> UTF-8 conversion: cp1252 0x80-0x9F (€ ’ “ ” — … ™), cp1250/cp1251 characters above U+07FF, and U+0080-U+00FF on cp1250/cp1251 now convert correctly; malformed UTF-8 no longer corrupts the next character. Conversion is also several times faster.
+- Core: cp1252 conversion from UTF-8 reads U+0080-U+009F back as bytes 0x80-0x9F, so text that older NWNX stored that way (e.g. ’ as U+0092 with `NWNX_SQL_USE_UTF8`) comes back intact instead of as `?`.
 - Core: `NWNX_CORE_LOCALE` is now case-insensitive, accepts `cs` for Czech, and warns about unknown values.
 - Player: `OpenInventory()` no longer opens the inventory of a target that isn't a creature, which crashed the server.
 - Race: Fixed a heap overflow when an effect with more than 8 integers (e.g. loaded from a character file) was copied from a parent race to its child races.
