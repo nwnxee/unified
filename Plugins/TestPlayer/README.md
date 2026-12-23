@@ -4,7 +4,7 @@
 
 Turns an existing creature into a player character with no client behind it, so scripts that only work on PCs (`GetIsPC()`, `GetFirstPC()`, `GetPCPlayerName()`, `GetPCPublicCDKey()`, SQLite object databases, ...) can be tested on a headless server without anyone logging in.
 
-A fake player takes a free player slot and is added to the server's player list. Everything the server sends it is dropped before it reaches the network, but counted by message type (see `NWNX_TestPlayer_GetMessageCount()`), so a test can check what a client would have been sent. A fake player's character is never saved.
+A fake player takes a free player slot and is added to the server's player list. Everything the server sends it is dropped before it reaches the network, but counted by message type (see `NWNX_TestPlayer_GetMessageCount()`), so a test can check what a client would have been sent. A fake player's character is not saved unless `NWNX_TestPlayer_SetSaveable()` is called, so a test can also check what a saved character keeps.
 
 **This plugin is for test servers only.** It does nothing unless `NWNX_TESTPLAYER_ENABLE` is set, so loading it by accident on a live server can't create fake players.
 

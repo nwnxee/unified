@@ -9,10 +9,16 @@
 #include "API/CNWSMessage.hpp"
 #include "API/CNWSCreature.hpp"
 #include "API/CNWSCreatureStats.hpp"
+#include "API/CNWLevelStats.hpp"
+#include "API/CExoAliasList.hpp"
+#include "API/CExoBase.hpp"
+#include "API/CServerInfo.hpp"
 #include "API/CFactionManager.hpp"
 #include "API/CNWSFaction.hpp"
 
+#include <filesystem>
 #include <unordered_map>
+#include <unordered_set>
 
 using namespace NWNXLib;
 using namespace NWNXLib::API;
@@ -23,6 +29,7 @@ static constexpr uint32_t MIN_FAKE_ID   = 0xc0;
 
 static bool s_bEnabled = false;
 static std::unordered_map<uint32_t, CNWSPlayer*> s_FakePlayers;
+static std::unordered_set<uint32_t> s_Saveable;
 // player id -> (major << 8 | minor) -> count
 static std::unordered_map<uint32_t, std::unordered_map<uint16_t, uint32_t>> s_MessageCounts;
 
@@ -35,6 +42,7 @@ static Hooks::Hook s_SaveServerCharacterHook;
 static CServerExoApp* Server() { return Globals::AppManager()->m_pServerExoApp; }
 static bool IsFake(uint32_t nPlayerId) { return s_FakePlayers.find(nPlayerId) != s_FakePlayers.end(); }
 static void DetachPlayer(CNWSPlayer* pPlayer, bool bDeleteNow);
+static bool MaySave(CNWSPlayer* pPlayer);
 
 static void Init() __attribute__((constructor));
 static void Init()
@@ -72,11 +80,11 @@ static void Init()
             return s_DisconnectPlayerHook->CallOriginal<BOOL>(pThis, nPlayerId, nStrRef, bCDAuthFail, sReason);
         }, Hooks::Order::Earliest);
 
-    // Never save: no vault behind it, and a blueprint creature lacks the per-level data SaveClassInfo needs.
+    // Not saved unless SetSaveable() asked for it: a blueprint creature lacks the per-level data SaveClassInfo needs.
     s_ExportReplyHook = Hooks::HookFunction(&CNWSMessage::SendServerToPlayerModule_ExportReply,
         +[](CNWSMessage* pThis, CNWSPlayer* pPlayer) -> BOOL
         {
-            if (pPlayer && IsFake(pPlayer->m_nPlayerID))
+            if (pPlayer && IsFake(pPlayer->m_nPlayerID) && !MaySave(pPlayer))
                 return true;
             return s_ExportReplyHook->CallOriginal<BOOL>(pThis, pPlayer);
         }, Hooks::Order::Earliest);
@@ -84,7 +92,7 @@ static void Init()
     s_SaveServerCharacterHook = Hooks::HookFunction(&CNWSPlayer::SaveServerCharacter,
         +[](CNWSPlayer* pThis, BOOL bBackupPlayer) -> BOOL
         {
-            if (IsFake(pThis->m_nPlayerID))
+            if (IsFake(pThis->m_nPlayerID) && !MaySave(pThis))
                 return true;
             return s_SaveServerCharacterHook->CallOriginal<BOOL>(pThis, bBackupPlayer);
         }, Hooks::Order::Earliest);
@@ -100,6 +108,36 @@ static void Init()
         });
 }
 
+// SaveClassInfo reads a level-up record for every level and crashes on a missing one, so give it empty ones.
+static void FillLevelStats(CNWSCreatureStats* pStats)
+{
+    const int32_t nLevel = pStats->GetLevel(false);
+    int32_t nRecord = 0;
+    for (uint8_t nMultiClass = 0; nMultiClass < pStats->m_nNumMultiClasses; nMultiClass++)
+    {
+        const uint8_t nClassLevel = pStats->GetClassLevel(nMultiClass, false, false);
+        for (uint8_t i = 0; i < nClassLevel && nRecord < nLevel; i++, nRecord++)
+        {
+            if (nRecord < pStats->m_lstLevelStats.num)
+                continue;
+            auto* pLevelStats = new CNWLevelStats();
+            pLevelStats->m_nClass = pStats->GetClass(nMultiClass);
+            pStats->m_lstLevelStats.Add(pLevelStats);
+        }
+    }
+}
+
+static bool MaySave(CNWSPlayer* pPlayer)
+{
+    if (s_Saveable.find(pPlayer->m_nPlayerID) == s_Saveable.end())
+        return false;
+    auto* pCreature = Utils::AsNWSCreature(Utils::GetGameObject(pPlayer->m_oidNWSObject));
+    if (!pCreature)
+        return false;
+    FillLevelStats(pCreature->m_pStats);
+    return true;
+}
+
 static void DetachPlayer(CNWSPlayer* pPlayer, bool bDeleteNow)
 {
     const uint32_t nPlayerId = pPlayer->m_nPlayerID;
@@ -107,6 +145,7 @@ static void DetachPlayer(CNWSPlayer* pPlayer, bool bDeleteNow)
 
     Server()->m_pcExoAppInternal->m_lstPlayerList.Remove(pPlayer);
     s_FakePlayers.erase(nPlayerId);
+    s_Saveable.erase(nPlayerId);
     s_MessageCounts.erase(nPlayerId);
 
     if (auto* pCreature = Utils::AsNWSCreature(Utils::GetGameObject(oid)))
@@ -297,5 +336,33 @@ NWNX_EXPORT ArgumentStack GiveReputation(ArgumentStack&& args)
     if (!pCreature->m_pReputation)
         pCreature->m_pReputation = Server()->m_pcExoAppInternal->m_pFactionManager->GetDefaultPCReputation();
     new CNWSFaction(oid); // registers itself with the faction manager and moves the creature in
+    return true;
+}
+
+NWNX_EXPORT ArgumentStack SetSaveable(ArgumentStack&& args)
+{
+    auto* pPlayer = FindFake(args.extract<ObjectID>());
+    const auto bSaveable = args.extract<int32_t>();
+    if (!pPlayer)
+        return false;
+
+    // ExportPlayer only writes a file for the server vault character types (3 and 4).
+    pPlayer->m_nCharacterType = bSaveable ? 4 : 0;
+    if (!bSaveable)
+    {
+        s_Saveable.erase(pPlayer->m_nPlayerID);
+        return true;
+    }
+    s_Saveable.insert(pPlayer->m_nPlayerID);
+
+    // A real login makes the player's vault folder; without it the file can't be written.
+    auto* pInfo = Server()->GetNetLayer()->GetPlayerInfo(pPlayer->m_nPlayerID);
+    const bool bByPlayerName = Server()->GetServerInfo()->m_PersistantWorldOptions.bServerVaultByPlayerName;
+    const std::string sVault = Globals::ExoBase()->m_pcExoAliasList->GetAliasPath("SERVERVAULT", 0).CStr();
+    const std::string sFolder = bByPlayerName ? pInfo->m_sPlayerName.CStr() : pInfo->m_cCDKey.sPublic.CStr();
+    std::error_code error;
+    std::filesystem::create_directories(sVault + sFolder, error);
+    if (error)
+        LOG_ERROR("SetSaveable: can't create %s%s: %s", sVault.c_str(), sFolder.c_str(), error.message().c_str());
     return true;
 }
