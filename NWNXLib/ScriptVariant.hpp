@@ -2,6 +2,7 @@
 
 #include "API/API/CGameEffect.hpp"
 #include "API/API/JsonEngineStructure.hpp"
+#include "API/API/JsonEngineStructureShared.hpp"
 #include "API/API/CScriptLocation.hpp"
 
 #include <deque>
