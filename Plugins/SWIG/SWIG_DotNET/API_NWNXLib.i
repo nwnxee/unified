@@ -129,6 +129,8 @@ MarshalPtr(Task::CExoTaskManager*, void*)
 %rename(_OpDecrement) operator-=;
 %rename(_OpIndex) operator[];
 %ignore CExoString::operator std::string;
+%ignore CExoString::FormatV;
+%ignore CExoString::FV;
 
 // Exclude default constructors for undefined references.
 %nodefaultctor CVirtualMachineCmdImplementer;
@@ -142,6 +144,7 @@ MarshalPtr(Task::CExoTaskManager*, void*)
 %nodefaultctor CResARE;
 %nodefaultctor CResIFO;
 %nodefaultctor JsonEngineStructureShared;
+%nodefaultctor SqlQueryEngineStructureShared;
 %nodefaultctor Hash::SHA1;
 
 // Ignore ambigious types.
@@ -155,6 +158,12 @@ MarshalPtr(Task::CExoTaskManager*, void*)
 %ignore CNWSync;
 %ignore CNWTileSetManager;
 %ignore CCampaignDB;
+
+// Ignore noncopyable members.
+%ignore Task::CExoBaseTask::m_Queued;
+%ignore Task::CExoBaseTask::m_Started;
+%ignore Task::CExoBaseTask::m_Finished;
+%ignore NWSync::PlatformIntrinsicsProvider::StorageShard::m_db;
 
 // Interfaces for multi-inheritance types.
 %interface_custom("CGameObject", "ICGameObject", CGameObject);
@@ -183,7 +192,6 @@ MarshalPtr(Task::CExoTaskManager*, void*)
 %template(CExoLinkedListCERFKey) CExoLinkedList<CERFKey>;
 %template(CExoLinkedListCERFRes) CExoLinkedList<CERFRes>;
 %template(CExoLinkedListCERFString) CExoLinkedList<CERFString>;
-%template(CExoLinkedListCExoInputEventDesc) CExoLinkedList<CExoInputEventDesc>;
 %template(CExoLinkedListCExoString) CExoLinkedList<CExoString>;
 %template(CExoLinkedListCKeyTableInfo) CExoLinkedList<CKeyTableInfo>;
 %template(CExoLinkedListCLastUpdateObject) CExoLinkedList<CLastUpdateObject>;
@@ -251,7 +259,7 @@ MapArray(CNWDomain, CNWDomain, CNWDomainArray);
 MapArray(CEncounterListEntry, CEncounterListEntry, CEncounterListEntryArray);
 MapArray(CEncounterSpawnPoint, CEncounterSpawnPoint, CEncounterSpawnPointArray);
 MapArray(CNWClass_Feat, CNWClass_Feat, CNWClass_FeatArray);
-MapArray(CNWClass_Skill, CNWClass_Skill, CNWClass_SkillArray);
+MapArray(CNWClass::CNWClass_Skill, CNWClass.CNWClass_Skill, CNWClass_SkillArray);
 
 %include "NWNXLib.i"
 
@@ -338,18 +346,17 @@ DefineArrayPtr(CNWDomain, CNWDomain, CNWDomainArray);
 DefineArrayPtr(CEncounterListEntry, CEncounterListEntry, CEncounterListEntryArray);
 DefineArrayPtr(CEncounterSpawnPoint, CEncounterSpawnPoint, CEncounterSpawnPointArray);
 DefineArrayPtr(CNWClass_Feat, CNWClass_Feat, CNWClass_FeatArray);
-DefineArrayPtr(CNWClass_Skill, CNWClass_Skill, CNWClass_SkillArray);
+DefineArrayPtr(CNWClass::CNWClass_Skill, CNWClass.CNWClass_Skill, CNWClass_SkillArray);
 
 // Std templates
-%template(VectorNWSyncAdvertisementManifest) std::vector<NWSync::AdvertisementManifest>;
+%template(VectorNWSyncAdvertisementManifest) std::vector<NWSync::Advertisement::Manifest>;
 %template(VectorCExoString) std::vector<CExoString>;
 %template(VectorNWSQLiteMigrationsDefinitionMigrationDef) std::vector<NWSQLite::Migrations::Definition::MigrationDef>;
 %template(UnorderedMapCExoStringCNWSScriptVar) std::unordered_map<CExoString, CNWSScriptVar>;
 %template(UnorderedMapUInt32CExoString) std::unordered_map<unsigned int, CExoString>;
 %template(UnorderedMapUInt32STR_RES) std::unordered_map<unsigned int, STR_RES>;
-%template(UnorderedMapStringCachedRulesetEntry) std::unordered_map<std::string, CachedRulesetEntry>;
 %template(UnorderedMapInt32CNWSAreaGrassOverride) std::unordered_map<int, CNWSAreaGrassOverride>;
-%template(UnorderedMapUInt64CachedRulesetEntry) std::unordered_map<unsigned long long, CachedRulesetEntry>;
+%template(UnorderedMapUInt64CachedRulesetEntry) std::unordered_map<unsigned long long, CNWRules::CachedRulesetEntry>;
 
 // Destructors
 SWIG_DOTNET_DESTRUCTORS(CExoString)

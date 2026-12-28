@@ -102,8 +102,8 @@ struct CNetLayer
     void StartAddressTranslation(const CExoString& sInternetAddress);
     BOOL GetAddressTranslationResult(const CExoString& sInternetAddress, CExoArrayList<uint32_t>& nIPv4);
     void EndAddressTranslation(const CExoString& sInternetAddress);
-    BOOL StartEnumerateSessions(uint32_t * nMaxSessionsInSection, BOOL bEnumerateSpecificSession = false, const CNetPeer cOnlyPeer = CNetPeer {}, BOOL bEnumerateLocalOnly = true);
-    BOOL StartEnumerateSessions(uint32_t nMaxSessionsInEverySection, BOOL bEnumerateSpecificSession = false, const CNetPeer cOnlyPeer = CNetPeer {}, BOOL bEnumerateLocalOnly = true);
+    BOOL StartEnumerateSessions(uint32_t * nMaxSessionsInSection, BOOL bEnumerateSpecificSession = false, const CNetPeer cOnlyPeer = CNetPeer(), BOOL bEnumerateLocalOnly = true);
+    BOOL StartEnumerateSessions(uint32_t nMaxSessionsInEverySection, BOOL bEnumerateSpecificSession = false, const CNetPeer cOnlyPeer = CNetPeer(), BOOL bEnumerateLocalOnly = true);
     BOOL StartEnumerateSessionsSection(uint32_t nEnumerateSection, uint32_t nSize, CExoString* sServerListToEnumerate);
     BOOL EnumerateSessionsLoop();
     BOOL GetAnySessionsEnumerated();
