@@ -1,4 +1,5 @@
 #include "nwn_api.hpp"
+#include "API/CNetConnectionId.hpp"
 
 const CNetConnectionId CNetConnectionId::INVALID = CNetConnectionId(0xfffffffd);
 const CNetConnectionId CNetConnectionId::MASTERSERVER = CNetConnectionId(0xfffffffe);
