@@ -18,6 +18,7 @@
 #include "API/CNWSPlayer.hpp"
 #include "API/Globals.hpp"
 #include "API/Functions.hpp"
+#include "API/Support.hpp"
 #include "API/CNWSItem.hpp"
 #include "API/Constants/Effect.hpp"
 #include "API/CNWSCombatRound.hpp"

@@ -39,6 +39,7 @@
 #include "API/Constants.hpp"
 #include "API/Globals.hpp"
 #include "API/Functions.hpp"
+#include "API/Support.hpp"
 
 #include <cmath>
 

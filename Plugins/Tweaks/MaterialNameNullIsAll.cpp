@@ -51,7 +51,7 @@ void hook_SetMaterialShaderParamI(CNWSObject* pThis, const CExoString& sMaterial
             if (!strcmp(p.m_sMaterialName, safeMaterial) &&
                 !strcmp(p.m_sParamName, safeParam))
             {
-                p.m_nType = 1; // int
+                p.m_nType = MaterialShaderParam::INTEGER;
                 p.m_nValue = nValue;
                 return;
             }
@@ -62,7 +62,7 @@ void hook_SetMaterialShaderParamI(CNWSObject* pThis, const CExoString& sMaterial
         return;
 
     MaterialShaderParam p;
-    p.m_nType = 1;
+    p.m_nType = MaterialShaderParam::INTEGER;
     p.m_nValue = nValue;
     strcpy(p.m_sMaterialName, safeMaterial);
     strcpy(p.m_sParamName, safeParam);
@@ -95,7 +95,7 @@ void hook_SetMaterialShaderParamVec4(CNWSObject* pThis, const CExoString& sMater
             if (!strcmp(p.m_sMaterialName, safeMaterial) &&
                 !strcmp(p.m_sParamName, safeParam))
             {
-                p.m_nType = 2; // vec4
+                p.m_nType = MaterialShaderParam::VEC4;
                 p.m_fValue1 = fValue1;
                 p.m_fValue2 = fValue2;
                 p.m_fValue3 = fValue3;
@@ -109,7 +109,7 @@ void hook_SetMaterialShaderParamVec4(CNWSObject* pThis, const CExoString& sMater
         return;
 
     MaterialShaderParam p;
-    p.m_nType = 2; // vec4
+    p.m_nType = MaterialShaderParam::VEC4;
     p.m_fValue1 = fValue1;
     p.m_fValue2 = fValue2;
     p.m_fValue3 = fValue3;

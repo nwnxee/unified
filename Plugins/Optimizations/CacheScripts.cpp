@@ -7,6 +7,7 @@
 #include "API/CKeyTableEntry.hpp"
 #include "API/CExoAliasList.hpp"
 #include "API/CExoBase.hpp"
+#include "API/DataBlock.hpp"
 
 #include <chrono>
 #include <cstring>

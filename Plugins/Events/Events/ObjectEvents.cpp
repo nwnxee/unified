@@ -2,6 +2,7 @@
 #include "API/CNWSObject.hpp"
 #include "API/CNWSPlaceable.hpp"
 #include "API/CNWSCreature.hpp"
+#include "API/CNWSCreatureStats.hpp"
 
 namespace Events {
 

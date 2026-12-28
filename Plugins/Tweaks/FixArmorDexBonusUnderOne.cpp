@@ -6,6 +6,7 @@
 #include "API/CNWSInventory.hpp"
 #include "API/CNWSItem.hpp"
 #include "API/CTwoDimArrays.hpp"
+#include "API/C2DA.hpp"
 
 
 namespace Tweaks {

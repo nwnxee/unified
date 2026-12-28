@@ -1378,8 +1378,9 @@ NWNX_EXPORT ArgumentStack SetLocalizedDescription(ArgumentStack&& args)
         }
         else if (auto *pItem = Utils::AsNWSItem(pGameObject))
         {
-            pItem->GetDescription(nIdentified).RemoveString(nLanguage, nGender);
-            pItem->GetDescription(nIdentified).AddString(nLanguage, myString, nGender);
+            CExoLocString& description = nIdentified ? pItem->m_sIdentifiedDescription : pItem->m_sUnidentifiedDescription;
+            description.RemoveString(nLanguage, nGender);
+            description.AddString(nLanguage, myString, nGender);
         }
     }
 

@@ -4,6 +4,7 @@
 #include "API/CExoAliasList.hpp"
 #include "API/CExoBase.hpp"
 #include "API/CExoResMan.hpp"
+#include "API/Support.hpp"
 
 #include <dirent.h>
 #include <fstream>

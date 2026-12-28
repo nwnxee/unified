@@ -7,6 +7,7 @@
 #include "API/CNWVisibilityNode.hpp"
 #include "API/CNWCCMessageData.hpp"
 #include "API/CNWRules.hpp"
+#include "API/Support.hpp"
 
 #include <cmath>
 
@@ -115,7 +116,7 @@ static void ResolveSneakAttackHook(CNWSCreature *pThis, CNWSCreature *pTarget)
     float fDistance = 0.0;
     if (pAttackData->m_bRangedAttack)
     {
-        fDistance = Vector::MagnitudeSquared(pThis->m_vPosition - pTarget->m_vPosition);
+        fDistance = magnitudeSquared(pThis->m_vPosition - pTarget->m_vPosition);
         if (fDistance >= SNEAK_ATTACK_DISTANCE)
             return;
     }
@@ -228,7 +229,7 @@ static void ResolveDeathAttackHook(CNWSCreature *pThis, CNWSCreature *pTarget)
     float fDistance = 0.0;
     if (pAttackData->m_bRangedAttack)
     {
-        fDistance = Vector::MagnitudeSquared(pThis->m_vPosition - pTarget->m_vPosition);
+        fDistance = magnitudeSquared(pThis->m_vPosition - pTarget->m_vPosition);
         if (fDistance >= SNEAK_ATTACK_DISTANCE)
             return;
     }

@@ -17,6 +17,7 @@
 #include "API/CExoLinkedListInternal.hpp"
 #include "API/CExoString.hpp"
 #include "API/CLastUpdateObject.hpp"
+#include "API/CLastUpdatePartyObject.hpp"
 #include "API/CExoLinkedList.hpp"
 #include "API/CExoLinkedListNode.hpp"
 #include "API/CNWSCreatureStats.hpp"

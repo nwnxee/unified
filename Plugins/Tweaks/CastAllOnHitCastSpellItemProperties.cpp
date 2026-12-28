@@ -14,6 +14,7 @@
 #include "API/CNWSCombatRound.hpp"
 #include "API/CNWSCombatAttackData.hpp"
 #include "API/CTwoDimArrays.hpp"
+#include "API/C2DA.hpp"
 
 namespace Tweaks {
 

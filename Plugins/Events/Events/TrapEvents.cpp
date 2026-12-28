@@ -57,7 +57,9 @@ uint32_t HandleTrapHook(const std::string& event, Hooks::FunctionHook* originalT
         else
         {
             Vector vTargetPosition = Vector(*(float*)&pNode->m_pParameter[2], *(float*)&pNode->m_pParameter[3], *(float*)&pNode->m_pParameter[4]);
-            bInRange = Vector::MagnitudeSquared(pCreature->m_vPosition - (vTargetPosition - Vector::Normalize(pCreature->m_vPosition - vTargetPosition))) < 2.25f;
+            Vector vNormalizedDelta = pCreature->m_vPosition - vTargetPosition;
+            vNormalizedDelta.Normalize();
+            bInRange = magnitudeSquared(pCreature->m_vPosition - (vTargetPosition - vNormalizedDelta)) < 2.25f;
         }
     }
 
