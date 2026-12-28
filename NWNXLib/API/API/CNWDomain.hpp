@@ -1,18 +1,15 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 #include "CResRef.hpp"
-
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWDomain)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CNWDomain
 {
@@ -29,14 +26,11 @@ struct CNWDomain
     CExoString GetNameText();
     CExoString GetDescriptionText();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWDomain
     NWN_CLASS_EXTENSION_CNWDomain
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWDomain)
 #endif
-

@@ -1,17 +1,14 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoString.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CExoString.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWItemProperty)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CNWItemProperty
 {
@@ -28,15 +25,15 @@ struct CNWItemProperty
     CExoString m_sCustomTag;
     uint64_t m_nID;
 
+    static uint64_t m_nNextID;
 
+    CNWItemProperty() : m_nPropertyName(0), m_nSubType(0), m_nCostTable(0), m_nCostTableValue(0), m_nParam1(0), m_nParam1Value(0), m_nChanceOfAppearing(0), m_bUseable(0), m_nUsesPerDay(0), m_nDurationType(0), m_nID(0) {}
 
 #ifdef NWN_CLASS_EXTENSION_CNWItemProperty
     NWN_CLASS_EXTENSION_CNWItemProperty
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWItemProperty)
 #endif
-

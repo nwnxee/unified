@@ -1,24 +1,23 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
 #include "CNWActionNode.hpp"
 #include "CNWSCreatureAppearanceInfo.hpp"
-#include "CNWSInvitationDetails.hpp"
 #include "CNWSObject.hpp"
-#include "CNWSPVPEntry.hpp"
-#include "CNWSPersonalReputation.hpp"
-#include "CNWSCreatureStats.hpp"
+#include "CNWVisibilityNode.hpp"
 #include "CResRef.hpp"
+#include "OBJECT_ID.hpp"
+#include "STRREF.hpp"
 #include "Vector.hpp"
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSCreature)
-#endif
-
+struct CCombatInformation;
 struct CEffectIconObject;
+struct CExoLocString;
 struct CGameEffect;
 struct CItemRepository;
 struct CNWCCMessageData;
@@ -31,21 +30,21 @@ struct CNWSCreatureStats;
 struct CNWSFaction;
 struct CNWSForcedAction;
 struct CNWSInventory;
+struct CNWSInvitationDetails;
 struct CNWSItem;
 struct CNWSJournal;
 struct CNWSObjectActionNode;
+struct CNWSPVPEntry;
+struct CNWSPersonalReputation;
 struct CNWSPlayer;
 struct CNWSQuickbarButton;
-struct CNWVisibilityNode;
 struct CPathfindInformation;
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-typedef uint32_t STRREF;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSCreature)
+#endif
 
 struct CNWSCreature : CNWSObject
 {
@@ -95,7 +94,7 @@ struct CNWSCreature : CNWSObject
     uint8_t m_nAmbientAnimationState;
     CExoString m_sModelType;
     CExoArrayList<OBJECT_ID> m_oidAutoMapAreaList;
-    uint8_t * * m_nAutoMapTileData;
+    uint8_t ** m_nAutoMapTileData;
     BOOL m_bAutoMapAutoExplores;
     uint8_t m_nLastExploredTileX;
     uint8_t m_nLastExploredTileY;
@@ -137,7 +136,7 @@ struct CNWSCreature : CNWSObject
     uint8_t m_nVisionType;
     uint8_t m_nState;
     uint32_t m_nEffectSpellId;
-    CExoArrayList<CEffectIconObject *> m_aEffectIcons;
+    CExoArrayList<CEffectIconObject*> m_aEffectIcons;
     BOOL m_bCutsceneCameraMode;
     float m_fCutsceneCameraMoveFactor;
     BOOL m_bWasPlotCreature;
@@ -264,8 +263,8 @@ struct CNWSCreature : CNWSObject
     BOOL m_bPreviouslyPolymorphed;
     OBJECT_ID m_pPolymorphedItems[18];
     CCombatInformation * m_pPrePolymorphCombatInformation;
-    int16_t	m_nPrePolymorphAC;
-    int32_t	m_nPrePolymorphBaseAttackBonus;
+    int16_t m_nPrePolymorphAC;
+    int32_t m_nPrePolymorphBaseAttackBonus;
     int16_t m_nPrePolymorphMaxHP;
     char m_nPrePolymorphFortitude;
     char m_nPrePolymorphReflex;
@@ -275,8 +274,14 @@ struct CNWSCreature : CNWSObject
     uint32_t m_nLastRestCalendarDay;
     uint32_t m_nLastRestTimeOfDay;
 
+    static const BOOL XP_CALCULATIONS_HENCHMEN_ALLOWED;
+    static const float XP_CALCULATIONS_PC_BONUS_AMOUNT;
+    static const float XP_CALCULATIONS_HENCHMEN_BONUS_AMOUNT;
+    static const float XP_CALCULATIONS_MAX_XP_SCALE;
+    static const float MOVE_AWAY_RADIUS;
+
     CNWSCreature(OBJECT_ID oidId = 0x7f000000, BOOL bCharacterObject = false, BOOL bAddObjectToArray = true);
-    ~CNWSCreature();
+    virtual ~CNWSCreature();
     void SetId(OBJECT_ID oidNew) override;
     float ComputeSpellRange(CExoString sTargetType, OBJECT_ID oidTarget);
     BOOL AddPathfindingWaitActionToFront(uint16_t nGroupId);
@@ -285,7 +290,7 @@ struct CNWSCreature : CNWSObject
     BOOL AddDriveAction(uint16_t nGroupId, const Vector & vPathStart, int32_t nBearing, int32_t nClientPathNumber, int32_t nDriveFlags, int32_t nNumWayPointsToGenerate);
     BOOL AddAnimalEmpathyAction(OBJECT_ID oidTarget);
     BOOL AddAttackActions(OBJECT_ID oidTarget, BOOL bPassive = false, BOOL bClearAllActions = true, BOOL bAddToFront = false);
-    BOOL AddCastSpellActions(uint32_t nSpellId, int32_t nMultiClass, int32_t nDomainLevel, int32_t nMetaType, BOOL bSpontaneousCast, Vector vTargetLocation, OBJECT_ID oidTarget, BOOL bAreaTarget = false, BOOL bAddToFront = false, BOOL bFake = false, uint8_t nProjectilePathType = 0, BOOL bInstant = false, BOOL bAllowPolymorphedCast = false, int32_t nFeat = - 1, uint8_t nCasterLevel = 0xff);
+    BOOL AddCastSpellActions(uint32_t nSpellId, int32_t nMultiClass, int32_t nDomainLevel, int32_t nMetaType, BOOL bSpontaneousCast, Vector vTargetLocation, OBJECT_ID oidTarget, BOOL bAreaTarget = false, BOOL bAddToFront = false, BOOL bFake = false, uint8_t nProjectilePathType = 0, BOOL bInstant = false, BOOL bAllowPolymorphedCast = false, int32_t nFeat = -1, uint8_t nCasterLevel = 0xff);
     BOOL AddHealActions(OBJECT_ID oidTarget, OBJECT_ID oidItemUsed, int32_t nActivePropertyIndex = 0);
     BOOL AddSitActions(OBJECT_ID oidTarget);
     BOOL AddItemCastSpellActions(OBJECT_ID oidItemUsed, int32_t nActivePropertyIndex, int32_t nSubPropertyIndex, Vector vTargetLocation, OBJECT_ID oidTarget, BOOL bAreaTarget = false, BOOL bDecrementCharges = true);
@@ -310,17 +315,18 @@ struct CNWSCreature : CNWSObject
     void StartGuiTimingBar(uint32_t nTimeToRun, uint8_t nGuiTimingEventID);
     void StopGuiTimingBar();
     BOOL AddPickPocketActions(OBJECT_ID oidTarget);
-    void AddToArea(CNWSArea * pArea, float fX, float fY, float fZ, BOOL bForceAdd = false, BOOL bExecuteAreaEntryScript = true);
+    void AddToArea(CNWSArea* pArea, float fX, float fY, float fZ, BOOL bForceAdd = false, BOOL bExecuteAreaEntryScript = true);
     void AIUpdate() override;
     void SpawnInHeartbeatPerception(BOOL bAIUpdateLoop);
     CNWSCreature * AsNWSCreature() override;
     void ResetUpdateTimes(uint32_t nCalendarDay, uint32_t nTimeOfDay) override;
     void EventHandler(uint32_t nEventId, OBJECT_ID nCallerObjectId, void * pScript, uint32_t nCalendarDay, uint32_t nTimeOfDay) override;
     uint32_t GetItemCount(BOOL bDroppableOnly = true);
-    BOOL AcquireItem(CNWSItem * * pItem, OBJECT_ID oidPossessor = 0x7f000000, OBJECT_ID oidTargetRepository = 0x7f000000, uint8_t x = 0xff, uint8_t y = 0xff, BOOL bOriginatingFromScript = false, BOOL bDisplayFeedback = true);
+    BOOL AcquireItem(CNWSItem ** pItem, OBJECT_ID oidPossessor = 0x7f000000, OBJECT_ID oidTargetRepository = 0x7f000000, uint8_t x = 0xff, uint8_t y = 0xff, BOOL bOriginatingFromScript = false, BOOL bDisplayFeedback = true);
     BOOL RemoveItem(CNWSItem * pItem, BOOL bMergeIntoRepository = true, BOOL bDisplayFeedback = true, BOOL bForceRemove = false, BOOL bSetPossessor = true);
     BOOL RemoveItemFromRepository(CNWSItem * pItem, BOOL bRemoveFromContainers = true);
     void RemoveFromArea(BOOL bReturning = false);
+    CExoString * GetScriptName(int32_t nScript) override;
     BOOL LoadCreature(CResGFF * pRes, CResStruct * cCreatureStruct, BOOL bIsSaveGame = false, BOOL bIsAssociate = false, BOOL bPreserveObjectIDs = true, BOOL bCopyObject = false);
     BOOL SaveCreature(CResGFF * pRes, CResStruct * pStruct, BOOL bStoreAssociateList = true, BOOL bUseDesiredAreaInfo = false, BOOL bExportingChar = false, BOOL bSaveOIDs = true);
     BOOL LoadFromTemplate(CResRef cResRef, CExoString * pTag = nullptr);
@@ -368,11 +374,12 @@ struct CNWSCreature : CNWSObject
     CExoArrayList<CGameEffect *> GetFilteredEffectList(uint8_t nEffectListType);
     int32_t GetWeaponPower(CNWSObject * pObject, BOOL bOffHand);
     void SendFeedbackMessage(uint16_t nFeedbackID, CNWCCMessageData * pMessageData = nullptr, CNWSPlayer * pFeedbackPlayer = nullptr);
-    void SendFeedbackString(const CExoString & sFeedbackMessage, CNWSPlayer * pFeedbackPlayer = nullptr);
+    void SendFeedbackString(const CExoString& sFeedbackMessage, CNWSPlayer * pFeedbackPlayer = nullptr);
     BOOL EquipItem(uint32_t nInventorySlot, CNWSItem * pItem, BOOL bApplyPropertyEffects = true, BOOL bLoadingItem = false, BOOL bRunEquipEvent = true);
     BOOL UnequipItem(CNWSItem * pItem, BOOL bUnequipWhilePolymorphed = false, BOOL bRunUnequipEvent = true);
     void DestroyEquippedItems();
     void SetLockOrientationToObject(OBJECT_ID oidLockOnObj) override;
+    OBJECT_ID GetLockOrientationToObject() override;
     BOOL LearnScroll(OBJECT_ID oidScrollToLearn);
     void ActionManager(uint32_t nActionTypeToAdd);
     void ActivityManager(uint32_t nActionTypePerforming);
@@ -380,6 +387,11 @@ struct CNWSCreature : CNWSObject
     void SetActivity(int32_t nActivity, BOOL bValue);
     void ClearActivities(int32_t nActivityTypesToRemove);
     uint8_t SavingThrowRoll(uint8_t nType, uint16_t nDifficultyClass, uint8_t nSaveType = 0, OBJECT_ID oidSaveVersus = 0x7f000000, BOOL bPrint = true, uint16_t nFeat = 0, BOOL bQueueFeedback = false);
+    CResRef GetDialogResref() override;
+    BOOL GetDialogInterruptable() override;
+    uint8_t GetGender() override;
+    CExoLocString & GetFirstName() override;
+    CExoLocString & GetLastName() override;
     BOOL GetIsInUseRange(OBJECT_ID oidUse, float fAdditionalRange = 0.0f, BOOL bIgnoreTransparentDoors = false);
     BOOL GetUseRange(OBJECT_ID oidUse, Vector & vUsePoint, float & fMoveRange);
     void SetAnimation(int32_t nAnimation) override;
@@ -473,7 +485,9 @@ struct CNWSCreature : CNWSObject
     void UpdateEncumbranceState(BOOL bDisplayFeedback = true);
     BOOL UpdateSubareasOnJumpPosition(Vector vNewPosition, OBJECT_ID oidNewArea);
     BOOL UpdateSubareasOnMoveTo(Vector vOldPosition, Vector vNewPosition, BOOL bIntersectingSubAreas = false, CExoArrayList<OBJECT_ID> * aIntersectingSubAreas = nullptr, BOOL bDriveMode = false);
-    BOOL HandleSubAreaStateChanges(CExoArrayList<OBJECT_ID> * aNewSubAreas, CExoArrayList<OBJECT_ID> * aIntersectingSubAreas, BOOL bDriveMode = false);
+    BOOL HandleSubAreaStateChanges(CExoArrayList <OBJECT_ID> * aNewSubAreas, CExoArrayList <OBJECT_ID> * aIntersectingSubAreas, BOOL bDriveMode = false);
+    uint32_t GetEffectSpellId() override;
+    void SetEffectSpellId(uint32_t n) override;
     void PostProcess();
     void ComputeArmourClass(CNWSItem * pItemToEquip, BOOL bEquipping = false, BOOL bLoadingItem = false);
     BOOL GetRangeWeaponEquipped();
@@ -517,9 +531,9 @@ struct CNWSCreature : CNWSObject
     uint32_t AIActionRepositoryMove(CNWSObjectActionNode * pNode);
     uint32_t AIActionEquipItem(CNWSObjectActionNode * pNode);
     uint32_t AIActionUnequipItem(CNWSObjectActionNode * pNode);
-    BOOL CheckAttackClearLineToTarget(OBJECT_ID oidAttackTarget, Vector vTarget = {-10000000.0,-10000000.0,-10000000.0}, CNWSArea * pArea = nullptr);
-    CNWSCreature * GetNewCombatTarget(OBJECT_ID oidAttackTarget);
-    void ChangeAttackTarget(CNWSObjectActionNode * pNode, const OBJECT_ID oidAttackTarget);
+    BOOL CheckAttackClearLineToTarget(OBJECT_ID oidAttackTarget, Vector vTarget = Vector(-10000000.0f,-10000000.0f,-10000000.0f), CNWSArea* pArea = nullptr);
+    CNWSCreature* GetNewCombatTarget(OBJECT_ID oidAttackTarget);
+    void ChangeAttackTarget(CNWSObjectActionNode* pNode, const OBJECT_ID oidAttackTarget);
     uint32_t AIActionAttackObject(CNWSObjectActionNode * pNode);
     uint32_t AIActionEncounterCreatureDestroySelf();
     uint32_t AIActionAnimalEmpathy(CNWSObjectActionNode * pNode);
@@ -557,7 +571,7 @@ struct CNWSCreature : CNWSObject
     void PacifyCreature(OBJECT_ID oidTarget);
     void PacifyCreature();
     void ClearAutoMapData();
-    void SetAutoMapData(int32_t nNumAreas, OBJECT_ID * pAreaList, uint8_t * * pMapTileData);
+    void SetAutoMapData(int32_t nNumAreas, OBJECT_ID * pAreaList, uint8_t ** pMapTileData);
     void ReconcileAutoMapData();
     int RetrieveAreaAutoMapDataIndex(OBJECT_ID oidArea);
     void SetAllTilesExplored(OBJECT_ID oidArea, BOOL bExplored = true);
@@ -641,6 +655,7 @@ struct CNWSCreature : CNWSObject
     BOOL GetIsCreatureBumpable(CNWSCreature * pBlockingCreature);
     void ExternalResolveAttack(OBJECT_ID oidTarget, int32_t nAttackTime);
     void BroadcastWhirlwindAttack(BOOL bAttackMessage);
+    bool GetCanCarrySqlDatabase() override;
     void RestoreItemPropertiesInRepository(CItemRepository * pItemRepository);
     BOOL BumpFriends(CNWSCreature * pBlockingCreature, const Vector & vStart, const Vector & vEnd);
     int32_t GetPVPReputation(OBJECT_ID oidSource);
@@ -732,17 +747,13 @@ struct CNWSCreature : CNWSObject
     int32_t CalculateMaxElementalDamage(CNWSObject * pTarget, BOOL bOffHand);
     uint32_t CalculateProjectileTimeToTarget(Vector vPosition, BOOL bThrownWeapon);
     uint32_t WalkUpdateLocation(uint16_t nActionGroupID);
-    BOOL WalkUpdateLocationDistance(float fDistance, Vector * vNewPosition, Vector * vNewOrientation, CExoArrayList<OBJECT_ID> * aIntersectingSubAreas);
+    BOOL WalkUpdateLocationDistance(float fDistance, Vector * vNewPosition, Vector * vNewOrientation, CExoArrayList <OBJECT_ID> * aIntersectingSubAreas);
     BOOL WalkUpdateLocationTestDistance(Vector vStart, Vector vEnd);
-
-    inline CExoLocString &GetFirstName() override { if (!m_pStats) return CNWSObject::GetFirstName(); return m_pStats->m_lsFirstName; }
-    inline CExoLocString &GetLastName() override { if (!m_pStats) return CNWSObject::GetLastName(); return m_pStats->m_lsLastName; }
 
 #ifdef NWN_CLASS_EXTENSION_CNWSCreature
     NWN_CLASS_EXTENSION_CNWSCreature
 #endif
 };
-
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCreature)

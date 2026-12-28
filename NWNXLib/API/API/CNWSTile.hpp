@@ -1,24 +1,22 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CNWTile.hpp"
 #include "CResRef.hpp"
+#include "OBJECT_ID.hpp"
 #include "Vector.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSTile)
-#endif
 
 struct CNWArea;
 struct CNWTileData;
 struct CPathfindInformation;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSTile)
+#endif
 
 struct CNWSTile : CNWTile
 {
@@ -32,7 +30,7 @@ struct CNWSTile : CNWTile
     BOOL m_bFlaggedAsProblem;
 
     CNWSTile();
-    ~CNWSTile();
+    virtual ~CNWSTile();
     void AddTrigger(OBJECT_ID oidTrigger);
     BOOL ClearLineOfSight(int32_t nDirectionHeuristic, Vector vSource, Vector vTarget, Vector * vImpact);
     int32_t ClippedLineSegmentWalkable(float fStartX, float fStartY, float fEndX, float fEndY, float * fClipStartX, float * fClipStartY, float * fClipEndX, float * fClipEndY, float * fClipMinZ, float * fClipMaxZ);
@@ -56,14 +54,11 @@ struct CNWSTile : CNWTile
     virtual void SetMainLightColor(uint8_t nMainLight1Color, uint8_t nMainLight2Color);
     virtual void SetSourceLightColor(uint8_t nSourceLight1Color, uint8_t nSourceLight2Color);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSTile
     NWN_CLASS_EXTENSION_CNWSTile
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSTile)
 #endif
-

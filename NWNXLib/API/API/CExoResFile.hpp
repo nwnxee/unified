@@ -1,26 +1,22 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BIFFFILE_HEADER.hpp"
+#include "BIFFFILE_VARRESENTRY_E1.hpp"
+#include "BIFFFILE_Version.hpp"
+#include "BOOL.hpp"
 #include "CExoPackedFile.hpp"
 #include "RESID.hpp"
 
+struct BiffFileHeader_st;
+struct BiffFileVarResEntryE1_st;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CExoResFile)
 #endif
 
-struct BIFFFILE_HEADER;
-struct BIFFFILE_VARRESENTRY_E1;
-
-
-typedef int BOOL;
-
-
-enum BIFFFILE_Version
-{
-    BIFFFILE_V1,
-    BIFFFILE_E1
-};
 struct CExoResFile : CExoPackedFile
 {
     BIFFFILE_Version m_nVersion;
@@ -28,7 +24,7 @@ struct CExoResFile : CExoPackedFile
     BIFFFILE_VARRESENTRY_E1 * m_pBiffVarResEntry;
 
     CExoResFile();
-    ~CExoResFile();
+    virtual ~CExoResFile();
     virtual void AddRefCount();
     virtual BOOL CloseFile();
     virtual void DeleteRefCount();
@@ -36,17 +32,14 @@ struct CExoResFile : CExoPackedFile
     virtual BOOL Initialize();
     virtual BOOL OpenFile();
     virtual uint32_t ReadResource(RESID nID, void * pData, uint32_t nSize, uint32_t nDataOffset);
-    virtual BOOL LoadHeader(const char * expectOid, uint8_t nType = 0);
+    virtual BOOL LoadHeader(const char* expectOid, uint8_t nType = 0);
     virtual BOOL UnloadHeader();
-
 
 #ifdef NWN_CLASS_EXTENSION_CExoResFile
     NWN_CLASS_EXTENSION_CExoResFile
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoResFile)
 #endif
-

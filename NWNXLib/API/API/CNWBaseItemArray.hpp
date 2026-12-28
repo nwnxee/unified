@@ -1,17 +1,15 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
+#include "BOOL.hpp"
+
+struct CNWBaseItem;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWBaseItemArray)
 #endif
-
-struct CNWBaseItem;
-
-
-typedef int BOOL;
-
 
 struct CNWBaseItemArray
 {
@@ -33,14 +31,11 @@ struct CNWBaseItemArray
     BOOL GetIsDefaultMonkWeapon(uint32_t baseItemId);
     uint8_t GetDefaultWeaponFinesseMinimumCreatureSize(uint32_t baseItemId);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWBaseItemArray
     NWN_CLASS_EXTENSION_CNWBaseItemArray
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWBaseItemArray)
 #endif
-

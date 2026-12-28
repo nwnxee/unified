@@ -1,16 +1,13 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
+#include "RESREF.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(STR_RES_HEADER_OLD)
 #endif
-
-
-
-typedef uint8_t RESREF[16];
-
 
 struct STR_RES_HEADER_OLD
 {
@@ -21,15 +18,11 @@ struct STR_RES_HEADER_OLD
     uint32_t offsetToStr;
     uint32_t strSize;
 
-
-
 #ifdef NWN_CLASS_EXTENSION_STR_RES_HEADER_OLD
     NWN_CLASS_EXTENSION_STR_RES_HEADER_OLD
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(STR_RES_HEADER_OLD)
 #endif
-

@@ -1,36 +1,31 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CItemPropertyApplierRemover)
-#endif
+#include "BOOL.hpp"
 
 struct CNWItemProperty;
 struct CNWSCreature;
 struct CNWSItem;
 
-
-typedef int BOOL;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CItemPropertyApplierRemover)
+#endif
 
 struct CItemPropertyApplierRemover
 {
-
-    virtual ~CItemPropertyApplierRemover();
-    virtual void InitializeItemProperties();
-    virtual int32_t OnItemPropertyApplied(CNWSItem * pItem, CNWItemProperty * pItemProperty, CNWSCreature * pTargetCreature, uint32_t nTargetInventorySlot, BOOL bLoadingGame);
-    virtual int32_t OnItemPropertyRemoved(CNWSItem * pItem, CNWItemProperty * pItemProperty, CNWSCreature * pTargetCreature, uint32_t nTargetInventorySlot);
-
+    CItemPropertyApplierRemover() {}
+    virtual ~CItemPropertyApplierRemover() {}
+    virtual void InitializeItemProperties() = 0;
+    virtual int32_t OnItemPropertyApplied(CNWSItem * pItem, CNWItemProperty * pItemProperty, CNWSCreature * pTargetCreature, uint32_t nTargetInventorySlot, BOOL bLoadingGame) = 0;
+    virtual int32_t OnItemPropertyRemoved(CNWSItem * pItem, CNWItemProperty * pItemProperty, CNWSCreature * pTargetCreature, uint32_t nTargetInventorySlot) = 0;
 
 #ifdef NWN_CLASS_EXTENSION_CItemPropertyApplierRemover
     NWN_CLASS_EXTENSION_CItemPropertyApplierRemover
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CItemPropertyApplierRemover)
 #endif
-

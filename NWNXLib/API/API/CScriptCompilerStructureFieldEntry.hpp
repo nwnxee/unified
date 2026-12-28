@@ -1,16 +1,13 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoString.hpp"
+#include <cstdint>
 
+#include "CExoString.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CScriptCompilerStructureFieldEntry)
 #endif
-
-
-
-
 
 struct CScriptCompilerStructureFieldEntry
 {
@@ -19,15 +16,17 @@ struct CScriptCompilerStructureFieldEntry
     CExoString m_psVarName;
     int32_t m_nLocation;
 
-
+    CScriptCompilerStructureFieldEntry()
+    {
+        m_pchType = 0;
+        m_nLocation = 0;
+    }
 
 #ifdef NWN_CLASS_EXTENSION_CScriptCompilerStructureFieldEntry
     NWN_CLASS_EXTENSION_CScriptCompilerStructureFieldEntry
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerStructureFieldEntry)
 #endif
-

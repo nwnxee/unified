@@ -1,19 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoString.hpp"
+#include <cstdint>
+#include <string>
 
+#include "BOOL.hpp"
+#include "CExoString.hpp"
+#include "STRREF.hpp"
+
+struct CExoLocStringInternal;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CExoLocString)
 #endif
-
-struct CExoLocStringInternal;
-
-
-typedef int BOOL;
-typedef uint32_t STRREF;
-
 
 struct CExoLocString
 {
@@ -24,7 +23,9 @@ struct CExoLocString
     CExoLocString(const CExoLocString & cLocString);
     ~CExoLocString();
     CExoLocString(STRREF simple);
-    CExoLocString(const CExoString & simple, int32_t lang = - 1);
+    CExoLocString(const CExoString& simple, int32_t lang = -1);
+    CExoLocString(const std::string& simple, int32_t lang = -1) : CExoLocString(CExoString(simple), lang) {}
+    CExoLocString(const char* simple, int32_t lang = -1) : CExoLocString(CExoString(simple), lang) {}
     int32_t operator==(CExoLocString & LocString);
     int32_t operator!=(CExoLocString & LocString);
     CExoLocString & operator=(const CExoLocString & CExoLocString);
@@ -40,14 +41,11 @@ struct CExoLocString
     void RemoveString(int32_t nID, uint8_t bGender);
     CExoString GetSimple(uint8_t nGender = 0x0) const;
 
-
 #ifdef NWN_CLASS_EXTENSION_CExoLocString
     NWN_CLASS_EXTENSION_CExoLocString
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoLocString)
 #endif
-

@@ -1,22 +1,20 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 #include "CResHelper.hpp"
 #include "CResRef.hpp"
 #include "CResSET.hpp"
 #include "Vector.hpp"
 
+struct CNWTileData;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWTileSet)
 #endif
-
-struct CNWTileData;
-
-
-typedef int BOOL;
-
 
 struct CNWTileSet : CResHelper<CResSET, 2013>
 {
@@ -44,14 +42,11 @@ struct CNWTileSet : CResHelper<CResSET, 2013>
     BOOL LoadTileSet();
     void UnloadTileSet();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWTileSet
     NWN_CLASS_EXTENSION_CNWTileSet
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSet)
 #endif
-

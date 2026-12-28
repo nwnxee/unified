@@ -4,12 +4,9 @@
 #include "LerpFloat.hpp"
 #include "Vector.hpp"
 
-
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(LerpVector)
 #endif
-
-
 
 struct LerpVector
 {
@@ -17,35 +14,40 @@ struct LerpVector
     LerpFloat y;
     LerpFloat z;
 
-
     LerpVector(float vx, float vy, float vz) : x(vx), y(vy), z(vz) {}
-
-    LerpVector(const LerpVector& other) { *this = other; }
-
-    LerpVector& operator=(const LerpVector& other) {
+    LerpVector(const LerpVector& other)
+    {
+        *this = other;
+    }
+    LerpVector& operator=(const LerpVector& other)
+    {
         x = other.x;
         y = other.y;
         z = other.z;
         return *this;
     }
-
-    LerpVector& operator=(const Vector& other) {
+    LerpVector& operator=(const Vector& other)
+    {
         x = other.x;
         y = other.y;
         z = other.z;
         return *this;
     }
-
-    bool operator==(const LerpVector& rhs) const {
+    bool operator==(const LerpVector& rhs) const
+    {
         return x == rhs.x && y == rhs.y && z == rhs.z;
     }
-
-    Vector Value() const {
+    Vector Value() const
+    {
         return Vector(x.Value(), y.Value(), z.Value());
     }
-
-    Vector Lerped() const {
+    Vector Lerped() const
+    {
         return Vector(x.Lerped(), y.Lerped(), z.Lerped());
+    }
+    bool IsIdentity() const
+    {
+        return x.IsIdentity() && y.IsIdentity() && z.IsIdentity();
     }
 
 #ifdef NWN_CLASS_EXTENSION_LerpVector
@@ -53,8 +55,6 @@ struct LerpVector
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(LerpVector)
 #endif
-

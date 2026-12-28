@@ -1,34 +1,31 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 #include "CRes2DA.hpp"
 #include "CResHelper.hpp"
 #include "CResRef.hpp"
 
-
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(C2DA)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct C2DA : CResHelper<CRes2DA, 2017>
 {
     CExoString m_sDefaultValue;
     CExoString * m_pRowLabel;
     CExoString * m_pColumnLabel;
-    CExoString * * m_pArrayData;
+    CExoString ** m_pArrayData;
     int32_t m_nNumRows;
     int32_t m_nNumColumns;
     BOOL m_bLoaded;
 
     C2DA(CResRef cResRef, BOOL bSetAutoRequest);
     C2DA();
-    ~C2DA();
+    virtual ~C2DA();
     BOOL GetCExoStringEntry(int32_t nRow, int32_t nColumn, CExoString * pString);
     BOOL GetCExoStringEntry(const CExoString & sRowLabel, const CExoString & sColumnLabel, CExoString * pString);
     BOOL GetCExoStringEntry(int32_t nRow, const CExoString & sColumnLabel, CExoString * pString);
@@ -61,18 +58,15 @@ struct C2DA : CResHelper<CRes2DA, 2017>
     void Unload2DArray();
     int32_t GetColumnIndex(const CExoString & sColumn);
     uint32_t GetNextLineLength(char * pBuffer, uint32_t nBufferSize);
-    BOOL GetNextToken(char * * pBuffer, uint32_t * pBufferSize, char * pToken, uint32_t nMaxTokenSize, uint32_t * pLeadingWhiteSpaceSize);
+    BOOL GetNextToken(char ** pBuffer, uint32_t * pBufferSize, char * pToken, uint32_t nMaxTokenSize, uint32_t * pLeadingWhiteSpaceSize);
     int32_t GetRowIndex(const CExoString & sRow);
-    BOOL SkipNewLines(char * * pBuffer, uint32_t * pBufferSize);
-
+    BOOL SkipNewLines(char ** pBuffer, uint32_t * pBufferSize);
 
 #ifdef NWN_CLASS_EXTENSION_C2DA
     NWN_CLASS_EXTENSION_C2DA
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(C2DA)
 #endif
-

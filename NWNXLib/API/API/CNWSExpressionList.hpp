@@ -1,20 +1,17 @@
 #pragma once
 #include "nwn_api.hpp"
 
-
+struct CNWSExpressionNode;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSExpressionList)
 #endif
 
-struct CNWSExpressionNode;
-
-
-
-
 struct CNWSExpressionList
 {
-    CNWSExpressionNode *m_pHead, *m_pAfter, *m_pTail;
+    CNWSExpressionNode * m_pHead;
+    CNWSExpressionNode * m_pAfter;
+    CNWSExpressionNode * m_pTail;
 
     CNWSExpressionList();
     ~CNWSExpressionList();
@@ -23,14 +20,11 @@ struct CNWSExpressionList
     void AddNodeToHead(CNWSExpressionNode * pNode);
     void DeleteAlternate(CNWSExpressionNode * pNode);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSExpressionList
     NWN_CLASS_EXTENSION_CNWSExpressionList
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSExpressionList)
 #endif
-

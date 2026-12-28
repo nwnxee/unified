@@ -1,25 +1,23 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoLinkedList.hpp"
 #include "CNWSCombatAttackData.hpp"
-#include "CNWSCombatRoundAction.hpp"
+#include "OBJECT_ID.hpp"
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSCombatRound)
-#endif
-
+struct CNWSCombatRoundAction;
 struct CNWSCreature;
 struct CNWSItem;
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSCombatRound)
+#endif
 
 struct CNWSCombatRound
 {
@@ -117,14 +115,11 @@ struct CNWSCombatRound
     BOOL SaveCombatRound(CResGFF * pRes, CResStruct * pStruct);
     BOOL LoadCombatRound(CResGFF * pRes, CResStruct * pStruct);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSCombatRound
     NWN_CLASS_EXTENSION_CNWSCombatRound
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCombatRound)
 #endif
-

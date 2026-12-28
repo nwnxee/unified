@@ -3,29 +3,20 @@
 
 #include "CExoString.hpp"
 
-
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(SETEntry)
 #endif
-
-
-
-
 
 struct SETEntry
 {
     CExoString m_sEntry;
     CExoString m_sValue;
 
-
-
 #ifdef NWN_CLASS_EXTENSION_SETEntry
     NWN_CLASS_EXTENSION_SETEntry
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(SETEntry)
 #endif
-

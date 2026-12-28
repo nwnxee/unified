@@ -1,21 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
 
+struct CNWSExpressionList;
+struct CNWSExpressionNode;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSExpression)
 #endif
-
-struct CExoString;
-struct CNWSExpressionList;
-struct CNWSExpressionNode;
-
-
-typedef int BOOL;
-
 
 struct CNWSExpression
 {
@@ -33,14 +30,11 @@ struct CNWSExpression
     void ClearAlternate(CNWSExpressionNode * pNode);
     CNWSExpressionNode * NewNode(int32_t nType);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSExpression
     NWN_CLASS_EXTENSION_CNWSExpression
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSExpression)
 #endif
-

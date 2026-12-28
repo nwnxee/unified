@@ -1,21 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
+#include "OBJECT_ID.hpp"
 #include "Vector.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWArea)
-#endif
 
 struct CGameObject;
 struct CPathfindInformation;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWArea)
+#endif
 
 struct CNWArea
 {
@@ -70,11 +68,18 @@ struct CNWArea
     float m_fFogClipDistance;
     BOOL m_bTileBorderDisabled;
 
+    static const int32_t MAX_INTER_TILE_SUCCESSORS;
+    static const float TILE_SIZE;
+    static const float MAX_TILE_EPSILON;
+    static const float MIN_TILE_EPSILON;
+    static const float EPSILON;
+    static const float SPLINE_COSINE_LIMIT;
+
     CNWArea();
     virtual ~CNWArea();
     int32_t AddStaticObject(OBJECT_ID oidObject, const Vector & vOrientation, const Vector & vPosition, int32_t nVertices, Vector * pvVertices, int32_t nTriangles, int32_t * pnTriangles);
     void ReplaceStaticObject(int32_t nObjectPosition, OBJECT_ID oidObject, const Vector & vOrientation, const Vector & vPosition, int32_t nVertices, Vector * pvVertices, int32_t nTriangles, int32_t * pnTriangles);
-    void GetStaticObjectBoundingBox(int32_t nStaticObjectIndex, Vector & vMinimum, Vector & vMaximum);
+    void GetStaticObjectBoundingBox(int32_t nStaticObjectIndex, Vector& vMinimum, Vector& vMaximum);
     int32_t AddStaticBoundingBox(OBJECT_ID oidObject, const Vector & vMinimum, const Vector & vMaximum);
     int32_t RemoveStaticBoundingBox(OBJECT_ID oidObject);
     virtual BOOL NoCreaturesOnLine(float fSourceX, float fSourceY, float fTargetX, float fTargetY, CPathfindInformation * pPathfindInfo, BOOL bCheckSourceOccluded = true, BOOL bIgnoreAssociates = false, OBJECT_ID * poidBlockingCreature = nullptr, BOOL bEvaluateOverlappingTarget = false);
@@ -88,7 +93,7 @@ struct CNWArea
     int32_t NoNonWalkPolysInDoors(float fSourceX, float fSourceY, float fTargetX, float fTargetY, float fMinZ, float fMaxZ, float fPersonalSpace, OBJECT_ID oidDeniedDoor, OBJECT_ID & oidBlockingDoor, BOOL bWalking, CExoArrayList<CGameObject *> * pExcludeList = nullptr, BOOL bIgnoreTransDoors = false);
     virtual BOOL HandleTransparentDoors(float fSourceX, float fSourceY, float fTargetX, float fTargetY, float fMinZ, float fMaxZ, float fPersonalSpace, OBJECT_ID oidDeniedDoor, OBJECT_ID & oidBlockingDoor, BOOL bWalking, CExoArrayList<CGameObject *> * pExcludeList = nullptr, BOOL bIgnoreTransDoors = false);
     virtual BOOL GetIsIDInExcludeList(OBJECT_ID oidID, CExoArrayList<CGameObject *> * pExcludeList = nullptr);
-    virtual BOOL NoNoneWalkPolysInStaticObject(OBJECT_ID oidObject, float fSourceX, float fSourceY, float fTargetX, float fTargetY, float fMinZ, float fMaxZ, float fPersonalSpace, OBJECT_ID oidDeniedDoor, BOOL bWalking = false);
+    virtual BOOL NoNoneWalkPolysInStaticObject(OBJECT_ID oidObject, float fSourceX, float fSourceY, float fTargetX, float fTargetY, float fMinZ, float fMaxZ, float fPersonalSpace, OBJECT_ID oidDeniedDoor, BOOL bWalking = false) = 0;
     void RemoveStaticObject(int32_t nObjectIndex);
     void GetFog(int32_t * pFogValue, Vector * pColor);
     BOOL GetIsNight();
@@ -97,14 +102,11 @@ struct CNWArea
     virtual BOOL SetWind(uint8_t nAmount);
     void SetCustomWind(Vector vDirection, float fMagnitude, float fYaw, float fPitch);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWArea
     NWN_CLASS_EXTENSION_CNWArea
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWArea)
 #endif
-

@@ -1,22 +1,20 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CCombatInformation)
-#endif
+#include "OBJECT_ID.hpp"
 
 struct CCombatInformationNode;
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CCombatInformation)
+#endif
 
 struct CCombatInformation
 {
@@ -56,14 +54,11 @@ struct CCombatInformation
     BOOL operator!=(CCombatInformation & pData);
     CCombatInformation & operator=(CCombatInformation & pData);
 
-
 #ifdef NWN_CLASS_EXTENSION_CCombatInformation
     NWN_CLASS_EXTENSION_CCombatInformation
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CCombatInformation)
 #endif
-

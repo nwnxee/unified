@@ -1,16 +1,13 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoString.hpp"
-#include "CResRef.hpp"
-#include "CachedRulesetEntry.hpp"
-#include <string>
+#include <cstddef>
+#include <cstdint>
 #include <unordered_map>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWRules)
-#endif
+#include "BOOL.hpp"
+#include "CExoString.hpp"
+#include "CResRef.hpp"
 
 struct CNWBaseItemArray;
 struct CNWClass;
@@ -21,15 +18,22 @@ struct CNWSkill;
 struct CNWSpellArray;
 struct CTwoDimArrays;
 
-
-typedef int BOOL;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWRules)
+#endif
 
 struct CNWRules
 {
+    struct CachedRulesetEntry
+    {
+        CExoString s;
+        int32_t i;
+        float f;
+    };
+
     float m_fRangeTypes[5];
     CNWBaseItemArray * m_pBaseItemArray;
-    uint32_t m_nExperienceTable[40+1];
+    uint32_t m_nExperienceTable[41];
     CNWSpellArray * m_pSpellArray;
     CNWFeat * m_lstFeats;
     uint32_t * m_lstMasterFeats;
@@ -69,6 +73,10 @@ struct CNWRules
     void ReloadAll();
     void UnloadAll();
     uint32_t GetHighestDamageTypeFlag();
+    static constexpr uint64_t fnv1a(const char * s, size_t l, uint64_t partial = 14695981039346656037ull) noexcept
+    {
+        return l == 0 ? partial : fnv1a(s+1, l-1, (partial^s[0])*1099511628211ull);
+    }
     CExoString GetRulesetStringEntry(uint64_t hashedLabel, const char* whenMissing);
     int32_t GetRulesetIntEntry(uint64_t hashedLabel, int32_t whenMissing);
     float GetRulesetFloatEntry(uint64_t hashedLabel, float whenMissing);
@@ -77,26 +85,18 @@ struct CNWRules
     void LoadRaceInfo();
     void LoadSkillInfo();
     void LoadDomainInfo();
+    static int32_t CompareFeatName(const void * elem1, const void * elem2);
     void InitLegacyClassDefaults(uint8_t nClass);
     void InitLegacyRaceDefaults(uint8_t nRace);
     void LoadDifficultyInfo();
     void LoadEncodingInfo();
     void LoadRulesetInfo();
 
-
-    #define CRULES_HASHEDSTR(lbl) CNWRules::fnv1a(lbl, sizeof(lbl)-1)
-    inline static constexpr uint64_t fnv1a(const char *s, size_t l, uint64_t partial = 14695981039346656037ull) noexcept
-    {
-        return l == 0 ? partial : fnv1a(s+1, l-1, (partial^s[0])*1099511628211ull);
-    }
-
 #ifdef NWN_CLASS_EXTENSION_CNWRules
     NWN_CLASS_EXTENSION_CNWRules
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWRules)
 #endif
-

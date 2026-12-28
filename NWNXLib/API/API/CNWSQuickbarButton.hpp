@@ -1,18 +1,15 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
 #include "CExoString.hpp"
 #include "CResRef.hpp"
-
+#include "OBJECT_ID.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSQuickbarButton)
 #endif
-
-
-
-typedef uint32_t OBJECT_ID;
-
 
 struct CNWSQuickbarButton
 {
@@ -30,15 +27,11 @@ struct CNWSQuickbarButton
     uint16_t m_nAssociateType;
     OBJECT_ID m_oidAssociate;
 
-
-
 #ifdef NWN_CLASS_EXTENSION_CNWSQuickbarButton
     NWN_CLASS_EXTENSION_CNWSQuickbarButton
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSQuickbarButton)
 #endif
-

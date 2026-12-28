@@ -1,16 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoArrayList.hpp"
+#include <cstdint>
+#include <vector>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
+#include "CScriptCompilerAPI.hpp"
 #include "CScriptCompilerIncludeFileStackEntry.hpp"
+#include "RESTYPE.hpp"
+#include "STRREF.hpp"
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CScriptCompiler)
-#endif
-
-struct CExoStringList;
 struct CScriptCompilerIdListEntry;
 struct CScriptCompilerIdentifierHashTableEntry;
 struct CScriptCompilerKeyWordEntry;
@@ -22,42 +22,12 @@ struct CScriptCompilerVarStackEntry;
 struct CScriptParseTreeNode;
 struct CScriptParseTreeNodeBlock;
 
-
-typedef int BOOL;
-
-//
-// Compiler optimization flags.
-// Note that some optimizations might interfere with NDB generation.
-//
-
-// Removes any functions that cannot possibly be called by any codepath
-#define CSCRIPTCOMPILER_OPTIMIZE_DEAD_FUNCTIONS                       0x00000001
-// Post processes generated instructions to merge sequences into shorter equivalents
-#define CSCRIPTCOMPILER_OPTIMIZE_MELD_INSTRUCTIONS                    0x00000002
-// Removes the jump and the dead branches in if (CONST) constructs
-#define CSCRIPTCOMPILER_OPTIMIZE_DEAD_BRANCHES                        0x00000004
-
-// Optimization groups - roughly corresponding to -O0, -O1, -O2, -O3. Each group includes the previous one.
-// Safe - Known good, used by the game and toolset
-// Aggressive - Probably good, used by the external compiler
-// Experimental - Untested or known to break something
-#define CSCRIPTCOMPILER_OPTIMIZE_NOTHING                              0x00000000
-#define CSCRIPTCOMPILER_OPTIMIZE_SAFE                                 (CSCRIPTCOMPILER_OPTIMIZE_DEAD_FUNCTIONS)
-#define CSCRIPTCOMPILER_OPTIMIZE_AGGRESSIVE                           (CSCRIPTCOMPILER_OPTIMIZE_SAFE | CSCRIPTCOMPILER_OPTIMIZE_DEAD_BRANCHES)
-#define CSCRIPTCOMPILER_OPTIMIZE_EXPERIMENTAL                         (CSCRIPTCOMPILER_OPTIMIZE_AGGRESSIVE | CSCRIPTCOMPILER_OPTIMIZE_MELD_INSTRUCTIONS)
-
-struct CScriptCompilerAPI
-{
-    CScriptCompilerAPI() { memset(this, 0, sizeof(CScriptCompilerAPI)); }
-    BOOL (*ResManUpdateResourceDirectory)(const char* sAlias);
-    int32_t (*ResManWriteToFile)(const char* sFileName, RESTYPE nResType, const uint8_t* pData, size_t nSize, bool bBinary);
-    const char* (*ResManLoadScriptSourceFile)(const char* sFileName, RESTYPE nResType);
-    const char* (*TlkResolve)(STRREF strRef);
-};
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CScriptCompiler)
+#endif
 
 struct CScriptCompiler
 {
-    static CScriptCompilerAPI MakeDefaultAPI();
     CScriptCompilerAPI m_cAPI;
     RESTYPE m_nResTypeSource;
     RESTYPE m_nResTypeCompiled;
@@ -68,7 +38,7 @@ struct CScriptCompiler
     CScriptParseTreeNodeBlock * m_pCurrentParseTreeNodeBlock;
     CScriptParseTreeNodeBlock * m_pParseTreeNodeBlockHead;
     CScriptParseTreeNodeBlock * m_pParseTreeNodeBlockTail;
-    CExoString * * m_ppsParseTreeFileNames;
+    CExoString ** m_ppsParseTreeFileNames;
     int32_t m_nNextParseTreeFileName;
     int32_t m_nCurrentParseTreeFileName;
     int32_t m_nCurrentLineNumber;
@@ -152,7 +122,7 @@ struct CScriptCompiler
     BOOL m_bSwitchLabelDefault;
     int32_t m_nSwitchLabelNumber;
     int32_t m_nSwitchLabelArraySize;
-    int32_t * m_pnSwitchLabelStatements;
+    int32_t* m_pnSwitchLabelStatements;
     int32_t m_nNumEngineDefinedStructures;
     BOOL * m_pbEngineDefinedStructureValid;
     CExoString * m_psEngineDefinedStructureName;
@@ -197,11 +167,16 @@ struct CScriptCompiler
     CExoString m_sCapturedError;
     STRREF m_nCapturedErrorStrRef;
 
+    static CScriptCompilerAPI MakeDefaultAPI();
     explicit CScriptCompiler(RESTYPE nSource, RESTYPE nCompiled, RESTYPE nDebug, CScriptCompilerAPI api = MakeDefaultAPI());
     ~CScriptCompiler();
     void SetIdentifierSpecification(const CExoString & sLanguageSource);
     void SetOutputAlias(const CExoString & sAlias);
     void SetGenerateDebuggerOutput(int32_t nValue);
+    void SetOptimizationFlags(uint32_t nFlags)
+    {
+        m_nOptimizationFlags = nFlags;
+    }
     void SetAutomaticCleanUpAfterCompiles(BOOL bValue);
     void CleanUpAfterCompiles();
     void SetCompileConditionalFile(BOOL nValue);
@@ -209,8 +184,10 @@ struct CScriptCompiler
     int32_t CompileFile(const CExoString & sFileName);
     int32_t CompileScriptChunk(const CExoString & sScriptChunk, BOOL bWrapIntoMain);
     int32_t CompileScriptConditional(const CExoString & sScriptConditional);
-    int32_t GetCompiledScriptCode(char * * pnCode, int32_t * nCodeSize);
+    int32_t GetCompiledScriptCode(char ** pnCode, int32_t * nCodeSize);
     void ClearCompiledScriptCode();
+    int32_t WriteFinalCodeToFile(const CExoString & sFileName);
+    int32_t WriteDebuggerOutputToFile(CExoString sFileName);
     void Initialize();
     void ShutDown();
     uint32_t HashString(const CExoString & sString);
@@ -220,7 +197,7 @@ struct CScriptCompiler
     void ShutdownIncludeFile(int32_t nCompileFileLevel);
     void TokenInitialize();
     void PushSRStack(int32_t nState, int32_t nRule, int32_t nTerm, CScriptParseTreeNode * pCurrentTree);
-    int32_t PopSRStack(int32_t * nState, int32_t * nRule, int32_t * nTerm, CScriptParseTreeNode * * pCurrentTree, CScriptParseTreeNode * * pReturnTree);
+    int32_t PopSRStack(int32_t * nState, int32_t * nRule, int32_t * nTerm, CScriptParseTreeNode ** pCurrentTree, CScriptParseTreeNode ** pReturnTree);
     void ModifySRStackReturnTree(CScriptParseTreeNode * pReturnTree);
     int32_t GenerateParseTree();
     float ParseFloatFromTokenString();
@@ -271,11 +248,11 @@ struct CScriptCompiler
     int32_t PreVisitGenerateCode(CScriptParseTreeNode * pNode);
     int32_t InVisitGenerateCode(CScriptParseTreeNode * pNode);
     int32_t PostVisitGenerateCode(CScriptParseTreeNode * pNode);
-    void WriteByteSwap16(char *buffer, int16_t value);
-    void WriteByteSwap32(char *buffer, int32_t value);
-    int32_t ReadByteSwap32(char *buffer);
-    int16_t ReadByteSwap16(char *buffer);
-    char *EmitInstruction(uint8_t nOpCode, uint8_t nAuxCode = 0, int32_t nDataSize = 0);
+    void WriteByteSwap16(char * buffer, int16_t value);
+    void WriteByteSwap32(char * buffer, int32_t value);
+    int16_t ReadByteSwap16(char * buffer);
+    int32_t ReadByteSwap32(char * buffer);
+    char * EmitInstruction(uint8_t nOpCode, uint8_t nAuxCode = 0, int32_t nDataSize = 0);
     void EmitModifyStackPointer(int32_t nModifyBy);
     void StartLineNumberAtBinaryInstruction(int32_t nFileReference, int32_t nLineNumber, int32_t nBinaryInstruction);
     void EndLineNumberAtBinaryInstruction(int32_t nFileReference, int32_t nLineNumber, int32_t nBinaryInstruction);
@@ -287,9 +264,7 @@ struct CScriptCompiler
     void InitializeFinalCode();
     void FinalizeFinalCode();
     int32_t GenerateFinalCodeFromParseTree(CExoString sFileName);
-    int32_t WriteFinalCodeToFile(const CExoString & sFileName);
     CExoString GenerateDebuggerTypeAbbreviation(int32_t nType, CExoString sStructureName);
-    int32_t WriteDebuggerOutputToFile(CExoString sFileName);
     uint32_t HashManagerAdd(uint32_t nType, uint32_t nTypeIndice);
     uint32_t HashManagerDelete(uint32_t nType, uint32_t nTypeIndice);
     int32_t GetHashEntryByName(const char * psIdentifierName);
@@ -302,8 +277,8 @@ struct CScriptCompiler
     int32_t GetStructureSize(const CExoString & sStructureName);
     int32_t GetIdentifierByName(const CExoString & sIdentifierName);
     int32_t AddToGlobalVariableList(CScriptParseTreeNode * pGlobalVariableNode);
-    BOOL ConstantFoldNode(CScriptParseTreeNode *pNode);
-    CScriptParseTreeNode *TrimParseTree(CScriptParseTreeNode *pNode);
+    BOOL ConstantFoldNode(CScriptParseTreeNode * pNode);
+    CScriptParseTreeNode * TrimParseTree(CScriptParseTreeNode * pNode);
     void InitializeSwitchLabelList();
     int32_t TraverseTreeForSwitchLabels(CScriptParseTreeNode * pNode);
     void ClearSwitchLabelList();
@@ -320,7 +295,7 @@ struct CScriptCompiler
     void ClearAllSymbolLists();
     int32_t CleanUpDuringCompile(int32_t nReturnValue);
     int32_t CleanUpAfterCompile(int32_t nReturnValue, CScriptParseTreeNode * pReturnTree);
-    char *InstructionLookback(uint32_t last = 1);
+    char * InstructionLookback(uint32_t last = 1);
     int32_t InstallLoader();
     CScriptParseTreeNode * InsertGlobalVariablesInParseTree(CScriptParseTreeNode * pOldTree);
     int32_t OutputIdentifierError(const CExoString & sFunctionName, int32_t nError, int32_t nFileStackDrop = 0);
@@ -329,16 +304,11 @@ struct CScriptCompiler
     int32_t ResolveLabels();
     int32_t WriteResolvedOutput();
 
-    void SetOptimizationFlags(uint32_t nFlags) { m_nOptimizationFlags = nFlags; }
-    uint32_t GetOptimizationFlags() { return m_nOptimizationFlags; }
-
 #ifdef NWN_CLASS_EXTENSION_CScriptCompiler
     NWN_CLASS_EXTENSION_CScriptCompiler
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompiler)
 #endif
-

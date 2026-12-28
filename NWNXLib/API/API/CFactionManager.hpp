@@ -1,21 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CFactionManager)
-#endif
 
 struct CExoString;
 struct CNWSFaction;
 struct CResGFF;
 struct CResList;
 
-
-typedef int BOOL;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CFactionManager)
+#endif
 
 struct CFactionManager
 {
@@ -26,7 +24,7 @@ struct CFactionManager
     CNWSFaction * m_pDefaultFactionPC;
     int32_t m_nNPCFactionCount;
     CExoArrayList<int32_t> * m_pNPCReputations;
-    CExoArrayList<CNWSFaction *> * m_pFactionList;
+    CExoArrayList<CNWSFaction*> * m_pFactionList;
 
     CFactionManager();
     ~CFactionManager();
@@ -43,12 +41,10 @@ struct CFactionManager
     BOOL SaveFactions(CResGFF * pRes, CResList * pList);
     BOOL SaveReputations(CResGFF * pRes, CResList * pList);
 
-
 #ifdef NWN_CLASS_EXTENSION_CFactionManager
     NWN_CLASS_EXTENSION_CFactionManager
 #endif
 };
-
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CFactionManager)

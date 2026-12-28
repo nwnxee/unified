@@ -1,19 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 #include "CResRef.hpp"
-
+#include "STRREF.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWBaseItem)
 #endif
-
-
-
-typedef int BOOL;
-typedef uint32_t STRREF;
-
 
 struct CNWBaseItem
 {
@@ -48,7 +45,7 @@ struct CNWBaseItem
     uint8_t m_nPercentageSlashS;
     uint8_t m_nILRStackSize;
     float m_fPreferredAttackDist;
-    char m_ItemClassResRefChunk[10+1];
+    char m_ItemClassResRefChunk[11];
     BOOL m_bPartEnvMap[3];
     CResRef m_DefaultIconResRef;
     CResRef m_DefaultModelResRef;
@@ -79,6 +76,8 @@ struct CNWBaseItem
     BOOL m_bIsMonkWeapon;
     uint8_t m_nWeaponFinesseMinimumCreatureSize;
 
+    static const char m_PartResRefChunk[3];
+
     CNWBaseItem();
     ~CNWBaseItem();
     CExoString GetNameText();
@@ -88,14 +87,11 @@ struct CNWBaseItem
     void SetRequiredFeat(uint8_t nReqFeatIndex, uint16_t nFeat);
     void SetRequiredFeatCount(uint8_t nReqFeatCount);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWBaseItem
     NWN_CLASS_EXTENSION_CNWBaseItem
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWBaseItem)
 #endif
-

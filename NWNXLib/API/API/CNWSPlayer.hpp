@@ -1,21 +1,27 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoLinkedList.hpp"
-#include "CExoString.hpp"
-#include "CLastUpdateObject.hpp"
-#include "CLastUpdatePartyObject.hpp"
-#include "CResRef.hpp"
-#include <unordered_map>
-#include <vector>
+#include <cstdint>
 #include <map>
+#include <string>
+#include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
+#include "BOOL.hpp"
+#include "CExoArrayList.hpp"
+#include "CExoString.hpp"
+#include "CResRef.hpp"
+#include "ExponentialSmoother.hpp"
+#include "Nui_JSON_BindName.hpp"
+#include "Nui_JSON_BindValue.hpp"
+#include "Nui_JSON_WindowIdentifier.hpp"
+#include "Nui_JSON_WindowToken.hpp"
+#include "OBJECT_ID.hpp"
+#include "STRREF.hpp"
 
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSPlayer)
-#endif
-
+struct CLastUpdateObject;
+struct CLastUpdatePartyObject;
 struct CNWSCreature;
 struct CNWSItem;
 struct CNWSObject;
@@ -26,18 +32,9 @@ struct CNWSPlayerLastUpdateObject;
 struct CNWSPlayerStoreGUI;
 struct CNWSPlayerTURD;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-typedef uint32_t STRREF;
-
-struct ExponentialSmoother
-{
-    double m_span;
-    double m_rate;
-    double m_last;
-    time_t m_prev;
-};
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSPlayer)
+#endif
 
 struct CNWSPlayer
 {
@@ -45,17 +42,28 @@ struct CNWSPlayer
     {
         struct WindowState
         {
+            using BindList = std::vector<Nui::JSON::BindName>;
+            using BindMap = std::unordered_map<Nui::JSON::BindName, Nui::JSON::BindValue>;
+            using WatchSet = std::unordered_set<Nui::JSON::BindName>;
+
             Nui::JSON::WindowToken m_token;
             Nui::JSON::WindowIdentifier m_id;
             CExoString m_eventScript;
-            std::vector<Nui::JSON::BindName> m_bind_list;
-            std::unordered_map<Nui::JSON::BindName, Nui::JSON::BindValue> m_binds;
-            std::unordered_set<Nui::JSON::BindName> m_watch;
+            BindList m_bind_list;
+            BindMap m_binds;
+            WatchSet m_watch;
             json m_userdata;
+
+            WindowState() {}
+            explicit WindowState(Nui::JSON::WindowToken token, Nui::JSON::WindowIdentifier id, const CExoString& eventScript) : m_token(token), m_id(id), m_eventScript(eventScript) {}
         };
+
+        using WindowTokenList = std::vector<Nui::JSON::WindowToken>;
+        using WindowTokenMap = std::unordered_map<Nui::JSON::WindowToken, WindowState>;
+
         Nui::JSON::WindowToken m_next_token = 0;
-        std::vector<Nui::JSON::WindowToken> m_window_list;
-        std::unordered_map<Nui::JSON::WindowToken, WindowState> m_windows;
+        WindowTokenList m_window_list;
+        WindowTokenMap m_windows;
         std::map<Nui::JSON::WindowIdentifier, WindowState*> m_by_id;
     };
 
@@ -65,7 +73,7 @@ struct CNWSPlayer
     CExoString m_sAreaTransitionName;
     BOOL m_bFloatyEffects;
     int32_t m_nAreas;
-    OBJECT_ID * m_pAreas;
+    OBJECT_ID* m_pAreas;
     uint32_t m_nPlayerID;
     int32_t m_nLanguage;
     uint8_t m_nLoginState;
@@ -146,14 +154,11 @@ struct CNWSPlayer
     void HandleEchoResponse(const void* pPayload, uint32_t nSize);
     uint32_t GetNetworkLatency(bool bSmoothed = true) const;
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSPlayer
     NWN_CLASS_EXTENSION_CNWSPlayer
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayer)
 #endif
-

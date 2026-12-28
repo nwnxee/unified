@@ -1,18 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 
+struct CNWSStats_Spell;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSCreatureStats_ClassInfo)
 #endif
-
-struct CNWSStats_Spell;
-
-
-typedef int BOOL;
-
 
 struct CNWSCreatureStats_ClassInfo
 {
@@ -58,12 +56,10 @@ struct CNWSCreatureStats_ClassInfo
     void IncrementSpellsPerDayLeft(uint8_t nSpellLevel);
     void ResetSpellsPerDayLeft(uint8_t nSpellLevel, uint8_t nSpellGain);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSCreatureStats_ClassInfo
     NWN_CLASS_EXTENSION_CNWSCreatureStats_ClassInfo
 #endif
 };
-
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCreatureStats_ClassInfo)

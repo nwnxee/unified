@@ -1,17 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoLocString.hpp"
 #include "CExoString.hpp"
 #include "CNWSCreatureStats_ClassInfo.hpp"
-#include "CNWSStats_SpellLikeAbility.hpp"
 #include "CResRef.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSCreatureStats)
-#endif
+#include "OBJECT_ID.hpp"
+#include "STRREF.hpp"
 
 struct CCombatInformation;
 struct CFeatUseListEntry;
@@ -22,15 +21,14 @@ struct CNWSCreature;
 struct CNWSCreatureAppearanceInfo;
 struct CNWSItem;
 struct CNWSObject;
+struct CNWSStats_SpellLikeAbility;
 struct CNWSpell;
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-typedef uint32_t STRREF;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSCreatureStats)
+#endif
 
 struct CNWSCreatureStats
 {
@@ -191,7 +189,7 @@ struct CNWSCreatureStats
     uint8_t GetEffectiveCRForPotentialLevel();
     uint8_t GetPotentialLevel();
     uint32_t GetExpNeededForLevelUp();
-    void SetTag(const CExoString & sTag);
+    void SetTag(const CExoString& sTag);
     void SetExperience(uint32_t nValue, BOOL bDoLevel = true);
     void AddExperience(uint32_t nValue);
     CExoString GetClassString(uint8_t nMultiClass);
@@ -240,7 +238,7 @@ struct CNWSCreatureStats
     void SetWISBase(uint8_t nValue);
     void SetCHABase(uint8_t nValue);
     char CalcStatModifier(uint8_t nValue);
-    void GetAbilityInfo(uint8_t nAbilityId, uint8_t * pStat, char * pMod = nullptr, uint8_t * pBase = nullptr, char * pTotalBonus = nullptr);
+    void GetAbilityInfo(uint8_t nAbilityId, uint8_t* pStat, char* pMod = nullptr, uint8_t* pBase = nullptr, char* pTotalBonus = nullptr);
     char GetSkillRank(uint8_t nSkill, CNWSObject * pVersus, BOOL bBaseOnly = false);
     BOOL GetCanUseSkill(uint8_t nSkill);
     BOOL GetCanUseSkillAfterLevelUp(uint16_t nSkill, CNWLevelStats * pLevelUpStats);
@@ -257,21 +255,21 @@ struct CNWSCreatureStats
     uint16_t GetHighestLevelOfFeat(uint16_t nFeat);
     BOOL FeatRequirementsMetAfterLevelUp(uint16_t nFeatID, CNWLevelStats * pLevelUpStats, uint8_t nSchool);
     uint8_t GetFeatSourceClass(uint16_t nFeat);
-    static void GetStatBonusesFromFeats(CExoArrayList<uint16_t> *m_pFeats, int32_t *pMods, BOOL bSubtractBonuses = false);
+    static void GetStatBonusesFromFeats(CExoArrayList<uint16_t> * m_pFeats, int32_t * pMods, BOOL bSubtractBonuses = false);
     void ComputeFeatBonuses(CExoArrayList<uint16_t> * m_pFeats, BOOL bSubtractBonuses = false);
     void RemoveFeat(uint16_t nFeat);
     void ClearFeats();
     uint16_t GetBonusFeat(uint16_t nIndex);
     void CalcLevelUpNumberFeats(uint8_t nLeveledUpLevel, uint8_t nLeveledUpClass, uint8_t & nNumberNormalFeats, uint8_t & nNumberBonusFeats);
     BOOL GetCreatureHasTalent(int32_t nType, int32_t nID, uint8_t nMetaType = 0);
-    BOOL GetCreatureTalentRandom(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass, OBJECT_ID & oidItem, int32_t & nItemPropertyIndex, uint8_t & nCasterLevel, uint8_t & nMetaType);
-    BOOL GetCreatureTalentRandomSpell(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass, uint8_t & nMetaType);
-    BOOL GetCreatureTalentRandomSpellFromItem(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass, OBJECT_ID & oidItem, int32_t & nItemPropertyIndex);
-    BOOL GetCreatureTalentRandomSpellLikeAbility(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass, uint8_t & nCasterLevel);
-    BOOL GetCreatureTalentRandomFeat(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass);
-    BOOL GetCreatureTalentRandomSkill(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass);
-    BOOL GetCreatureTalentRandomKnownSpell(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass, int32_t nClass);
-    BOOL GetCreatureTalentRandomMemorisedSpell(int32_t nCategory, int32_t nMaxCR, int32_t & nType, int32_t & nID, uint8_t & nMultiClass, int32_t nClass, uint8_t & nMetaType);
+    BOOL GetCreatureTalentRandom(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass, OBJECT_ID& oidItem, int32_t& nItemPropertyIndex, uint8_t& nCasterLevel, uint8_t& nMetaType);
+    BOOL GetCreatureTalentRandomSpell(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass, uint8_t& nMetaType);
+    BOOL GetCreatureTalentRandomSpellFromItem(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass, OBJECT_ID& oidItem, int32_t& nItemPropertyIndex);
+    BOOL GetCreatureTalentRandomSpellLikeAbility(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass, uint8_t& nCasterLevel);
+    BOOL GetCreatureTalentRandomFeat(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass);
+    BOOL GetCreatureTalentRandomSkill(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass);
+    BOOL GetCreatureTalentRandomKnownSpell(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass, int32_t nClass);
+    BOOL GetCreatureTalentRandomMemorisedSpell(int32_t nCategory, int32_t nMaxCR, int32_t& nType, int32_t& nID, uint8_t& nMultiClass, int32_t nClass, uint8_t & nMetaType);
     BOOL GetCanUseRelatedCategory(int32_t nTalentCategory, int32_t nDesiredCategory);
     int16_t GetArmorClassVersus(CNWSCreature * pCreature = nullptr, BOOL bVsTouchAttack = false);
     char GetACNaturalBase(BOOL bVsTouchAttack = false);
@@ -333,6 +331,8 @@ struct CNWSCreatureStats
     uint8_t GetMemorizedSpellInSlotReady(uint8_t nMultiClass, uint8_t nSpellLevel, uint8_t nSpellSlot);
     void SetMemorizedSpellInSlotReady(uint8_t nMultiClass, uint8_t nSpellLevel, uint8_t nSpellSlot, BOOL bReady);
     uint8_t GetMemorizedSpellInSlotMetaType(uint8_t nMultiClass, uint8_t nSpellLevel, uint8_t nSpellSlot);
+    uint8_t GetMaxSpellsPerDayLeft(uint8_t nMultiClass, uint8_t nSpellLevel);
+    void SetSpellsPerDayLeft(uint8_t nMultiClass, uint8_t nSpellLevel, uint8_t nNumSpells);
     BOOL GetHasSilencedSpell(uint32_t nSpellID);
     BOOL GetHasStilledSpell(uint32_t nSpellID);
     uint8_t GetSpellUsesLeft(uint32_t nSpellID, uint8_t nMultiClass, uint8_t nDomainLevel, uint8_t nMetaType);
@@ -365,7 +365,7 @@ struct CNWSCreatureStats
     void SetDomain1(uint8_t nMultiClass, uint8_t nDomain);
     void SetDomain2(uint8_t nMultiClass, uint8_t nDomain);
     void AddSpellLikeAbilityToList(uint32_t nSpellId, BOOL bReadied, uint8_t nCasterLevel);
-    BOOL SetSpellLikeAbilityReady(uint32_t nSpellId, BOOL bReadied, uint8_t nCasterLevel = - 1);
+    BOOL SetSpellLikeAbilityReady(uint32_t nSpellId, BOOL bReadied, uint8_t nCasterLevel = -1);
     void ResetSpellLikeAbilities();
     BOOL GetIsInSpellLikeAbilityList(uint32_t nSpellId);
     uint8_t GetSpellLikeAbilityCasterLevel(uint32_t nSpellId);
@@ -379,14 +379,12 @@ struct CNWSCreatureStats
     BOOL GetIsWeaponOfChoice(uint32_t nBaseItemType);
     void RunDataMigrations();
     BOOL GetIsInKnownSpellList(uint8_t nMultiClass, uint32_t nSpellID);
-    BOOL CheckSpellSuitability(int32_t nSpellId, CNWSpell * pSpell, int32_t nCategory, int32_t nMaxCR, int32_t nSpellLevel, int32_t nSpellSlot, int32_t nClass, BOOL bCheckMetamagic, uint8_t & nMetaType, int32_t nMasterSpellId = - 1);
-
+    BOOL CheckSpellSuitability(int32_t nSpellId, CNWSpell * pSpell, int32_t nCategory, int32_t nMaxCR, int32_t nSpellLevel, int32_t nSpellSlot, int32_t nClass, BOOL bCheckMetamagic, uint8_t & nMetaType, int32_t nMasterSpellId = -1);
 
 #ifdef NWN_CLASS_EXTENSION_CNWSCreatureStats
     NWN_CLASS_EXTENSION_CNWSCreatureStats
 #endif
 };
-
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCreatureStats)

@@ -1,17 +1,14 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "Vector.hpp"
+#include <cstdint>
 
+#include "OBJECT_ID.hpp"
+#include "Vector.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWActionNode)
 #endif
-
-
-
-typedef uint32_t OBJECT_ID;
-
 
 struct CNWActionNode
 {
@@ -22,15 +19,22 @@ struct CNWActionNode
     Vector vTargetPos;
     OBJECT_ID oidTarget;
 
-
+    CNWActionNode()
+    {
+        nGroupId = 0xffff;
+        nActionId = 0xffff;
+        nSpecialAttackId = 0xffff;
+        vTargetPos = Vector();
+        oidTarget = 0x7f000000;
+        nSpellId = 0xffffffff;
+    }
+    ~CNWActionNode() {}
 
 #ifdef NWN_CLASS_EXTENSION_CNWActionNode
     NWN_CLASS_EXTENSION_CNWActionNode
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWActionNode)
 #endif
-

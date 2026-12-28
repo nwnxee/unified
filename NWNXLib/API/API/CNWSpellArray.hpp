@@ -1,16 +1,13 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CNWSpell.hpp"
+#include <cstdint>
 
+#include "CNWSpell.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSpellArray)
 #endif
-
-
-
-
 
 struct CNWSpellArray
 {
@@ -23,14 +20,11 @@ struct CNWSpellArray
     void Load();
     CNWSpell operator[](int32_t position) const;
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSpellArray
     NWN_CLASS_EXTENSION_CNWSpellArray
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSpellArray)
 #endif
-

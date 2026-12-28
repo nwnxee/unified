@@ -1,26 +1,24 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CNWActionNode.hpp"
-#include "CNWSStats_SpellLikeAbility.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSPlayerLastUpdateObject)
-#endif
+#include "CNWVisibilityNode.hpp"
+#include "OBJECT_ID.hpp"
 
 struct CEffectIconObject;
 struct CFeatUseListEntry;
 struct CNWSStats_Spell;
-struct CNWVisibilityNode;
+struct CNWSStats_SpellLikeAbility;
 struct CSpell_Add;
 struct CSpell_Delete;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSPlayerLastUpdateObject)
+#endif
 
 struct CNWSPlayerLastUpdateObject
 {
@@ -77,14 +75,11 @@ struct CNWSPlayerLastUpdateObject
     BOOL InitializeAutoMapData();
     void ClearEffectIcons();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSPlayerLastUpdateObject
     NWN_CLASS_EXTENSION_CNWSPlayerLastUpdateObject
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerLastUpdateObject)
 #endif
-

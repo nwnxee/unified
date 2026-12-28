@@ -1,16 +1,13 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
+#include "BOOL.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSStats_Spell)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CNWSStats_Spell
 {
@@ -21,14 +18,11 @@ struct CNWSStats_Spell
 
     CNWSStats_Spell();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSStats_Spell
     NWN_CLASS_EXTENSION_CNWSStats_Spell
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSStats_Spell)
 #endif
-

@@ -1,19 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+#include <cstdio>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CExoFile)
-#endif
+#include "BOOL.hpp"
+#include "RESTYPE.hpp"
 
 struct CExoFileInternal;
 struct CExoString;
 
-
-typedef int BOOL;
-typedef uint16_t RESTYPE;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CExoFile)
+#endif
 
 struct CExoFile
 {
@@ -22,7 +21,7 @@ struct CExoFile
     CExoFile(const CExoString & fileName, const CExoString & mode);
     CExoFile(const CExoString & fileName, RESTYPE fileType, const CExoString & mode);
     CExoFile(const void * pBuffer, int32_t nSize);
-    void SetMemoryBuffer(const void * pMemoryBuffer, int32_t nSize);
+    void SetMemoryBuffer(const void* pMemoryBuffer, int32_t nSize);
     BOOL IsMemoryBacked() const;
     virtual ~CExoFile();
     BOOL Eof();
@@ -38,18 +37,18 @@ struct CExoFile
     BOOL Seek(int32_t offset, int32_t whence);
     BOOL SeekBeginning();
     BOOL SeekEnd();
+    static BOOL ReadStringLineFromBuffer(uint8_t ** pInput, uint32_t * nInputSize, uint8_t * pchBuffer, uint32_t nBufferSize);
     BOOL IsMMapped() const;
     BOOL GetIsEOS();
-    void * GetFileHandle();
-
+    FILE* GetFileHandle();
+    const CExoString& GetFileName() const;
+    const CExoString& GetAliasedFileName() const;
 
 #ifdef NWN_CLASS_EXTENSION_CExoFile
     NWN_CLASS_EXTENSION_CExoFile
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoFile)
 #endif
-

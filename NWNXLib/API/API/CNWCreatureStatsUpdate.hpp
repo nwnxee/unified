@@ -1,20 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWCreatureStatsUpdate)
-#endif
+#include "OBJECT_ID.hpp"
 
 struct CCombatInformation;
 struct CEffectIconObject;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWCreatureStatsUpdate)
+#endif
 
 struct CNWCreatureStatsUpdate
 {
@@ -22,7 +20,7 @@ struct CNWCreatureStatsUpdate
     CExoArrayList<uint16_t> m_lstBonusFeats;
     OBJECT_ID m_oidFeatUpdated;
     uint32_t m_nSkillUpdateFlag;
-    CExoArrayList<CEffectIconObject *> m_aLastUpdateEffectArray;
+    CExoArrayList<CEffectIconObject*> m_aLastUpdateEffectArray;
     uint8_t m_nSTRStat;
     uint8_t m_nDEXStat;
     uint8_t m_nCONStat;
@@ -63,14 +61,11 @@ struct CNWCreatureStatsUpdate
     void SetCombatInformation(CCombatInformation * pData);
     void ClearEffectIcons();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWCreatureStatsUpdate
     NWN_CLASS_EXTENSION_CNWCreatureStatsUpdate
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWCreatureStatsUpdate)
 #endif
-

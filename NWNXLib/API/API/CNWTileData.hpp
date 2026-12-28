@@ -1,20 +1,17 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoLinkedList.hpp"
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 #include "CResRef.hpp"
 
+struct CNWTileSurfaceMesh;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWTileData)
 #endif
-
-struct CNWTileSurfaceMesh;
-
-
-typedef int BOOL;
-
 
 struct CNWTileData
 {
@@ -42,14 +39,11 @@ struct CNWTileData
     void SetEdgeType(uint8_t nEdge, CExoString sType);
     CExoString GetEdgeType(uint8_t nEdge);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWTileData
     NWN_CLASS_EXTENSION_CNWTileData
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileData)
 #endif
-

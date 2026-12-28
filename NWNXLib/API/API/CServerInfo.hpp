@@ -1,6 +1,9 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CAutoSave.hpp"
 #include "CExoString.hpp"
 #include "CJoiningRestrictions.hpp"
@@ -9,17 +12,11 @@
 #include "CResetOption.hpp"
 #include "CServerNetOptions.hpp"
 #include "CServerOptionLookup.hpp"
-#include "NWSyncAdvertisement.hpp"
-
+#include "NWSync_Advertisement.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CServerInfo)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CServerInfo
 {
@@ -46,18 +43,16 @@ struct CServerInfo
     int32_t m_nDifficulty;
     CServerOptionLookup m_pOptionsTable[50];
 
-    CServerInfo(void );
+    CServerInfo();
+    ~CServerInfo() {}
     void SetDifficultyLevel(int32_t nDifficulty, BOOL bChangePVP = false);
     int FindOptionIndex(CExoString sOptionCategory, CExoString sOptionName);
-
 
 #ifdef NWN_CLASS_EXTENSION_CServerInfo
     NWN_CLASS_EXTENSION_CServerInfo
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerInfo)
 #endif
-

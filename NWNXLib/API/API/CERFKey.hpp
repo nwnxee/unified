@@ -1,18 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CERFKey)
-#endif
+#include "BOOL.hpp"
 
 struct CExoFile;
 struct CExoString;
 
-
-typedef int BOOL;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CERFKey)
+#endif
 
 struct CERFKey
 {
@@ -28,14 +26,11 @@ struct CERFKey
     BOOL Reset();
     BOOL Write(CExoFile & cOutFile);
 
-
 #ifdef NWN_CLASS_EXTENSION_CERFKey
     NWN_CLASS_EXTENSION_CERFKey
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CERFKey)
 #endif
-

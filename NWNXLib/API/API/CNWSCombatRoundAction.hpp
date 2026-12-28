@@ -1,19 +1,17 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSCombatRoundAction)
-#endif
+#include "BOOL.hpp"
+#include "OBJECT_ID.hpp"
 
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSCombatRoundAction)
+#endif
 
 struct CNWSCombatRoundAction
 {
@@ -34,14 +32,11 @@ struct CNWSCombatRoundAction
     BOOL SaveData(CResGFF * pRes, CResStruct * pStruct);
     BOOL LoadData(CResGFF * pRes, CResStruct * pStruct);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSCombatRoundAction
     NWN_CLASS_EXTENSION_CNWSCombatRoundAction
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCombatRoundAction)
 #endif
-

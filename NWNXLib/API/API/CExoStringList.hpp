@@ -1,25 +1,24 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
+struct CExoString;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CExoStringList)
 #endif
 
-struct CExoString;
-
-
-
-
 struct CExoStringList
 {
-    CExoString * * m_pStrings;
+    CExoString ** m_pStrings;
     int32_t m_nCount;
     int32_t m_nDuplicates;
     int32_t m_nSorted;
     int32_t m_nSize;
 
+    void AddSorted(CExoString * a_nString);
+    void Introduce(CExoString * a_nString, int32_t a_nPosition);
     CExoStringList();
     CExoStringList(int32_t a_nSorted, int32_t a_nDuplicates, int32_t a_nSize);
     CExoStringList(CExoStringList * a_nList);
@@ -37,17 +36,12 @@ struct CExoStringList
     void Remove(int32_t a_nPosition);
     CExoString * operator[](int32_t a_nPosition);
     CExoStringList & operator=(CExoStringList & a_slList);
-    void AddSorted(CExoString * a_nString);
-    void Introduce(CExoString * a_nString, int32_t a_nPosition);
-
 
 #ifdef NWN_CLASS_EXTENSION_CExoStringList
     NWN_CLASS_EXTENSION_CExoStringList
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoStringList)
 #endif
-

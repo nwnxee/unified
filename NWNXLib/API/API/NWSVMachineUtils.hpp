@@ -1,20 +1,28 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CGameObject.hpp"
-#include "CExoString.hpp"
-#include "CScriptLocation.hpp"
-#include "JsonEngineStructure.hpp"
-#include "CNWSArea.hpp"
-#include "CResGFF.hpp"
-#include "CResStruct.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CExoString.hpp"
+#include "DataBlockRef.hpp"
+#include "DataViewRef.hpp"
+#include "JsonEngineStructure.hpp"
+#include "OBJECT_ID.hpp"
+#include "RESTYPE.hpp"
+
+struct CGameObject;
+struct CNWSArea;
+struct CResGFF;
+struct CResRef;
+struct CResStruct;
+struct CScriptLocation;
+struct DataBlock;
+struct DataView;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(NWSVMachineUtils)
 #endif
-
-typedef int BOOL;
 
 struct NWSVMachineUtils
 {
@@ -33,7 +41,6 @@ struct NWSVMachineUtils
     NWN_CLASS_EXTENSION_NWSVMachineUtils
 #endif
 };
-
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSVMachineUtils)

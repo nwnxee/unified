@@ -1,16 +1,13 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "Vector.hpp"
+#include <cstdint>
 
+#include "Vector.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWTileSurfaceMeshNodeFace)
 #endif
-
-
-
-
 
 struct CNWTileSurfaceMeshNodeFace
 {
@@ -24,15 +21,11 @@ struct CNWTileSurfaceMeshNodeFace
     Vector normal;
     float dist;
 
-
-
 #ifdef NWN_CLASS_EXTENSION_CNWTileSurfaceMeshNodeFace
     NWN_CLASS_EXTENSION_CNWTileSurfaceMeshNodeFace
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMeshNodeFace)
 #endif
-

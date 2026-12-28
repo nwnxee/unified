@@ -1,20 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
-#include "CFileInfo.hpp"
+#include "RESTYPE.hpp"
 
+struct CFileInfo;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CExoBaseInternal)
 #endif
-
-
-
-typedef int BOOL;
-typedef uint16_t RESTYPE;
-
 
 struct CExoBaseInternal
 {
@@ -35,14 +33,11 @@ struct CExoBaseInternal
     void ShutDown();
     BOOL CheckForCD(uint32_t nLanguage);
 
-
 #ifdef NWN_CLASS_EXTENSION_CExoBaseInternal
     NWN_CLASS_EXTENSION_CExoBaseInternal
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoBaseInternal)
 #endif
-

@@ -1,21 +1,25 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <algorithm>
+#include <cstdint>
 
+struct Vector;
 
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(Vector)
-#endif
-
-
-
-
-inline Vector operator+(const Vector& v1, const Vector& v2);
-inline Vector operator-(const Vector& v1, const Vector& v2);
+inline float magnitudeSquared(const Vector& v);
+inline Vector operator+(const Vector& a, const Vector& b);
+inline Vector operator-(const Vector& a, const Vector& b);
 inline Vector operator-(const Vector& v);
 inline Vector operator*(const Vector& v, float s);
 inline Vector operator*(float s, const Vector& v);
 inline Vector operator/(const Vector& v, float s);
+inline int32_t equal(const Vector & a, const Vector & b);
+inline int32_t operator==(const Vector & a, const Vector & b);
+inline int32_t operator!=(const Vector & a, const Vector & b);
+
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(Vector)
+#endif
 
 struct Vector
 {
@@ -23,118 +27,38 @@ struct Vector
     float y;
     float z;
 
-    Vector() : x(0.0f), y(0.0f), z(0.0f) { }
-    Vector(float xx, float yy, float zz) : x(xx), y(yy), z(zz) { }
-
+    Vector() : x(0), y(0), z(0) {}
+    Vector(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
     int IsZero() const
     {
-        if (x == 0 && y == 0 && z == 0)
-            return 1;
-        return 0;
+        if (x==0 && y==0 && z==0) return 1; return 0;
     }
-
-    bool operator==(Vector& v) const
+    operator float *()
     {
-        return x == v.x && y == v.y && z == v.z;
+        return &x;
     }
-    bool operator!=(Vector& v) const
+    operator const float *() const
     {
-        return x != v.x || y != v.y || z != v.z;
+        return (const float*)&x;
     }
-    Vector& operator+=(const Vector& v)
+    Vector& operator+=(const Vector& v);
+    Vector& operator+=(float f);
+    Vector& operator-=(const Vector& v);
+    Vector& operator-=(float f);
+    Vector& operator*=(float s);
+    Vector& operator/=(float s);
+    void Normalize();
+    int32_t dimension() const
     {
-        x += v.x;
-        y += v.y;
-        z += v.z;
-        return *this;
+        return 3;
     }
-    Vector& operator-=(const Vector& v)
+    void Clear()
     {
-        x -= v.x;
-        y -= v.y;
-        z -= v.z;
-        return *this;
+        x = 0; y = 0; z = 0;
     }
-    Vector& operator*=(float s)
+    void Clamp(float min, float max)
     {
-        x *= s;
-        y *= s;
-        z *= s;
-        return *this;
-    }
-    Vector& operator/=(float s)
-    {
-        if (s)
-        {
-            float i = 1.0f / s;
-            x *= i;
-            y *= i;
-            z *= i;
-            return *this;
-        }
-        else
-            return *this;
-    }
-
-    static float MagnitudeSquared(const Vector& v)
-    {
-        return v.x * v.x + v.y * v.y + v.z * v.z;
-    }
-
-    static float Magnitude(const Vector& v)
-    {
-        float f = MagnitudeSquared(v);
-        if (f == 1.0f)
-            return f;
-        else if (f <= 0.0f)
-            return 0.0f;
-
-        return std::sqrt(f);
-    }
-
-    static float Dot(const Vector& v1, const Vector& v2)
-    {
-        return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
-    }
-
-    void Normalize()
-    {
-        float f = MagnitudeSquared(*this);
-        if (f == 1.0f)
-            return;
-        else if (f <= 0.0f)
-        {
-            x = 1.0f;
-            y = 0.0f;
-            z = 0.0f;
-            return;
-        }
-        f = std::sqrt(1 / f);
-        x *= f;
-        y *= f;
-        z *= f;
-    }
-
-    static Vector Normalize(const Vector &v)
-    {
-        float f = MagnitudeSquared(v);
-        if (f == 1.0f) return v;
-        else if (f <= 0.0f) return {1.0f, 0.0f, 0.0f};
-        f = std::sqrt(1 / f);
-        return {v.x * f, v.y * f, v.z * f};
-    }
-
-    static Vector Lineproject(const Vector &p0, const Vector &p1, const Vector &a)
-    {
-        Vector w = p1 - p0;
-        float t = MagnitudeSquared(w);
-        if (t) t = Dot(w, a - p0) / t;
-        return p0 + w * t;
-    }
-
-    std::string ToString() const
-    {
-        return "{" + std::to_string(x) + ", " + std::to_string(y) + ", " + std::to_string(z) + "}";
+        x = std::clamp(x, min, max); y = std::clamp(y, min, max); z = std::clamp(z, min, max);
     }
 
 #ifdef NWN_CLASS_EXTENSION_Vector
@@ -142,33 +66,56 @@ struct Vector
 #endif
 };
 
-inline Vector operator+(const Vector& v1, const Vector& v2)
+inline float magnitudeSquared(const Vector& v)
 {
-    return {v1.x + v2.x, v1.y + v2.y, v1.z + v2.z};
-}
-inline Vector operator-(const Vector& v1, const Vector& v2)
-{
-    return {v1.x - v2.x, v1.y - v2.y, v1.z - v2.z};
-}
-inline Vector operator-(const Vector& v)
-{
-    return {-v.x, -v.y, -v.z};
-}
-inline Vector operator*(const Vector& v, float s)
-{
-    return {v.x * s, v.y * s, v.z * s};
-}
-inline Vector operator*(float s, const Vector& v)
-{
-    return {v.x * s, v.y * s, v.z * s};
-}
-inline Vector operator/(const Vector& v, float s)
-{
-    return s ? v * (1.0f / s) : v;
+    return v.x*v.x + v.y*v.y + v.z*v.z;
 }
 
+inline Vector operator+(const Vector& a, const Vector& b)
+{
+    return Vector( a.x+b.x, a.y+b.y, a.z+b.z );
+}
+
+inline Vector operator-(const Vector& a, const Vector& b)
+{
+    return Vector( a.x-b.x, a.y-b.y, a.z-b.z );
+}
+
+inline Vector operator-(const Vector& v)
+{
+    return Vector( -v.x, -v.y, -v.z );
+}
+
+inline Vector operator*(const Vector& v, float s)
+{
+    return Vector( v.x*s, v.y*s, v.z*s );
+}
+
+inline Vector operator*(float s, const Vector& v)
+{
+    return Vector( v.x*s, v.y*s, v.z*s );
+}
+
+inline Vector operator/(const Vector& v, float s)
+{
+    if (s) return v*(1.0f/s); else return v;
+}
+
+inline int32_t equal(const Vector & a, const Vector & b)
+{
+    return (a.x==b.x && a.y==b.y && a.z==b.z);
+}
+
+inline int32_t operator==(const Vector & a, const Vector & b)
+{
+    return equal(a, b);
+}
+
+inline int32_t operator!=(const Vector & a, const Vector & b)
+{
+    return !equal(a, b);
+}
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Vector)
 #endif
-

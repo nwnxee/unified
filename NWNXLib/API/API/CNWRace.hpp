@@ -1,17 +1,14 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoString.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CExoString.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWRace)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CNWRace
 {
@@ -44,6 +41,33 @@ struct CNWRace
     int32_t m_nSkillPointModifierAbility;
     uint16_t m_nFavoredEnemyFeat;
 
+    static const uint16_t CRACE_DWARF;
+    static const uint16_t CRACE_ELF;
+    static const uint16_t CRACE_GNOME;
+    static const uint16_t CRACE_HALFELF;
+    static const uint16_t CRACE_HALFLING;
+    static const uint16_t CRACE_HALFORC;
+    static const uint16_t CRACE_HUMAN;
+    static const uint16_t CRACE_ABERRATION;
+    static const uint16_t CRACE_ANIMAL;
+    static const uint16_t CRACE_BEAST;
+    static const uint16_t CRACE_CONSTRUCT;
+    static const uint16_t CRACE_DRAGON;
+    static const uint16_t CRACE_HUMANOID_GOBLINOID;
+    static const uint16_t CRACE_HUMANOID_MONSTROUS;
+    static const uint16_t CRACE_HUMANOID_ORC;
+    static const uint16_t CRACE_HUMANOID_REPTILIAN;
+    static const uint16_t CRACE_ELEMENTAL;
+    static const uint16_t CRACE_FEY;
+    static const uint16_t CRACE_GIANT;
+    static const uint16_t CRACE_MAGICAL_BEAST;
+    static const uint16_t CRACE_OUTSIDER;
+    static const uint16_t CRACE_SHAPECHANGER;
+    static const uint16_t CRACE_UNDEAD;
+    static const uint16_t CRACE_VERMIN;
+    static const uint16_t CRACE_INVALID_RACE;
+    static const uint16_t CRACE_OOZE;
+
     CNWRace();
     ~CNWRace();
     CExoString GetNameText();
@@ -56,14 +80,11 @@ struct CNWRace
     BOOL IsFirstLevelGrantedFeat(uint16_t nFeat);
     void LoadFeatsTable(CExoString sTable);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWRace
     NWN_CLASS_EXTENSION_CNWRace
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWRace)
 #endif
-

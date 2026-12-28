@@ -1,34 +1,6 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include "BiffFileVarResEntryE1_st.hpp"
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(BIFFFILE_VARRESENTRY_E1)
-#endif
-
-
-
-
-
-struct BIFFFILE_VARRESENTRY_E1
-{
-    uint32_t nID;
-    uint32_t nOffset;
-    uint32_t nSize;
-    uint32_t nType;
-    uint32_t nCompressionType;
-    uint32_t nUncompressedSize;
-
-
-
-#ifdef NWN_CLASS_EXTENSION_BIFFFILE_VARRESENTRY_E1
-    NWN_CLASS_EXTENSION_BIFFFILE_VARRESENTRY_E1
-#endif
-};
-
-
-#ifdef NWN_API_EPILOGUE
-NWN_API_EPILOGUE(BIFFFILE_VARRESENTRY_E1)
-#endif
-
+typedef struct BiffFileVarResEntryE1_st BIFFFILE_VARRESENTRY_E1;

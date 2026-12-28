@@ -1,19 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CResRef.hpp"
-#include "Vector.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CResRef.hpp"
+#include "OBJECT_ID.hpp"
+#include "Vector.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CLastUpdatePartyObject)
 #endif
-
-
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
 
 struct CLastUpdatePartyObject
 {
@@ -46,15 +43,11 @@ struct CLastUpdatePartyObject
     BOOL m_bPoisoned;
     BOOL m_bDiseased;
 
-
-
 #ifdef NWN_CLASS_EXTENSION_CLastUpdatePartyObject
     NWN_CLASS_EXTENSION_CLastUpdatePartyObject
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CLastUpdatePartyObject)
 #endif
-

@@ -1,17 +1,14 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CRes.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CRes.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CResDWK)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CResDWK : CRes
 {
@@ -20,21 +17,18 @@ struct CResDWK : CRes
     uint8_t * m_pDWKData;
 
     CResDWK();
-    ~CResDWK();
+    virtual ~CResDWK();
     uint8_t * GetDWKDataPtr();
     uint32_t GetDWKSize();
     BOOL IsLoaded();
-    BOOL OnResourceFreed();
-    BOOL OnResourceServiced();
-
+    virtual BOOL OnResourceFreed();
+    virtual BOOL OnResourceServiced();
 
 #ifdef NWN_CLASS_EXTENSION_CResDWK
     NWN_CLASS_EXTENSION_CResDWK
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResDWK)
 #endif
-

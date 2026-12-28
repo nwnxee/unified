@@ -1,19 +1,17 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CScriptTalent)
-#endif
+#include "BOOL.hpp"
+#include "OBJECT_ID.hpp"
 
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CScriptTalent)
+#endif
 
 struct CScriptTalent
 {
@@ -32,14 +30,11 @@ struct CScriptTalent
     BOOL SaveTalent(CResGFF * pRes, CResStruct * pStruct);
     BOOL LoadTalent(CResGFF * pRes, CResStruct * pStruct);
 
-
 #ifdef NWN_CLASS_EXTENSION_CScriptTalent
     NWN_CLASS_EXTENSION_CScriptTalent
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptTalent)
 #endif
-

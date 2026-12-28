@@ -3,29 +3,20 @@
 
 #include "CRes.hpp"
 
-
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CResTLK)
 #endif
 
-
-
-
-
 struct CResTLK : CRes
 {
-
     CResTLK();
     virtual ~CResTLK();
-
 
 #ifdef NWN_CLASS_EXTENSION_CResTLK
     NWN_CLASS_EXTENSION_CResTLK
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResTLK)
 #endif
-

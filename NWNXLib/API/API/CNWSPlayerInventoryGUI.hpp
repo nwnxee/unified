@@ -1,20 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSPlayerInventoryGUI)
-#endif
+#include "BOOL.hpp"
+#include "OBJECT_ID.hpp"
 
 struct CNWSPlayer;
 struct CNWSPlayerContainerGUI;
 struct CNWSPlayerLUOInventory;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSPlayerInventoryGUI)
+#endif
 
 struct CNWSPlayerInventoryGUI
 {
@@ -30,14 +28,11 @@ struct CNWSPlayerInventoryGUI
     void SetPanel(CNWSPlayer * pPlayer, uint8_t nPanel);
     void SetOwner(OBJECT_ID oidNewOwner);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSPlayerInventoryGUI
     NWN_CLASS_EXTENSION_CNWSPlayerInventoryGUI
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerInventoryGUI)
 #endif
-

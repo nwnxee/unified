@@ -1,18 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 
+struct CExoFile;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CExoDebugInternal)
 #endif
-
-struct CExoFile;
-
-
-typedef int BOOL;
-
 
 struct CExoDebugInternal
 {
@@ -30,19 +28,16 @@ struct CExoDebugInternal
     void CloseLogFiles();
     void FlushLogFile();
     void OpenLogFiles(const CExoString sExecutableName, int32_t nMaxLogSize);
-    void Warning(int32_t nLineNumber, const char * sFileName, const char *sComment, const char * sCond, const char * sAction);
+    void Warning(int32_t nLineNumber, const char * sFileName, const char * sComment, const char * sCond, const char * sAction);
     void WriteToLogFile(const CExoString & sLogString);
-    void GetCurrentTimestamp(CExoString & sTimestamp);
+    void GetCurrentTimestamp(CExoString& sTimestamp);
     BOOL CreateDirectory(const CExoString sDirectory);
-
 
 #ifdef NWN_CLASS_EXTENSION_CExoDebugInternal
     NWN_CLASS_EXTENSION_CExoDebugInternal
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoDebugInternal)
 #endif
-

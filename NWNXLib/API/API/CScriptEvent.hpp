@@ -1,21 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CScriptEvent)
-#endif
+#include "OBJECT_ID.hpp"
 
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CScriptEvent)
+#endif
 
 struct CScriptEvent
 {
@@ -41,14 +39,11 @@ struct CScriptEvent
     BOOL SaveEvent(CResGFF * pRes, CResStruct * pStruct);
     BOOL LoadEvent(CResGFF * pRes, CResStruct * pStruct);
 
-
 #ifdef NWN_CLASS_EXTENSION_CScriptEvent
     NWN_CLASS_EXTENSION_CScriptEvent
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptEvent)
 #endif
-

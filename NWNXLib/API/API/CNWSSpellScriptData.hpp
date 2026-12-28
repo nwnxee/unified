@@ -1,21 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
+#include "OBJECT_ID.hpp"
 #include "Vector.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSSpellScriptData)
-#endif
 
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSSpellScriptData)
+#endif
 
 struct CNWSSpellScriptData
 {
@@ -32,14 +30,11 @@ struct CNWSSpellScriptData
     BOOL SaveData(CResGFF * pRes, CResStruct * pStruct);
     BOOL LoadData(CResGFF * pRes, CResStruct * pStruct);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSSpellScriptData
     NWN_CLASS_EXTENSION_CNWSSpellScriptData
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSSpellScriptData)
 #endif
-

@@ -1,21 +1,20 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoLinkedList.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CExoLinkedList.hpp"
+#include "CExoLinkedListPosition.hpp"
+#include "OBJECT_ID.hpp"
+
+struct CExoLinkedListNode;
+struct CExoString;
+struct CNWSItem;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CItemRepository)
 #endif
-
-struct CExoString;
-struct CNWSItem;
-
-
-typedef int BOOL;
-typedef CExoLinkedListNode * CExoLinkedListPosition;
-typedef uint32_t OBJECT_ID;
-
 
 struct CItemRepository
 {
@@ -28,7 +27,7 @@ struct CItemRepository
 
     CItemRepository(OBJECT_ID oidParent, uint8_t nWidth, uint8_t nHeight, uint32_t nBoundary, BOOL bScalable = false);
     ~CItemRepository();
-    BOOL AddItem(CNWSItem * * pItem, uint8_t x = 0xff, uint8_t y = 0xff, BOOL bAllowEncumbrance = false, BOOL bMergeItem = true);
+    BOOL AddItem(CNWSItem ** pItem, uint8_t x = 0xff, uint8_t y = 0xff, BOOL bAllowEncumbrance = false, BOOL bMergeItem = true);
     uint8_t CalculatePage(uint8_t x, uint8_t y);
     BOOL CheckFit(CNWSItem * pItem, uint8_t x, uint8_t y);
     BOOL CheckBaseItemFits(uint32_t nBaseItemType, uint8_t x, uint8_t y);
@@ -45,14 +44,11 @@ struct CItemRepository
     OBJECT_ID ItemListGetItemObjectID(CExoLinkedListPosition pListPosition);
     int32_t CalculateContentsWeight();
 
-
 #ifdef NWN_CLASS_EXTENSION_CItemRepository
     NWN_CLASS_EXTENSION_CItemRepository
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CItemRepository)
 #endif
-

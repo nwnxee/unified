@@ -1,19 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
+#include "CExoLinkedListPosition.hpp"
+#include "CExoString.hpp"
 #include "RESID.hpp"
 
+struct CExoLinkedListNode;
+struct CKeyTableEntry;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CRes)
 #endif
-
-struct CKeyTableEntry;
-
-
-typedef int BOOL;
-typedef CExoLinkedListNode * CExoLinkedListPosition;
-
 
 struct CRes
 {
@@ -47,14 +47,11 @@ struct CRes
     int32_t Release();
     void SetID(RESID nNewID);
 
-
 #ifdef NWN_CLASS_EXTENSION_CRes
     NWN_CLASS_EXTENSION_CRes
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CRes)
 #endif
-

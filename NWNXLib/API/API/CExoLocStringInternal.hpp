@@ -1,20 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoLinkedList.hpp"
 #include "CExoString.hpp"
 #include "EXOLOCSTRING.hpp"
+#include "ExoLocString_st.hpp"
 
+struct CExoLocString;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CExoLocStringInternal)
 #endif
-
-struct CExoLocString;
-
-
-typedef int BOOL;
-
 
 struct CExoLocStringInternal
 {
@@ -33,14 +32,11 @@ struct CExoLocStringInternal
     int32_t GetStringLength(uint32_t nPos);
     void RemoveString(int32_t nID);
 
-
 #ifdef NWN_CLASS_EXTENSION_CExoLocStringInternal
     NWN_CLASS_EXTENSION_CExoLocStringInternal
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoLocStringInternal)
 #endif
-

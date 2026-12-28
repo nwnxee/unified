@@ -1,23 +1,31 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CAurObjectVisualTransformData.hpp"
+#include <cstdint>
 #include <map>
 
+#include "CAurObjectVisualTransformData.hpp"
+
+struct CNWCMessage;
+struct CNWMessage;
+struct CNWSPlayer;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(ObjectVisualTransformData)
 #endif
 
-
-
-
-
 struct ObjectVisualTransformData
 {
-    std::map<int32_t, CAurObjectVisualTransformData> m_scopes;
-    ObjectVisualTransformData() {}
+    typedef int32_t ScopeIndex;
+    typedef std::map<ScopeIndex, CAurObjectVisualTransformData> ScopesStorage;
 
+    ScopesStorage m_scopes;
+
+    static const ObjectVisualTransformData s_IdentityVisualTransformData;
+
+    ObjectVisualTransformData() {}
+    static void Write(CNWSPlayer*, CNWMessage*, const ObjectVisualTransformData&);
+    static ObjectVisualTransformData Read(CNWCMessage*);
     bool Clear()
     {
         bool ret = !m_scopes.empty();
@@ -30,8 +38,6 @@ struct ObjectVisualTransformData
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(ObjectVisualTransformData)
 #endif
-

@@ -1,25 +1,27 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CERFKey.hpp"
 #include "CERFRes.hpp"
 #include "CERFString.hpp"
 #include "CExoLinkedList.hpp"
+#include "DataViewRef.hpp"
 #include "NWERFHEADER.hpp"
-#include <memory>
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CERFFile)
-#endif
+#include "NWERFHeader_st.hpp"
+#include "RESTYPE.hpp"
+#include "STRREF.hpp"
 
 struct CExoFile;
 struct CExoString;
 struct CRes;
+struct DataView;
 
-
-typedef int BOOL;
-typedef uint16_t RESTYPE;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CERFFile)
+#endif
 
 struct CERFFile
 {
@@ -53,15 +55,13 @@ struct CERFFile
     BOOL WriteResource(const char * szResName, RESTYPE rtResType, CRes * pRes, BOOL bIsGFF = true);
     BOOL WriteResource(const char * szResName, RESTYPE rtResType, DataViewRef pData);
     BOOL Finish();
-
+    static BOOL ReadModuleDescription(const CExoString & sFileName, uint16_t nLanguageId, STRREF * pStrRefDescription, CExoString * pDescription);
 
 #ifdef NWN_CLASS_EXTENSION_CERFFile
     NWN_CLASS_EXTENSION_CERFFile
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CERFFile)
 #endif
-

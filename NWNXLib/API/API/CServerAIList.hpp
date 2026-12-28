@@ -1,19 +1,17 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoArrayList.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CExoArrayList.hpp"
+#include "OBJECT_ID.hpp"
+
+struct CNWSObject;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CServerAIList)
 #endif
-
-struct CNWSObject;
-
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
 
 struct CServerAIList
 {
@@ -26,14 +24,11 @@ struct CServerAIList
     BOOL RemoveObject(OBJECT_ID oidObjectToRemove);
     CNWSObject * GetNextObject();
 
-
 #ifdef NWN_CLASS_EXTENSION_CServerAIList
     NWN_CLASS_EXTENSION_CServerAIList
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerAIList)
 #endif
-

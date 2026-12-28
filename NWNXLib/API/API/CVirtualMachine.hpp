@@ -1,37 +1,38 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
 #include "CVirtualMachineScript.hpp"
 #include "CVirtualMachineStack.hpp"
+#include "DataBlockRef.hpp"
+#include "OBJECT_ID.hpp"
+#include "RESTYPE.hpp"
 #include "ScriptParam.hpp"
+#include "VMDebuggerInstance.hpp"
 #include "Vector.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CVirtualMachine)
-#endif
 
 struct CResGFF;
 struct CResStruct;
 struct CScriptCompiler;
-struct CScriptLog;
 struct CVirtualMachineCmdImplementer;
-struct CVirtualMachineDebuggingContext;
 struct CVirtualMachineDebuggerInstance;
+struct CVirtualMachineDebuggingContext;
+struct DataBlock;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CVirtualMachine)
+#endif
 
 struct CVirtualMachine
 {
     RESTYPE m_nResTypeSource;
     RESTYPE m_nResTypeCompiled;
     RESTYPE m_nResTypeDebug;
-    CScriptCompiler * m_pJitCompiler;
+    CScriptCompiler* m_pJitCompiler;
     int32_t m_nReturnValueParameterType;
     void * m_pReturnValue;
     uint32_t m_nInstructionsExecuted;
@@ -46,19 +47,19 @@ struct CVirtualMachine
     int32_t m_nSecondaryInstructionPointer;
     int32_t m_nStackSizeToSave;
     int32_t m_nBaseStackSizeToSave;
-    int32_t * m_pCurrentInstructionPointer[8];
+    int32_t* m_pCurrentInstructionPointer[8];
     CVirtualMachineCmdImplementer * m_pCmdImplementer;
     BOOL m_bDebugGUIRequired;
     BOOL m_bDebuggerSpawned;
-    uint32_t m_nInstructionLimit;
+    const uint32_t m_nInstructionLimit;
     CExoString m_sAbortCustomError;
 
     explicit CVirtualMachine(const char* sLanguageSource, const char* sOutputAlias, RESTYPE nSource, RESTYPE nCompiled, RESTYPE nDebug);
     ~CVirtualMachine();
     BOOL RunScript(CExoString * psFileName, OBJECT_ID oid, BOOL bOidValid = true, int32_t nScriptEventID = 0);
-    int32_t RunScriptChunk(const CExoString & sScriptChunk, OBJECT_ID oid, BOOL bOidValid = true, BOOL bWrapIntoMain = true);
+    int32_t RunScriptChunk(const CExoString& sScriptChunk, OBJECT_ID oid, BOOL bOidValid = true, BOOL bWrapIntoMain = true);
     BOOL RunScriptSituation(void * pScriptSituation, OBJECT_ID oid, BOOL bOidValid = true);
-    BOOL GetRunScriptReturnValue(int32_t * nParameterType, void * * pParameter);
+    BOOL GetRunScriptReturnValue(int32_t * nParameterType, void ** pParameter);
     void SetDebugGUIFlag(BOOL bValue);
     void SetScriptParameters(const CExoArrayList<ScriptParam> & lParameters);
     CExoString GetScriptParameter(const CExoString & paramName);
@@ -72,33 +73,31 @@ struct CVirtualMachine
     BOOL StackPushVector(Vector vVector);
     BOOL StackPopString(CExoString * sString);
     BOOL StackPushString(const CExoString & sString);
-    BOOL StackPushString(CExoString &&sString);
+    BOOL StackPushString(CExoString && sString);
     BOOL StackPopObject(OBJECT_ID * poidObjectId);
     BOOL StackPushObject(OBJECT_ID oidObjectId);
-    BOOL StackPopEngineStructure(int32_t nEngineStructure, void * * ppEngineStructure);
+    BOOL StackPopEngineStructure(int32_t nEngineStructure, void ** ppEngineStructure);
     BOOL StackPushEngineStructure(int32_t nEngineStructure, void * pEngineStructure);
     void DeleteScriptSituation(void * pScript);
-    int32_t ExecuteCode(int32_t * pInstructionPointer, DataBlockRef pCode, CVirtualMachineDebuggingContext * pDebugContext = nullptr);
+    int32_t ExecuteCode(int32_t * nInstructionPointer, DataBlockRef pCode, CVirtualMachineDebuggingContext * pDebugContext = nullptr);
+    VMDebuggerInstance GetDebuggerInstance();
     BOOL DeleteScript(CVirtualMachineScript * pScript);
     void InitializeScript(CVirtualMachineScript * pScript, DataBlockRef pDataNCS, DataBlockRef pDataNDB = nullptr);
     BOOL PopInstructionPtr(int32_t * nInstructionPointer);
     BOOL PushInstructionPtr(int32_t nInstructionPointer);
     int32_t ReadScriptFile(CExoString * sFileName, int32_t nScriptEvent = 0);
     int32_t RunScriptFile(int32_t nInstructionPointer);
-    int32_t SetUpJITCompiledScript(const CExoString & sScriptChunk, BOOL bWrapIntoMain);
+    int32_t SetUpJITCompiledScript(const CExoString& sScriptChunk, BOOL bWrapIntoMain);
     int32_t SetUpScriptSituation(CVirtualMachineScript * pScript);
     void Debugger(int32_t * pnCurrentInstructionPointer);
-    BOOL StackPopCommand_Internal(CVirtualMachineScript * * pScript);
+    BOOL StackPopCommand_Internal(CVirtualMachineScript ** pScript);
     BOOL SaveScriptSituation_Internal(CVirtualMachineScript * pScript, CResGFF * pRes, CResStruct * pStruct);
-    BOOL LoadScriptSituation_Internal(CVirtualMachineScript * * pScript, CResGFF * pRes, CResStruct * pStruct);
-    std::shared_ptr<CVirtualMachineDebuggerInstance> GetDebuggerInstance();
-
+    BOOL LoadScriptSituation_Internal(CVirtualMachineScript ** pScript, CResGFF * pRes, CResStruct * pStruct);
 
 #ifdef NWN_CLASS_EXTENSION_CVirtualMachine
     NWN_CLASS_EXTENSION_CVirtualMachine
 #endif
 };
-
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CVirtualMachine)

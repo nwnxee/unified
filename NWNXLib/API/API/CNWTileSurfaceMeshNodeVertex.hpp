@@ -3,14 +3,9 @@
 
 #include "Vector.hpp"
 
-
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWTileSurfaceMeshNodeVertex)
 #endif
-
-
-
-
 
 struct CNWTileSurfaceMeshNodeVertex
 {
@@ -19,15 +14,11 @@ struct CNWTileSurfaceMeshNodeVertex
     Vector vTexCoord;
     Vector vNormal;
 
-
-
 #ifdef NWN_CLASS_EXTENSION_CNWTileSurfaceMeshNodeVertex
     NWN_CLASS_EXTENSION_CNWTileSurfaceMeshNodeVertex
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMeshNodeVertex)
 #endif
-

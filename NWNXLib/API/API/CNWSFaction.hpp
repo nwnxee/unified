@@ -1,20 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
+#include "OBJECT_ID.hpp"
 
+struct CFactionManager;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSFaction)
 #endif
-
-struct CFactionManager;
-
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
 
 struct CNWSFaction
 {
@@ -32,7 +30,7 @@ struct CNWSFaction
     void AddMember(OBJECT_ID oidNewMemberID, BOOL bInPostProcess = false);
     void AttemptJoin(OBJECT_ID oidNewMemberID);
     BOOL AttemptRemove(OBJECT_ID oidRemoveeID, OBJECT_ID oidRemoverID);
-    uint32_t GetMemberList(OBJECT_ID * * pMemberIDs);
+    uint32_t GetMemberList(OBJECT_ID ** pMemberIDs);
     BOOL InviteMember(OBJECT_ID oidNewMemberID, OBJECT_ID oidInviterPlayerID);
     BOOL GetIsInvited(OBJECT_ID oidCreatureID);
     void RemoveMember(OBJECT_ID oidMemberID);
@@ -62,14 +60,11 @@ struct CNWSFaction
     OBJECT_ID GetLeader();
     CFactionManager * GetFactionManager();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSFaction
     NWN_CLASS_EXTENSION_CNWSFaction
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSFaction)
 #endif
-

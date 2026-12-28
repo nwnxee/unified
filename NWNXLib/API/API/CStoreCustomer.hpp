@@ -1,17 +1,14 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "Vector.hpp"
+#include <cstdint>
 
+#include "OBJECT_ID.hpp"
+#include "Vector.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CStoreCustomer)
 #endif
-
-
-
-typedef uint32_t OBJECT_ID;
-
 
 struct CStoreCustomer
 {
@@ -24,14 +21,11 @@ struct CStoreCustomer
 
     CStoreCustomer();
 
-
 #ifdef NWN_CLASS_EXTENSION_CStoreCustomer
     NWN_CLASS_EXTENSION_CStoreCustomer
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CStoreCustomer)
 #endif
-

@@ -1,17 +1,14 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
 #include "CCallbackHandlerBase.hpp"
 #include "Vector.hpp"
-
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWTile)
 #endif
-
-
-
-
 
 struct CNWTile : CCallbackHandlerBase
 {
@@ -29,6 +26,19 @@ struct CNWTile : CCallbackHandlerBase
     uint8_t m_nAnimLoop1;
     uint8_t m_nAnimLoop2;
     uint8_t m_nAnimLoop3;
+
+    static const float TILE_WIDTH;
+    static const float TILE_LENGTH;
+    static const int32_t TRIADJ_UNKNOWN;
+    static const int32_t TRIADJ_TILE_END;
+    static const int32_t TRIADJ_NO_EDGE;
+    static const int32_t MAX_TILE_EXITS;
+    static const int32_t GOAL_TILE_EXIT;
+    static const int32_t UNKNOWN_TILE_EXIT;
+    static const int32_t TIMEUNIT_NODE_EXPANSION;
+    static const int32_t TIMEUNIT_NODE_ALTERNATIVE_GENERATION;
+    static const float INTRATILE_ESTIMATE_INCREMENT;
+    static const float INTRATILE_ESTIMATE_MULTIPLIER;
 
     CNWTile();
     virtual ~CNWTile();
@@ -48,14 +58,11 @@ struct CNWTile : CCallbackHandlerBase
     void SetReplaceTexture(uint8_t nValue);
     void SetAnimLoop(uint8_t nAnimLoop1, uint8_t nAnimLoop2, uint8_t nAnimLoop3);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWTile
     NWN_CLASS_EXTENSION_CNWTile
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTile)
 #endif
-

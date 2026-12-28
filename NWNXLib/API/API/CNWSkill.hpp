@@ -1,17 +1,14 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoString.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CExoString.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSkill)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CNWSkill
 {
@@ -32,14 +29,11 @@ struct CNWSkill
     CExoString GetNameText();
     CExoString GetDescriptionText();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSkill
     NWN_CLASS_EXTENSION_CNWSkill
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSkill)
 #endif
-

@@ -1,11 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+#include <memory>
+
+#include "AnimationReplaceInfo.hpp"
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoLinkedList.hpp"
+#include "CExoLinkedListPosition.hpp"
 #include "CExoLocString.hpp"
 #include "CExoString.hpp"
 #include "CGameObject.hpp"
+#include "CLoopingVisualEffect.hpp"
 #include "CNWSObjectActionNode.hpp"
 #include "CNWSScriptVarTable.hpp"
 #include "CNWSTransition.hpp"
@@ -13,20 +20,14 @@
 #include "CResRef.hpp"
 #include "CScriptLocation.hpp"
 #include "MaterialShaderParam.hpp"
+#include "OBJECT_ID.hpp"
 #include "ObjectVisualTransformData.hpp"
+#include "STRREF.hpp"
 #include "TextureReplaceInfo.hpp"
 #include "Vector.hpp"
-#include "Database.hpp"
-#include <memory>
 
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSObject)
-#endif
-
-struct CExoString;
+struct CExoLinkedListNode;
 struct CGameEffect;
-struct CLoopingVisualEffect;
 struct CNWCCMessageData;
 struct CNWSAnimBase;
 struct CNWSArea;
@@ -39,24 +40,23 @@ struct CNWSpell;
 struct CResGFF;
 struct CResStruct;
 
+namespace NWSQLite {
+    struct Database;
+}
 
-typedef TextureReplaceInfo AnimationReplaceInfo;
-typedef int BOOL;
-typedef CExoLinkedListNode * CExoLinkedListPosition;
-typedef uint32_t OBJECT_ID;
-typedef uint32_t STRREF;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSObject)
+#endif
 
 struct CNWSObject : CGameObject
 {
-    static CExoLocString m_sForGCC;
     uint16_t m_nGroupID;
     uint16_t m_nLastGroupID;
     CExoString m_sTag;
     CExoString m_sTemplate;
     CResRef m_cPortrait;
     uint16_t m_nPortraitId;
-    CNWSDialog * m_pDialog;
+    CNWSDialog* m_pDialog;
     uint32_t m_nDialogDelayCalendar;
     uint32_t m_nDialogDelayTimeOfDay;
     BOOL m_bDialogStored;
@@ -90,9 +90,9 @@ struct CNWSObject : CGameObject
     BOOL m_bRaiseable;
     BOOL m_bSelectableWhenDead;
     BOOL m_bPlotObject;
-    CExoLinkedList<CNWSObjectActionNode> m_lQueuedActions;
+    CExoLinkedList <CNWSObjectActionNode> m_lQueuedActions;
     CNWSScriptVarTable m_ScriptVars;
-    CExoArrayList<CGameEffect *> m_appliedEffects;
+    CExoArrayList<CGameEffect*> m_appliedEffects;
     CExoArrayList<CLoopingVisualEffect> m_lstLoopingVisualEffects;
     CExoArrayList<OBJECT_ID> m_lstEffectTargets;
     BOOL m_bPendingEffectRemoval;
@@ -113,7 +113,7 @@ struct CNWSObject : CGameObject
     BOOL m_bPrivateConversation;
     int32_t m_nConversationPlayHello;
     CExoString m_sLastConversationResref;
-    CExoArrayList<CNWSExpression *> m_aListenExpressions;
+    CExoArrayList<CNWSExpression*> m_aListenExpressions;
     int32_t m_nMatchedPos;
     BOOL m_bListening;
     CExoArrayList<CExoString *> m_aExpressionStrings;
@@ -150,8 +150,14 @@ struct CNWSObject : CGameObject
     CExoArrayList<AnimationReplaceInfo> m_lAnimationReplaceInfo;
     CNWSUUID m_pUUID;
 
+    static const uint32_t AI_TIME_SLICE;
+    static const uint32_t ACTION_IN_PROGRESS;
+    static const uint32_t ACTION_COMPLETE;
+    static const uint32_t ACTION_FAILED;
+    static CExoLocString m_sForGCC;
+
     CNWSObject(uint8_t nObjectType, OBJECT_ID oidId = 0x7f000000, BOOL bCharacterObject = false, BOOL bAddObjectToArray = true);
-    ~CNWSObject();
+    virtual ~CNWSObject();
     virtual CNWSObject * AsNWSObject();
     void TestActionList();
     void AddAction(uint32_t nActionId, uint16_t nGroupId, uint32_t nParamType1 = 0, void * pParameter1 = nullptr, uint32_t nParamType2 = 0, void * pParameter2 = nullptr, uint32_t nParamType3 = 0, void * pParameter3 = nullptr, uint32_t nParamType4 = 0, void * pParameter4 = nullptr, uint32_t nParamType5 = 0, void * pParameter5 = nullptr, uint32_t nParamType6 = 0, void * pParameter6 = nullptr, uint32_t nParamType7 = 0, void * pParameter7 = nullptr, uint32_t nParamType8 = 0, void * pParameter8 = nullptr, uint32_t nParamType9 = 0, void * pParameter9 = nullptr, uint32_t nParamType10 = 0, void * pParameter10 = nullptr, uint32_t nParamType11 = 0, void * pParameter11 = nullptr, uint32_t nParamType12 = 0, void * pParameter12 = nullptr);
@@ -167,13 +173,13 @@ struct CNWSObject : CGameObject
     BOOL AddUnlockObjectAction(OBJECT_ID oidTarget, OBJECT_ID oidThievesTool = 0x7f000000, int32_t nActivePropertyIndex = 0);
     BOOL AddLockObjectAction(OBJECT_ID oidTarget);
     BOOL AnimationStationary(uint16_t nAnimation);
-    virtual void AIUpdate();
+    virtual void AIUpdate() = 0;
     void ClearAllActions();
     void ClearAllHostileActions(OBJECT_ID oidTarget);
     virtual BOOL ClearAction(CNWSObjectActionNode * pNode, BOOL bIsTopmostAction);
-    virtual void EventHandler(uint32_t nEventId, OBJECT_ID nCallerObjectId, void * pScript, uint32_t nCalendarDay, uint32_t nTimeOfDay);
+    virtual void EventHandler(uint32_t nEventId, OBJECT_ID nCallerObjectId, void * pScript, uint32_t nCalendarDay, uint32_t nTimeOfDay) = 0;
     BOOL GetAcceptableAction(uint32_t nActionId);
-    uint16_t GetActionByGroupId(uint16_t nGroupId, CNWSObjectActionNode * * pReturnNode);
+    uint16_t GetActionByGroupId(uint16_t nGroupId, CNWSObjectActionNode ** pReturnNode);
     CExoLinkedListPosition GetPositionByGroupIndex(int32_t nIndex);
     CNWSObjectActionNode * GetNodeById(uint16_t nActionId, uint16_t nGroupId);
     int32_t GetNumActionGroups();
@@ -190,16 +196,16 @@ struct CNWSObject : CGameObject
     void SetPosition(Vector vPosition, BOOL bDoingCharacterCopy = false);
     void SetDialogDelay(float fDialogDelaySec);
     BOOL IsDialogDelay();
-    BOOL StartDialog(OBJECT_ID oidObjectToDialog, const CExoString & sDialogResRef, BOOL bPrivate, BOOL bPlayHello);
-    BOOL RunDialogOneLiner(const CExoString & sDialogResRef, OBJECT_ID oidTarget);
+    BOOL StartDialog(OBJECT_ID oidObjectToDialog, const CExoString& sDialogResRef, BOOL bPrivate, BOOL bPlayHello);
+    BOOL RunDialogOneLiner(const CExoString& sDialogResRef, OBJECT_ID oidTarget);
     BOOL SendDialogEntry(uint32_t iEntry, BOOL bPlayHelloSound);
     BOOL SendDialogReplies();
     BOOL ReplyDialog(uint32_t nPlayerId, uint32_t nReplyIndex, BOOL bEscapeDialog, uint32_t currentEntryIndex);
     BOOL UpdateDialog();
     BOOL StopDialog();
     BOOL RemoveObjectFromDialog(OBJECT_ID oidRemove);
-    void PlaySoundSet(CNWSPlayer * pPlayer, uint8_t nVoiceSetId);
-    OBJECT_ID GetNearestObjectByName(const CExoString & sName, float fRange = 0.0f);
+    void PlaySoundSet(CNWSPlayer* pPlayer, uint8_t nVoiceSetId);
+    OBJECT_ID GetNearestObjectByName(const CExoString& sName, float fRange = 0.0f);
     CScriptLocation GetScriptLocation();
     void SetDialogOwner(OBJECT_ID oidDialogOwner);
     virtual CResRef GetDialogResref();
@@ -245,7 +251,7 @@ struct CNWSObject : CGameObject
     void SetLastHostileActor(OBJECT_ID oidHostileActor, BOOL bForceSet = false);
     int32_t SetListenExpression(CExoString sExpression, int32_t nPos);
     int32_t TestListenExpression(CExoString sStringToTest);
-    CNWSExpression * GetListenExpressionObj(int32_t n);
+    CNWSExpression* GetListenExpressionObj(int32_t n);
     void AddMatchedExpressionString(const CExoString & sString);
     void ClearMatchedExpressionStrings();
     virtual void SetLockOrientationToObject(OBJECT_ID oidLockOnObj);
@@ -268,6 +274,17 @@ struct CNWSObject : CGameObject
     std::shared_ptr<NWSQLite::Database> GetObjectSqlDatabase();
     virtual bool GetCanCarrySqlDatabase();
     void DestroyObjectSqlDatabase();
+    void AddActionNodeParameter(CNWSObjectActionNode * pNode, uint32_t nParameterNumber, uint32_t nParameterType, void * pParameter);
+    void RunActions(uint32_t nCalendarDay, uint32_t nTimeOfDay, uint64_t nStartOfUpdate);
+    BOOL TerminateAISliceAfterAction(uint32_t nActionId);
+    void LoadActionQueue(CResGFF * pRes, CResStruct * pStruct);
+    void SaveActionQueue(CResGFF * pRes, CResStruct * pStruct);
+    void LoadVarTable(CResGFF * pRes, CResStruct * pStruct);
+    void SaveVarTable(CResGFF * pRes, CResStruct * pStruct);
+    void LoadEffectList(CResGFF * pRes, CResStruct * pStruct);
+    void SaveEffectList(CResGFF * pRes, CResStruct * pStruct);
+    void SaveListenData(CResGFF * pRes, CResStruct * pStruct);
+    void LoadListenData(CResGFF * pRes, CResStruct * pStruct);
     void SaveVisualTransform(CResGFF * pRes, CResStruct * pStruct);
     void LoadVisualTransform(CResGFF * pRes, CResStruct * pStruct);
     void SaveMaterialOverrides(CResGFF * pRes, CResStruct * pStruct);
@@ -280,24 +297,6 @@ struct CNWSObject : CGameObject
     void LoadAnimationOverrides(CResGFF * pRes, CResStruct * pStruct);
     void LoadSqliteDatabase(CResGFF * pRes, CResStruct * pStruct);
     void SaveSqliteDatabase(CResGFF * pRes, CResStruct * pStruct);
-    BOOL RunEventScript(int32_t nScript, CExoString * psOverrideScriptName = nullptr);
-    void SetVisualTransformData(const ObjectVisualTransformData & data);
-    void SetMaterialShaderParamI(const CExoString & sMaterialName, const CExoString & sParamName, int nValue);
-    void SetMaterialShaderParamVec4(const CExoString & sMaterialName, const CExoString & sParamName, float fValue1, float fValue2, float fValue3, float fValue4);
-    void ResetMaterialShaderParams(const CExoString & sMaterialName = "", const CExoString & sParamName = "");
-    void SetTextureReplace(const CExoString & sOld, const CExoString & sNew);
-    void SetAnimationReplace(const CExoString & sOld, const CExoString & sNew);
-    void AddActionNodeParameter(CNWSObjectActionNode * pNode, uint32_t nParameterNumber, uint32_t nParameterType, void * pParameter);
-    void RunActions(uint32_t nCalendarDay, uint32_t nTimeOfDay, uint64_t nStartOfUpdate);
-    BOOL TerminateAISliceAfterAction(uint32_t nActionId);
-    void LoadActionQueue(CResGFF * pRes, CResStruct * pStruct);
-    void SaveActionQueue(CResGFF * pRes, CResStruct * pStruct);
-    void LoadVarTable(CResGFF * pRes, CResStruct * pStruct);
-    void SaveVarTable(CResGFF * pRes, CResStruct * pStruct);
-    void LoadEffectList(CResGFF * pRes, CResStruct * pStruct);
-    void SaveEffectList(CResGFF * pRes, CResStruct * pStruct);
-    void SaveListenData(CResGFF * pRes, CResStruct * pStruct);
-    void LoadListenData(CResGFF * pRes, CResStruct * pStruct);
     uint16_t GetNewGroupID();
     uint32_t AIActionDialogObject(CNWSObjectActionNode * pNode);
     uint32_t AIActionPauseDialog(CNWSObjectActionNode * pNode);
@@ -318,14 +317,19 @@ struct CNWSObject : CGameObject
     uint32_t AIActionSetCommandable(CNWSObjectActionNode * pNode);
     virtual void UpdateEffectPtrs();
     virtual void UpdateAttributesOnEffect(CGameEffect * e, BOOL bLoadingGame = false);
-    virtual CExoString * GetScriptName(int32_t nScript);
-
+    virtual CExoString* GetScriptName(int32_t nScript);
+    BOOL RunEventScript(int32_t nScript, CExoString* psOverrideScriptName = nullptr);
+    void SetVisualTransformData(const ObjectVisualTransformData& data);
+    void SetMaterialShaderParamI(const CExoString& sMaterialName, const CExoString& sParamName, int nValue);
+    void SetMaterialShaderParamVec4(const CExoString& sMaterialName, const CExoString& sParamName, float fValue1, float fValue2, float fValue3, float fValue4);
+    void ResetMaterialShaderParams(const CExoString& sMaterialName = "", const CExoString& sParamName = "");
+    void SetTextureReplace(const CExoString& sOld, const CExoString& sNew);
+    void SetAnimationReplace(const CExoString& sOld, const CExoString& sNew);
 
 #ifdef NWN_CLASS_EXTENSION_CNWSObject
     NWN_CLASS_EXTENSION_CNWSObject
 #endif
 };
-
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSObject)

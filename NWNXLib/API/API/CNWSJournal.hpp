@@ -1,25 +1,23 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoArrayList.hpp"
 #include "CExoString.hpp"
 #include "SJournalEntry.hpp"
 
+struct CNWSCreature;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSJournal)
 #endif
 
-struct CNWSCreature;
-
-
-typedef int BOOL;
-
-
 struct CNWSJournal
 {
     CExoArrayList<SJournalEntry> m_lstEntries;
-    CNWSCreature * m_pCreature;
+    CNWSCreature* m_pCreature = nullptr;
 
     CNWSJournal();
     ~CNWSJournal();
@@ -29,14 +27,11 @@ struct CNWSJournal
     void SetPicture(CExoString szPlot_Id, int32_t nPictureIndex, BOOL bLoading = false);
     void Destroy(CExoString szPlot_Id);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSJournal
     NWN_CLASS_EXTENSION_CNWSJournal
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSJournal)
 #endif
-

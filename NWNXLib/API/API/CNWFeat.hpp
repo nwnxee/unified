@@ -1,18 +1,15 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 #include "CResRef.hpp"
-
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWFeat)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CNWFeat
 {
@@ -56,14 +53,11 @@ struct CNWFeat
     CExoString GetNameText();
     CExoString GetDescriptionText();
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWFeat
     NWN_CLASS_EXTENSION_CNWFeat
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWFeat)
 #endif
-

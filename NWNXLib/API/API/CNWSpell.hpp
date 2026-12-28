@@ -1,18 +1,15 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
 #include "CExoString.hpp"
 #include "CResRef.hpp"
-
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSpell)
 #endif
-
-
-
-typedef int BOOL;
-
 
 struct CNWSpell
 {
@@ -86,14 +83,11 @@ struct CNWSpell
     void SetSubRadialSpell(uint8_t nIndex, uint32_t nSpellID);
     void SetSubRadialSpellCount(uint8_t nCount);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSpell
     NWN_CLASS_EXTENSION_CNWSpell
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSpell)
 #endif
-

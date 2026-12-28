@@ -1,18 +1,15 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "ObjectVisualTransformData.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "OBJECT_ID.hpp"
+#include "ObjectVisualTransformData.hpp"
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CLoopingVisualEffect)
 #endif
-
-
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
 
 struct CLoopingVisualEffect
 {
@@ -21,17 +18,14 @@ struct CLoopingVisualEffect
     uint8_t m_nBodyPart;
     ObjectVisualTransformData m_ovtd;
 
-    CLoopingVisualEffect();
     BOOL GetIsBeam();
-
+    CLoopingVisualEffect();
 
 #ifdef NWN_CLASS_EXTENSION_CLoopingVisualEffect
     NWN_CLASS_EXTENSION_CLoopingVisualEffect
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CLoopingVisualEffect)
 #endif
-

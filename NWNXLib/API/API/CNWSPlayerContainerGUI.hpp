@@ -1,18 +1,16 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "OBJECT_ID.hpp"
+
+struct CNWSPlayer;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSPlayerContainerGUI)
 #endif
-
-struct CNWSPlayer;
-
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
 
 struct CNWSPlayerContainerGUI
 {
@@ -25,14 +23,11 @@ struct CNWSPlayerContainerGUI
     void SetNextPage(CNWSPlayer * pPlayer);
     void SetPreviousPage(CNWSPlayer * pPlayer);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSPlayerContainerGUI
     NWN_CLASS_EXTENSION_CNWSPlayerContainerGUI
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerContainerGUI)
 #endif
-

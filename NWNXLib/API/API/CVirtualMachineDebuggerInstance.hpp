@@ -1,18 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoString.hpp"
+#include <cstdint>
 
+#include "BOOL.hpp"
+#include "CExoString.hpp"
+#include "DataViewRef.hpp"
+#include "RESTYPE.hpp"
+
+struct CVirtualMachine;
+struct DataView;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CVirtualMachineDebuggerInstance)
 #endif
-
-struct CVirtualMachine;
-
-
-typedef int BOOL;
-
 
 struct CVirtualMachineDebuggerInstance
 {
@@ -29,15 +30,15 @@ struct CVirtualMachineDebuggerInstance
     int32_t m_nDebugStructureDefines;
     CExoString * m_pDebugStructureNames;
     int32_t * m_pDebugStructureFields;
-    CExoString * * m_ppDebugStructureFieldNames;
-    CExoString * * m_ppDebugStructureTypeNames;
+    CExoString ** m_ppDebugStructureFieldNames;
+    CExoString ** m_ppDebugStructureTypeNames;
     int32_t m_nDebugFunctionNames;
     CExoString * m_pDebugFunctionNames;
     int32_t * m_pDebugFunctionBinaryStart;
     int32_t * m_pDebugFunctionBinaryEnd;
     int32_t * m_pDebugFunctionParameters;
     CExoString * m_pDebugFunctionReturnTypeNames;
-    CExoString * * m_ppDebugFunctionParamTypeNames;
+    CExoString ** m_ppDebugFunctionParamTypeNames;
     int32_t m_nDebugVariables;
     int32_t * m_pDebugVariableBinaryStart;
     int32_t * m_pDebugVariableBinaryEnd;
@@ -68,13 +69,13 @@ struct CVirtualMachineDebuggerInstance
     int32_t DebuggerMainLoop();
     void ShutDownDebugger();
     int32_t GenerateLineNumberFromInstructionPointer(int32_t nIP, BOOL bExactCheck = false);
+    BOOL LoadDebugInfo(DataViewRef pDebugData);
     static BOOL VerifyDebugInfo(DataViewRef pDebugInfo);
     BOOL ReadIntegerFromInput(int32_t * pnSize, int32_t * pnInteger);
     BOOL ReadStringFromInput(int32_t * pnSize, CExoString * psString);
     BOOL ParseAndExecuteMessage(int32_t * nSize);
-    char * LoadDebugInfoLine(const uint8_t * pResourceData, uint32_t nResourceSize, uint32_t nOffsetStart, uint32_t * pnOffsetEnd);
-    BOOL LoadDebugInfo(DataViewRef pDebugData);
-    char * LoadScriptLine(const uint8_t * pResourceData, uint32_t nResourceSize, uint32_t nOffsetStart, uint32_t * pnOffsetEnd, BOOL bIncludeReturns);
+    const char * LoadDebugInfoLine(const uint8_t * pResourceData, uint32_t nResourceSize, uint32_t nOffsetStart, uint32_t * pnOffsetEnd);
+    const char * LoadScriptLine(const uint8_t * pResourceData, uint32_t nResourceSize, uint32_t nOffsetStart, uint32_t * pnOffsetEnd, BOOL bIncludeReturns);
     int32_t GenerateFunctionIDFromInstructionPointer(int32_t nIP);
     int32_t GenerateTypeSize(CExoString * pNDBString);
     int32_t GenerateStackSizeAtInstructionPointer(int32_t nFunctionID, int32_t nIP);
@@ -95,14 +96,11 @@ struct CVirtualMachineDebuggerInstance
     void SendLabelsAndKeywords();
     BOOL DebuggerDisplayCurrentLocation(int32_t nActiveCallStackEntry, BOOL bInternalDebug = false);
 
-
 #ifdef NWN_CLASS_EXTENSION_CVirtualMachineDebuggerInstance
     NWN_CLASS_EXTENSION_CVirtualMachineDebuggerInstance
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CVirtualMachineDebuggerInstance)
 #endif
-

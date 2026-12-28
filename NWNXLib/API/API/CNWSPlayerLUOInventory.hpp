@@ -1,20 +1,19 @@
 #pragma once
 #include "nwn_api.hpp"
 
-#include "CExoLinkedList.hpp"
-#include "CNWSPlayerLUOInventoryItem.hpp"
+#include <cstdint>
 
+#include "CExoLinkedList.hpp"
+#include "CExoLinkedListPosition.hpp"
+#include "CNWSPlayerLUOInventoryItem.hpp"
+#include "OBJECT_ID.hpp"
+
+struct CExoLinkedListNode;
+struct CNWSItem;
 
 #ifdef NWN_API_PROLOGUE
 NWN_API_PROLOGUE(CNWSPlayerLUOInventory)
 #endif
-
-struct CNWSItem;
-
-
-typedef CExoLinkedListNode * CExoLinkedListPosition;
-typedef uint32_t OBJECT_ID;
-
 
 struct CNWSPlayerLUOInventory
 {
@@ -47,14 +46,11 @@ struct CNWSPlayerLUOInventory
     void ItemListAddHead(OBJECT_ID nID, uint8_t nItemList, uint8_t xPos, uint8_t yPos, uint32_t nStackSize, uint32_t nCost);
     uint32_t ItemListGetNumber(uint8_t nItemList);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSPlayerLUOInventory
     NWN_CLASS_EXTENSION_CNWSPlayerLUOInventory
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerLUOInventory)
 #endif
-

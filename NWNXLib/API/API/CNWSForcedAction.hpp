@@ -1,20 +1,18 @@
 #pragma once
 #include "nwn_api.hpp"
 
+#include <cstdint>
+
+#include "BOOL.hpp"
+#include "OBJECT_ID.hpp"
 #include "Vector.hpp"
-
-
-#ifdef NWN_API_PROLOGUE
-NWN_API_PROLOGUE(CNWSForcedAction)
-#endif
 
 struct CResGFF;
 struct CResStruct;
 
-
-typedef int BOOL;
-typedef uint32_t OBJECT_ID;
-
+#ifdef NWN_API_PROLOGUE
+NWN_API_PROLOGUE(CNWSForcedAction)
+#endif
 
 struct CNWSForcedAction
 {
@@ -29,14 +27,11 @@ struct CNWSForcedAction
     BOOL SaveForcedAction(CResGFF * pRes, CResStruct * pStruct);
     BOOL LoadForcedAction(CResGFF * pRes, CResStruct * pStruct);
 
-
 #ifdef NWN_CLASS_EXTENSION_CNWSForcedAction
     NWN_CLASS_EXTENSION_CNWSForcedAction
 #endif
 };
 
-
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSForcedAction)
 #endif
-
