@@ -26,6 +26,7 @@ add_plugin(Tweaks
     "FixStaleItemsInItemRepository.cpp"
     "FixTriggerEnterDetection.cpp"
     "FixTriggerPointTest.cpp"
+    "FixVisualTransformLerpProgress.cpp"
     "FixUnlimitedPotionsBug.cpp"
     "FixTakeGoldNoCallerCrash.cpp"
     "FixGridSearchOutOfBounds.cpp"

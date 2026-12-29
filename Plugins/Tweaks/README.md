@@ -69,6 +69,7 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH` | true or false | An open inventory panel whose owner is not (or no longer) a creature is closed instead of crashing the server. |
 | `NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH` | true or false | A creature jumping to another area while linked to an area of effect that is in no area no longer crashes the server. |
 | `NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS` | true or false | Removing an item property (e.g. unequipping a True Seeing or darkvision item while Darkness has left an inactive blindness) no longer frees one of its effects twice, which crashes the server. |
+| `NWNX_TWEAKS_FIX_VISUAL_TRANSFORM_LERP_PROGRESS` | true or false (default: true) | A client that learns of a linear `SetObjectVisualTransform()` lerp after it began (e.g. the object comes into sight) joins it where it is instead of playing it from the start. Repeating lerps are unchanged. |
 
 ## Environment variable values
 
