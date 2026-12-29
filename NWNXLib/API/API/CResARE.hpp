@@ -22,6 +22,9 @@ struct CResARE : CResGFF
 #endif
 };
 
+static_assert(sizeof(CResARE) == 280, "CResARE sizeof mismatch");
+static_assert(alignof(CResARE) == 8, "CResARE alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResARE)
 #endif

@@ -20,6 +20,9 @@ struct STR_RES
 #endif
 };
 
+static_assert(sizeof(STR_RES) == 40, "STR_RES sizeof mismatch");
+static_assert(alignof(STR_RES) == 8, "STR_RES alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(STR_RES)
 #endif

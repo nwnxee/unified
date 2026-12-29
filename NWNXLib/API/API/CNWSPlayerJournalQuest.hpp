@@ -27,6 +27,9 @@ struct CNWSPlayerJournalQuest
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerJournalQuest) == 32, "CNWSPlayerJournalQuest sizeof mismatch");
+static_assert(alignof(CNWSPlayerJournalQuest) == 8, "CNWSPlayerJournalQuest alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerJournalQuest)
 #endif

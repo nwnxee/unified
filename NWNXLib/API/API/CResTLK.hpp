@@ -18,6 +18,9 @@ struct CResTLK : CRes
 #endif
 };
 
+static_assert(sizeof(CResTLK) == 96, "CResTLK sizeof mismatch");
+static_assert(alignof(CResTLK) == 8, "CResTLK alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResTLK)
 #endif

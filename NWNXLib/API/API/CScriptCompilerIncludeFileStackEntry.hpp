@@ -24,6 +24,9 @@ struct CScriptCompilerIncludeFileStackEntry
 #endif
 };
 
+static_assert(sizeof(CScriptCompilerIncludeFileStackEntry) == 48, "CScriptCompilerIncludeFileStackEntry sizeof mismatch");
+static_assert(alignof(CScriptCompilerIncludeFileStackEntry) == 8, "CScriptCompilerIncludeFileStackEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerIncludeFileStackEntry)
 #endif

@@ -56,6 +56,9 @@ struct CNetLayerPlayerInfo
 #endif
 };
 
+static_assert(sizeof(CNetLayerPlayerInfo) == 248, "CNetLayerPlayerInfo sizeof mismatch");
+static_assert(alignof(CNetLayerPlayerInfo) == 8, "CNetLayerPlayerInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetLayerPlayerInfo)
 #endif

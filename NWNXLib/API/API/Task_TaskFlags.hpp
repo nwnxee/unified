@@ -24,6 +24,9 @@ struct TaskFlags
 #endif
 };
 
+static_assert(sizeof(TaskFlags) == 1, "Task::TaskFlags sizeof mismatch");
+static_assert(alignof(TaskFlags) == 1, "Task::TaskFlags alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Task_TaskFlags)
 #endif

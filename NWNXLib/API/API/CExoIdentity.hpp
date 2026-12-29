@@ -25,6 +25,9 @@ struct CExoIdentity
 #endif
 };
 
+static_assert(sizeof(CExoIdentity) == 1, "CExoIdentity sizeof mismatch");
+static_assert(alignof(CExoIdentity) == 1, "CExoIdentity alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoIdentity)
 #endif

@@ -30,6 +30,9 @@ struct CScriptCompilerKeyWordEntry
 #endif
 };
 
+static_assert(sizeof(CScriptCompilerKeyWordEntry) == 32, "CScriptCompilerKeyWordEntry sizeof mismatch");
+static_assert(alignof(CScriptCompilerKeyWordEntry) == 8, "CScriptCompilerKeyWordEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerKeyWordEntry)
 #endif

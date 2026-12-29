@@ -29,6 +29,9 @@ struct CNWSPlayerContainerGUI
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerContainerGUI) == 12, "CNWSPlayerContainerGUI sizeof mismatch");
+static_assert(alignof(CNWSPlayerContainerGUI) == 4, "CNWSPlayerContainerGUI alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerContainerGUI)
 #endif

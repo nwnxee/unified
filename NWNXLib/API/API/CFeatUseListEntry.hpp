@@ -18,6 +18,9 @@ struct CFeatUseListEntry
 #endif
 };
 
+static_assert(sizeof(CFeatUseListEntry) == 4, "CFeatUseListEntry sizeof mismatch");
+static_assert(alignof(CFeatUseListEntry) == 2, "CFeatUseListEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CFeatUseListEntry)
 #endif

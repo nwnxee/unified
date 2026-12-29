@@ -26,6 +26,9 @@ struct AdvertLUT
         NWSync::Advertisement m_nwsync;
     };
 
+    static_assert(sizeof(Entry) == 120, "NWSync::AdvertLUT::Entry sizeof mismatch");
+    static_assert(alignof(Entry) == 8, "NWSync::AdvertLUT::Entry alignof mismatch");
+
     using Map = std::unordered_map<CExoString, std::vector<Entry>>;
 
     Map m_lut;
@@ -38,6 +41,9 @@ struct AdvertLUT
     NWN_CLASS_EXTENSION_NWSync_AdvertLUT
 #endif
 };
+
+static_assert(sizeof(AdvertLUT) == 56, "NWSync::AdvertLUT sizeof mismatch");
+static_assert(alignof(AdvertLUT) == 8, "NWSync::AdvertLUT alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSync_AdvertLUT)

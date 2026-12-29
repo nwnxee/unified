@@ -279,6 +279,9 @@ struct CExoString
 #endif
 };
 
+static_assert(sizeof(CExoString) == 16, "CExoString sizeof mismatch");
+static_assert(alignof(CExoString) == 8, "CExoString alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoString)
 #endif

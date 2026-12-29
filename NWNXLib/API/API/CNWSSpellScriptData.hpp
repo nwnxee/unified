@@ -36,6 +36,9 @@ struct CNWSSpellScriptData
 #endif
 };
 
+static_assert(sizeof(CNWSSpellScriptData) == 56, "CNWSSpellScriptData sizeof mismatch");
+static_assert(alignof(CNWSSpellScriptData) == 8, "CNWSSpellScriptData alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSSpellScriptData)
 #endif

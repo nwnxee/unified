@@ -23,6 +23,9 @@ struct CPersistantWorldOptions
 #endif
 };
 
+static_assert(sizeof(CPersistantWorldOptions) == 20, "CPersistantWorldOptions sizeof mismatch");
+static_assert(alignof(CPersistantWorldOptions) == 4, "CPersistantWorldOptions alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CPersistantWorldOptions)
 #endif

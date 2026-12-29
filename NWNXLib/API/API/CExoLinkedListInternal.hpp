@@ -63,6 +63,9 @@ struct CExoLinkedListInternal
 #endif
 };
 
+static_assert(sizeof(CExoLinkedListInternal) == 24, "CExoLinkedListInternal sizeof mismatch");
+static_assert(alignof(CExoLinkedListInternal) == 8, "CExoLinkedListInternal alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoLinkedListInternal)
 #endif

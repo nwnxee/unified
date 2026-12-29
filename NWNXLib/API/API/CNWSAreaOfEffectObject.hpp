@@ -70,6 +70,9 @@ struct CNWSAreaOfEffectObject : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSAreaOfEffectObject) == 912, "CNWSAreaOfEffectObject sizeof mismatch");
+static_assert(alignof(CNWSAreaOfEffectObject) == 8, "CNWSAreaOfEffectObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSAreaOfEffectObject)
 #endif

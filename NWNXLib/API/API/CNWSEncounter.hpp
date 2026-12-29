@@ -112,6 +112,9 @@ struct CNWSEncounter : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSEncounter) == 1072, "CNWSEncounter sizeof mismatch");
+static_assert(alignof(CNWSEncounter) == 8, "CNWSEncounter alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSEncounter)
 #endif

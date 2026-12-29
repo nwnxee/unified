@@ -28,6 +28,9 @@ struct DataStream
 #endif
 };
 
+static_assert(sizeof(DataStream) == 8, "DataStream sizeof mismatch");
+static_assert(alignof(DataStream) == 8, "DataStream alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(DataStream)
 #endif

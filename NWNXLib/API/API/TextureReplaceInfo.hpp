@@ -25,6 +25,9 @@ struct TextureReplaceInfo
 #endif
 };
 
+static_assert(sizeof(TextureReplaceInfo) == 34, "TextureReplaceInfo sizeof mismatch");
+static_assert(alignof(TextureReplaceInfo) == 1, "TextureReplaceInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(TextureReplaceInfo)
 #endif

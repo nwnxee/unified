@@ -25,6 +25,9 @@ struct CAurObjectVisualTransformData
 #endif
 };
 
+static_assert(sizeof(CAurObjectVisualTransformData) == 640, "CAurObjectVisualTransformData sizeof mismatch");
+static_assert(alignof(CAurObjectVisualTransformData) == 8, "CAurObjectVisualTransformData alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CAurObjectVisualTransformData)
 #endif

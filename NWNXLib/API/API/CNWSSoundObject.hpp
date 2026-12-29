@@ -66,6 +66,9 @@ struct CNWSSoundObject : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSSoundObject) == 856, "CNWSSoundObject sizeof mismatch");
+static_assert(alignof(CNWSSoundObject) == 8, "CNWSSoundObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSSoundObject)
 #endif

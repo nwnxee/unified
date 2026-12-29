@@ -75,6 +75,9 @@ struct CNWSScriptVar
 #endif
 };
 
+static_assert(sizeof(CNWSScriptVar) == 112, "CNWSScriptVar sizeof mismatch");
+static_assert(alignof(CNWSScriptVar) == 8, "CNWSScriptVar alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSScriptVar)
 #endif

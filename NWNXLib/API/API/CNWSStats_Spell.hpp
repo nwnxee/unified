@@ -24,6 +24,9 @@ struct CNWSStats_Spell
 #endif
 };
 
+static_assert(sizeof(CNWSStats_Spell) == 16, "CNWSStats_Spell sizeof mismatch");
+static_assert(alignof(CNWSStats_Spell) == 4, "CNWSStats_Spell alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSStats_Spell)
 #endif

@@ -32,6 +32,9 @@ struct CERFString
 #endif
 };
 
+static_assert(sizeof(CERFString) == 16, "CERFString sizeof mismatch");
+static_assert(alignof(CERFString) == 8, "CERFString alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CERFString)
 #endif

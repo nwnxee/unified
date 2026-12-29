@@ -21,6 +21,9 @@ struct CNWSDialogPlayer
 #endif
 };
 
+static_assert(sizeof(CNWSDialogPlayer) == 12, "CNWSDialogPlayer sizeof mismatch");
+static_assert(alignof(CNWSDialogPlayer) == 4, "CNWSDialogPlayer alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSDialogPlayer)
 #endif

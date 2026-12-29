@@ -29,6 +29,9 @@ struct CERFRes
 #endif
 };
 
+static_assert(sizeof(CERFRes) == 16, "CERFRes sizeof mismatch");
+static_assert(alignof(CERFRes) == 8, "CERFRes alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CERFRes)
 #endif

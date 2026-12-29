@@ -28,6 +28,9 @@ struct PlatformIntrinsicsProvider
         out_of_space_error() : runtime_error("We ran out of storage space") {}
     };
 
+    static_assert(sizeof(out_of_space_error) == 16, "NWSync::PlatformIntrinsicsProvider::out_of_space_error sizeof mismatch");
+    static_assert(alignof(out_of_space_error) == 8, "NWSync::PlatformIntrinsicsProvider::out_of_space_error alignof mismatch");
+
     struct StorageShard
     {
         using Identifier = uint32_t;
@@ -47,6 +50,9 @@ struct PlatformIntrinsicsProvider
         void SetMeta(const CExoString& key, T value);
     };
 
+    static_assert(sizeof(StorageShard) == 72, "NWSync::PlatformIntrinsicsProvider::StorageShard sizeof mismatch");
+    static_assert(alignof(StorageShard) == 8, "NWSync::PlatformIntrinsicsProvider::StorageShard alignof mismatch");
+
     struct StorageShardAllocParams
     {
         StorageShard::Identifier m_id;
@@ -57,6 +63,9 @@ struct PlatformIntrinsicsProvider
         StorageShardAllocParams(StorageShard::Identifier request = 4294967295, const NWSQLite::Migrations::Definition& migrations = {}) : m_id(request), m_migrations(migrations) {}
         StorageShardAllocParams(const NWSQLite::Migrations::Definition& migrations) : m_id(ANY), m_migrations(migrations) {}
     };
+
+    static_assert(sizeof(StorageShardAllocParams) == 48, "NWSync::PlatformIntrinsicsProvider::StorageShardAllocParams sizeof mismatch");
+    static_assert(alignof(StorageShardAllocParams) == 8, "NWSync::PlatformIntrinsicsProvider::StorageShardAllocParams alignof mismatch");
 
     using StorageShardPtr = std::shared_ptr<StorageShard>;
     using StorageShardMap = std::map<StorageShard::Identifier, StorageShardPtr>;
@@ -70,6 +79,9 @@ struct PlatformIntrinsicsProvider
     NWN_CLASS_EXTENSION_NWSync_PlatformIntrinsicsProvider
 #endif
 };
+
+static_assert(sizeof(PlatformIntrinsicsProvider) == 1, "NWSync::PlatformIntrinsicsProvider sizeof mismatch");
+static_assert(alignof(PlatformIntrinsicsProvider) == 1, "NWSync::PlatformIntrinsicsProvider alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSync_PlatformIntrinsicsProvider)

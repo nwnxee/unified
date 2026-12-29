@@ -43,6 +43,9 @@ struct CNWSPlayerCharSheetGUI
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerCharSheetGUI) == 24, "CNWSPlayerCharSheetGUI sizeof mismatch");
+static_assert(alignof(CNWSPlayerCharSheetGUI) == 8, "CNWSPlayerCharSheetGUI alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerCharSheetGUI)
 #endif

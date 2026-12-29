@@ -17,6 +17,9 @@ struct STR_RES_HEADER : STR_RES_HEADER_OLD
 #endif
 };
 
+static_assert(sizeof(STR_RES_HEADER) == 40, "STR_RES_HEADER sizeof mismatch");
+static_assert(alignof(STR_RES_HEADER) == 4, "STR_RES_HEADER alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(STR_RES_HEADER)
 #endif

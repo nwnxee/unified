@@ -38,6 +38,9 @@ struct CExoTimersInternal
 #endif
 };
 
+static_assert(sizeof(CExoTimersInternal) == 72, "CExoTimersInternal sizeof mismatch");
+static_assert(alignof(CExoTimersInternal) == 8, "CExoTimersInternal alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoTimersInternal)
 #endif

@@ -44,6 +44,9 @@ struct CExoNetExtendableBuffer
 #endif
 };
 
+static_assert(sizeof(CExoNetExtendableBuffer) == 2072, "CExoNetExtendableBuffer sizeof mismatch");
+static_assert(alignof(CExoNetExtendableBuffer) == 8, "CExoNetExtendableBuffer alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoNetExtendableBuffer)
 #endif

@@ -19,6 +19,9 @@ struct ExoLTRHeader_st
 #endif
 };
 
+static_assert(sizeof(ExoLTRHeader_st) == 12, "ExoLTRHeader_st sizeof mismatch");
+static_assert(alignof(ExoLTRHeader_st) == 4, "ExoLTRHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(ExoLTRHeader_st)
 #endif

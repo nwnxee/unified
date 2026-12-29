@@ -18,6 +18,9 @@ struct CNWSRules : CNWRules
 #endif
 };
 
+static_assert(sizeof(CNWSRules) == 408, "CNWSRules sizeof mismatch");
+static_assert(alignof(CNWSRules) == 8, "CNWSRules alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSRules)
 #endif

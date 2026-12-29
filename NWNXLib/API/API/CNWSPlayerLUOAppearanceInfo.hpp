@@ -69,6 +69,9 @@ struct CNWSPlayerLUOAppearanceInfo
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerLUOAppearanceInfo) == 176, "CNWSPlayerLUOAppearanceInfo sizeof mismatch");
+static_assert(alignof(CNWSPlayerLUOAppearanceInfo) == 8, "CNWSPlayerLUOAppearanceInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerLUOAppearanceInfo)
 #endif

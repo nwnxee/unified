@@ -63,6 +63,9 @@ struct CERFFile
 #endif
 };
 
+static_assert(sizeof(CERFFile) == 216, "CERFFile sizeof mismatch");
+static_assert(alignof(CERFFile) == 8, "CERFFile alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CERFFile)
 #endif

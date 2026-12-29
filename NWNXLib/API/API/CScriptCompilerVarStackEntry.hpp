@@ -30,6 +30,9 @@ struct CScriptCompilerVarStackEntry
 #endif
 };
 
+static_assert(sizeof(CScriptCompilerVarStackEntry) == 48, "CScriptCompilerVarStackEntry sizeof mismatch");
+static_assert(alignof(CScriptCompilerVarStackEntry) == 8, "CScriptCompilerVarStackEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerVarStackEntry)
 #endif

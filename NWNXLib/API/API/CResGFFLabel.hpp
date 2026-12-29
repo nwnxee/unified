@@ -15,6 +15,9 @@ struct CResGFFLabel
 #endif
 };
 
+static_assert(sizeof(CResGFFLabel) == 16, "CResGFFLabel sizeof mismatch");
+static_assert(alignof(CResGFFLabel) == 1, "CResGFFLabel alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResGFFLabel)
 #endif

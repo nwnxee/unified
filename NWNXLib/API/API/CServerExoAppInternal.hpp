@@ -287,6 +287,9 @@ struct CServerExoAppInternal
 #endif
 };
 
+static_assert(sizeof(CServerExoAppInternal) == 66248, "CServerExoAppInternal sizeof mismatch");
+static_assert(alignof(CServerExoAppInternal) == 8, "CServerExoAppInternal alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerExoAppInternal)
 #endif

@@ -39,6 +39,9 @@ struct CExoBaseInternal
 #endif
 };
 
+static_assert(sizeof(CExoBaseInternal) == 40, "CExoBaseInternal sizeof mismatch");
+static_assert(alignof(CExoBaseInternal) == 8, "CExoBaseInternal alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoBaseInternal)
 #endif

@@ -26,10 +26,16 @@ struct DataReadStream : virtual DataStream
         DataStreamError(const std::string& msg) : std::runtime_error(msg) {}
     };
 
+    static_assert(sizeof(DataStreamError) == 16, "DataReadStream::DataStreamError sizeof mismatch");
+    static_assert(alignof(DataStreamError) == 8, "DataReadStream::DataStreamError alignof mismatch");
+
     struct ReadOverflowError : DataStreamError
     {
         ReadOverflowError() : DataStreamError("ReadOverflowError") {}
     };
+
+    static_assert(sizeof(ReadOverflowError) == 16, "DataReadStream::ReadOverflowError sizeof mismatch");
+    static_assert(alignof(ReadOverflowError) == 8, "DataReadStream::ReadOverflowError alignof mismatch");
 
     size_t m_readahead;
 
@@ -43,6 +49,9 @@ struct DataReadStream : virtual DataStream
     NWN_CLASS_EXTENSION_DataReadStream
 #endif
 };
+
+static_assert(sizeof(DataReadStream) == 16, "DataReadStream sizeof mismatch");
+static_assert(alignof(DataReadStream) == 8, "DataReadStream alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(DataReadStream)

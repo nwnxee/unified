@@ -25,6 +25,9 @@ struct CNetAddress
 #endif
 };
 
+static_assert(sizeof(CNetAddress) == 4, "CNetAddress sizeof mismatch");
+static_assert(alignof(CNetAddress) == 4, "CNetAddress alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetAddress)
 #endif

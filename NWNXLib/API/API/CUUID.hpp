@@ -58,6 +58,9 @@ struct CUUID
 #endif
 };
 
+static_assert(sizeof(CUUID) == 16, "CUUID sizeof mismatch");
+static_assert(alignof(CUUID) == 8, "CUUID alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CUUID)
 #endif

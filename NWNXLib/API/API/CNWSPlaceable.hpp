@@ -139,6 +139,9 @@ struct CNWSPlaceable : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSPlaceable) == 1440, "CNWSPlaceable sizeof mismatch");
+static_assert(alignof(CNWSPlaceable) == 8, "CNWSPlaceable alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlaceable)
 #endif

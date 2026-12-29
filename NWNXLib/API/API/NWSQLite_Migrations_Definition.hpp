@@ -20,6 +20,9 @@ struct Definition
         const char* m_sql;
     };
 
+    static_assert(sizeof(MigrationDef) == 16, "NWSQLite::Migrations::Definition::MigrationDef sizeof mismatch");
+    static_assert(alignof(MigrationDef) == 8, "NWSQLite::Migrations::Definition::MigrationDef alignof mismatch");
+
     int64_t m_user_version = 0;
     const char* m_schema = nullptr;
     std::vector<MigrationDef> m_migrations;
@@ -31,6 +34,9 @@ struct Definition
     NWN_CLASS_EXTENSION_NWSQLite_Migrations_Definition
 #endif
 };
+
+static_assert(sizeof(Definition) == 40, "NWSQLite::Migrations::Definition sizeof mismatch");
+static_assert(alignof(Definition) == 8, "NWSQLite::Migrations::Definition alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSQLite_Migrations_Definition)

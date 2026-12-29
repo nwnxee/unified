@@ -20,6 +20,9 @@ struct EncapsulatedResListEntryE1_st
 #endif
 };
 
+static_assert(sizeof(EncapsulatedResListEntryE1_st) == 16, "EncapsulatedResListEntryE1_st sizeof mismatch");
+static_assert(alignof(EncapsulatedResListEntryE1_st) == 4, "EncapsulatedResListEntryE1_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(EncapsulatedResListEntryE1_st)
 #endif

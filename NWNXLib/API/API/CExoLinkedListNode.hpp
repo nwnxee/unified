@@ -24,6 +24,9 @@ struct CExoLinkedListNode
 #endif
 };
 
+static_assert(sizeof(CExoLinkedListNode) == 24, "CExoLinkedListNode sizeof mismatch");
+static_assert(alignof(CExoLinkedListNode) == 8, "CExoLinkedListNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoLinkedListNode)
 #endif

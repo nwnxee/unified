@@ -31,6 +31,9 @@ struct ExponentialSmoother
 #endif
 };
 
+static_assert(sizeof(ExponentialSmoother) == 32, "ExponentialSmoother sizeof mismatch");
+static_assert(alignof(ExponentialSmoother) == 8, "ExponentialSmoother alignof mismatch");
+
 inline time_t GetUnixTimestamp()
 {
     return g_pExoBase->m_pcExoTimers->GetUnixTimestamp();

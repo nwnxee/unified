@@ -81,6 +81,9 @@ struct CNWSScriptVarTable
 #endif
 };
 
+static_assert(sizeof(CNWSScriptVarTable) == 64, "CNWSScriptVarTable sizeof mismatch");
+static_assert(alignof(CNWSScriptVarTable) == 8, "CNWSScriptVarTable alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSScriptVarTable)
 #endif

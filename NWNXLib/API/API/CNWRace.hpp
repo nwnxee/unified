@@ -86,6 +86,9 @@ struct CNWRace
 #endif
 };
 
+static_assert(sizeof(CNWRace) == 104, "CNWRace sizeof mismatch");
+static_assert(alignof(CNWRace) == 8, "CNWRace alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWRace)
 #endif

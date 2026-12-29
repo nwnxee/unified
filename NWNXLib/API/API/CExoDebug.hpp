@@ -34,6 +34,9 @@ struct CExoDebug
 #endif
 };
 
+static_assert(sizeof(CExoDebug) == 24, "CExoDebug sizeof mismatch");
+static_assert(alignof(CExoDebug) == 8, "CExoDebug alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoDebug)
 #endif

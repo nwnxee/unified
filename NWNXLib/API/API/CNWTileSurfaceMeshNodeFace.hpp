@@ -27,6 +27,9 @@ struct CNWTileSurfaceMeshNodeFace
 #endif
 };
 
+static_assert(sizeof(CNWTileSurfaceMeshNodeFace) == 72, "CNWTileSurfaceMeshNodeFace sizeof mismatch");
+static_assert(alignof(CNWTileSurfaceMeshNodeFace) == 8, "CNWTileSurfaceMeshNodeFace alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMeshNodeFace)
 #endif

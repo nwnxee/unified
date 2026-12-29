@@ -27,6 +27,9 @@ struct CLoopingVisualEffect
 #endif
 };
 
+static_assert(sizeof(CLoopingVisualEffect) == 64, "CLoopingVisualEffect sizeof mismatch");
+static_assert(alignof(CLoopingVisualEffect) == 8, "CLoopingVisualEffect alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CLoopingVisualEffect)
 #endif

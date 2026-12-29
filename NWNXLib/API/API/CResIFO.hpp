@@ -22,6 +22,9 @@ struct CResIFO : CResGFF
 #endif
 };
 
+static_assert(sizeof(CResIFO) == 280, "CResIFO sizeof mismatch");
+static_assert(alignof(CResIFO) == 8, "CResIFO alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResIFO)
 #endif

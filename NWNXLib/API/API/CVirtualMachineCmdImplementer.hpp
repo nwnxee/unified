@@ -73,6 +73,9 @@ struct CVirtualMachineCmdImplementer
 #endif
 };
 
+static_assert(sizeof(CVirtualMachineCmdImplementer) == 32, "CVirtualMachineCmdImplementer sizeof mismatch");
+static_assert(alignof(CVirtualMachineCmdImplementer) == 8, "CVirtualMachineCmdImplementer alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CVirtualMachineCmdImplementer)
 #endif

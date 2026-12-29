@@ -67,6 +67,9 @@ struct Vector
 #endif
 };
 
+static_assert(sizeof(Vector) == 12, "Vector sizeof mismatch");
+static_assert(alignof(Vector) == 4, "Vector alignof mismatch");
+
 inline float magnitudeSquared(const Vector& v)
 {
     return v.x*v.x + v.y*v.y + v.z*v.z;

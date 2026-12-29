@@ -93,6 +93,9 @@ struct CNWBaseItem
 #endif
 };
 
+static_assert(sizeof(CNWBaseItem) == 200, "CNWBaseItem sizeof mismatch");
+static_assert(alignof(CNWBaseItem) == 8, "CNWBaseItem alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWBaseItem)
 #endif

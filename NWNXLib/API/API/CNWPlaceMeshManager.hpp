@@ -26,6 +26,9 @@ struct CNWPlaceMeshManager
 #endif
 };
 
+static_assert(sizeof(CNWPlaceMeshManager) == 16, "CNWPlaceMeshManager sizeof mismatch");
+static_assert(alignof(CNWPlaceMeshManager) == 8, "CNWPlaceMeshManager alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWPlaceMeshManager)
 #endif

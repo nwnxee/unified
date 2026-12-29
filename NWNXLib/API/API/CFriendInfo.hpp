@@ -24,6 +24,9 @@ struct CFriendInfo
 #endif
 };
 
+static_assert(sizeof(CFriendInfo) == 32, "CFriendInfo sizeof mismatch");
+static_assert(alignof(CFriendInfo) == 8, "CFriendInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CFriendInfo)
 #endif

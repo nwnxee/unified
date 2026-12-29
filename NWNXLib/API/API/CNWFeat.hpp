@@ -59,6 +59,9 @@ struct CNWFeat
 #endif
 };
 
+static_assert(sizeof(CNWFeat) == 116, "CNWFeat sizeof mismatch");
+static_assert(alignof(CNWFeat) == 4, "CNWFeat alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWFeat)
 #endif

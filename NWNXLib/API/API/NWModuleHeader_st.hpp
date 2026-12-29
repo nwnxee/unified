@@ -19,6 +19,9 @@ struct NWModuleHeader_st
 #endif
 };
 
+static_assert(sizeof(NWModuleHeader_st) == 40, "NWModuleHeader_st sizeof mismatch");
+static_assert(alignof(NWModuleHeader_st) == 4, "NWModuleHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWModuleHeader_st)
 #endif

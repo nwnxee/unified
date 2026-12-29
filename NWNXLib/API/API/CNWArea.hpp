@@ -108,6 +108,9 @@ struct CNWArea
 #endif
 };
 
+static_assert(sizeof(CNWArea) == 272, "CNWArea sizeof mismatch");
+static_assert(alignof(CNWArea) == 8, "CNWArea alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWArea)
 #endif

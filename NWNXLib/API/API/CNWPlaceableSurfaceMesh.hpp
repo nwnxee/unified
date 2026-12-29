@@ -33,6 +33,9 @@ struct CNWPlaceableSurfaceMesh : CResHelper<CResPWK, 2053>
 #endif
 };
 
+static_assert(sizeof(CNWPlaceableSurfaceMesh) == 96, "CNWPlaceableSurfaceMesh sizeof mismatch");
+static_assert(alignof(CNWPlaceableSurfaceMesh) == 8, "CNWPlaceableSurfaceMesh alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWPlaceableSurfaceMesh)
 #endif

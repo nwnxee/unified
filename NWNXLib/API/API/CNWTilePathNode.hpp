@@ -21,6 +21,9 @@ struct CNWTilePathNode
 #endif
 };
 
+static_assert(sizeof(CNWTilePathNode) == 32, "CNWTilePathNode sizeof mismatch");
+static_assert(alignof(CNWTilePathNode) == 8, "CNWTilePathNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTilePathNode)
 #endif

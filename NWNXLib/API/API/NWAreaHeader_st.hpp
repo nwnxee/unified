@@ -19,6 +19,9 @@ struct NWAreaHeader_st
 #endif
 };
 
+static_assert(sizeof(NWAreaHeader_st) == 12, "NWAreaHeader_st sizeof mismatch");
+static_assert(alignof(NWAreaHeader_st) == 4, "NWAreaHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWAreaHeader_st)
 #endif

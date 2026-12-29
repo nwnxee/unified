@@ -22,6 +22,9 @@ struct CNWSPlayerLUOQuickbarItemButton
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerLUOQuickbarItemButton) == 16, "CNWSPlayerLUOQuickbarItemButton sizeof mismatch");
+static_assert(alignof(CNWSPlayerLUOQuickbarItemButton) == 4, "CNWSPlayerLUOQuickbarItemButton alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerLUOQuickbarItemButton)
 #endif

@@ -20,6 +20,9 @@ struct CTlkTableTokenCustom
 #endif
 };
 
+static_assert(sizeof(CTlkTableTokenCustom) == 24, "CTlkTableTokenCustom sizeof mismatch");
+static_assert(alignof(CTlkTableTokenCustom) == 8, "CTlkTableTokenCustom alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CTlkTableTokenCustom)
 #endif

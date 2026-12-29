@@ -43,6 +43,9 @@ struct NWSVMachineUtils
 #endif
 };
 
+static_assert(sizeof(NWSVMachineUtils) == 1, "NWSVMachineUtils sizeof mismatch");
+static_assert(alignof(NWSVMachineUtils) == 1, "NWSVMachineUtils alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSVMachineUtils)
 #endif

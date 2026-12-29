@@ -49,6 +49,9 @@ struct CLastUpdatePartyObject
 #endif
 };
 
+static_assert(sizeof(CLastUpdatePartyObject) == 120, "CLastUpdatePartyObject sizeof mismatch");
+static_assert(alignof(CLastUpdatePartyObject) == 4, "CLastUpdatePartyObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CLastUpdatePartyObject)
 #endif

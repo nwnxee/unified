@@ -36,6 +36,9 @@ struct CScriptTalent
 #endif
 };
 
+static_assert(sizeof(CScriptTalent) == 24, "CScriptTalent sizeof mismatch");
+static_assert(alignof(CScriptTalent) == 4, "CScriptTalent alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptTalent)
 #endif

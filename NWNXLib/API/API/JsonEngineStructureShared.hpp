@@ -21,6 +21,9 @@ struct JsonEngineStructureShared
 #endif
 };
 
+static_assert(sizeof(JsonEngineStructureShared) == 40, "JsonEngineStructureShared sizeof mismatch");
+static_assert(alignof(JsonEngineStructureShared) == 8, "JsonEngineStructureShared alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(JsonEngineStructureShared)
 #endif

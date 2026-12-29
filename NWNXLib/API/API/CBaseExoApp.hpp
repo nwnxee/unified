@@ -52,6 +52,9 @@ struct CBaseExoApp
 #endif
 };
 
+static_assert(sizeof(CBaseExoApp) == 8, "CBaseExoApp sizeof mismatch");
+static_assert(alignof(CBaseExoApp) == 8, "CBaseExoApp alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CBaseExoApp)
 #endif

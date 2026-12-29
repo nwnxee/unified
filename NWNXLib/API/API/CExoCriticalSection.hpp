@@ -22,6 +22,9 @@ struct CExoCriticalSection
 #endif
 };
 
+static_assert(sizeof(CExoCriticalSection) == 8, "CExoCriticalSection sizeof mismatch");
+static_assert(alignof(CExoCriticalSection) == 8, "CExoCriticalSection alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoCriticalSection)
 #endif

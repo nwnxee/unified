@@ -46,6 +46,9 @@ struct CNWSPersonalReputation
 #endif
 };
 
+static_assert(sizeof(CNWSPersonalReputation) == 24, "CNWSPersonalReputation sizeof mismatch");
+static_assert(alignof(CNWSPersonalReputation) == 4, "CNWSPersonalReputation alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPersonalReputation)
 #endif

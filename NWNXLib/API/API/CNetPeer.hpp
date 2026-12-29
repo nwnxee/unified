@@ -29,6 +29,9 @@ struct CNetPeer
 #endif
 };
 
+static_assert(sizeof(CNetPeer) == 16, "CNetPeer sizeof mismatch");
+static_assert(alignof(CNetPeer) == 4, "CNetPeer alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetPeer)
 #endif

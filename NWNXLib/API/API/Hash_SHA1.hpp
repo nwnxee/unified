@@ -155,6 +155,9 @@ struct SHA1
 #endif
 };
 
+static_assert(sizeof(SHA1) == 62, "Hash::SHA1 sizeof mismatch");
+static_assert(alignof(SHA1) == 1, "Hash::SHA1 alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Hash_SHA1)
 #endif

@@ -24,6 +24,9 @@ struct CNWSDialogSpeaker
 #endif
 };
 
+static_assert(sizeof(CNWSDialogSpeaker) == 24, "CNWSDialogSpeaker sizeof mismatch");
+static_assert(alignof(CNWSDialogSpeaker) == 8, "CNWSDialogSpeaker alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSDialogSpeaker)
 #endif

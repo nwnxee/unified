@@ -88,6 +88,9 @@ struct CNWSTrigger : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSTrigger) == 1072, "CNWSTrigger sizeof mismatch");
+static_assert(alignof(CNWSTrigger) == 8, "CNWSTrigger alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSTrigger)
 #endif

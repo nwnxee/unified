@@ -22,6 +22,9 @@ struct NWPlayerListItem_st
 #endif
 };
 
+static_assert(sizeof(NWPlayerListItem_st) == 56, "NWPlayerListItem_st sizeof mismatch");
+static_assert(alignof(NWPlayerListItem_st) == 8, "NWPlayerListItem_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWPlayerListItem_st)
 #endif

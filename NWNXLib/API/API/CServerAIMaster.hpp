@@ -109,6 +109,9 @@ struct CServerAIMaster
 #endif
 };
 
+static_assert(sizeof(CServerAIMaster) == 224, "CServerAIMaster sizeof mismatch");
+static_assert(alignof(CServerAIMaster) == 8, "CServerAIMaster alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerAIMaster)
 #endif

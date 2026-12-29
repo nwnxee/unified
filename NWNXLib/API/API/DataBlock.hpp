@@ -62,6 +62,9 @@ struct DataBlock : DataView
 #endif
 };
 
+static_assert(sizeof(DataBlock) == 32, "DataBlock sizeof mismatch");
+static_assert(alignof(DataBlock) == 8, "DataBlock alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(DataBlock)
 #endif

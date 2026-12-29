@@ -33,6 +33,9 @@ struct CNWSForcedAction
 #endif
 };
 
+static_assert(sizeof(CNWSForcedAction) == 28, "CNWSForcedAction sizeof mismatch");
+static_assert(alignof(CNWSForcedAction) == 4, "CNWSForcedAction alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSForcedAction)
 #endif

@@ -36,6 +36,9 @@ struct Database : sqlite::database, InstanceLookup::List<Database>
         PageInfo() : m_pageSize(0), m_pageCount(0), m_freelistCount(0), m_maxPageCount(0), m_storageBytes(0) {}
     };
 
+    static_assert(sizeof(PageInfo) == 40, "NWSQLite::Database::PageInfo sizeof mismatch");
+    static_assert(alignof(PageInfo) == 8, "NWSQLite::Database::PageInfo alignof mismatch");
+
     using TableAccessAuthorizer = std::function<bool(const std::string& table, bool write_or_read)>;
 
     const std::string m_label;
@@ -77,6 +80,9 @@ struct Database : sqlite::database, InstanceLookup::List<Database>
     NWN_CLASS_EXTENSION_NWSQLite_Database
 #endif
 };
+
+static_assert(sizeof(Database) == 144, "NWSQLite::Database sizeof mismatch");
+static_assert(alignof(Database) == 8, "NWSQLite::Database alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSQLite_Database)

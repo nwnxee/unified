@@ -27,6 +27,9 @@ struct CNWTileSurfaceMeshHashTableEntry
 #endif
 };
 
+static_assert(sizeof(CNWTileSurfaceMeshHashTableEntry) == 16, "CNWTileSurfaceMeshHashTableEntry sizeof mismatch");
+static_assert(alignof(CNWTileSurfaceMeshHashTableEntry) == 4, "CNWTileSurfaceMeshHashTableEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMeshHashTableEntry)
 #endif

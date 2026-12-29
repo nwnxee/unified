@@ -34,6 +34,9 @@ struct SqlQueryEngineStructureShared
 #endif
 };
 
+static_assert(sizeof(SqlQueryEngineStructureShared) == 80, "SqlQueryEngineStructureShared sizeof mismatch");
+static_assert(alignof(SqlQueryEngineStructureShared) == 8, "SqlQueryEngineStructureShared alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(SqlQueryEngineStructureShared)
 #endif

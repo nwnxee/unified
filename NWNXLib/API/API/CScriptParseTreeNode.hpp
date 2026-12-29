@@ -85,6 +85,9 @@ struct CScriptParseTreeNode
 #endif
 };
 
+static_assert(sizeof(CScriptParseTreeNode) == 104, "CScriptParseTreeNode sizeof mismatch");
+static_assert(alignof(CScriptParseTreeNode) == 8, "CScriptParseTreeNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptParseTreeNode)
 #endif

@@ -139,6 +139,9 @@ struct CNWTileSurfaceMesh : CResHelper<CResWOK, 2016>
 #endif
 };
 
+static_assert(sizeof(CNWTileSurfaceMesh) == 496, "CNWTileSurfaceMesh sizeof mismatch");
+static_assert(alignof(CNWTileSurfaceMesh) == 8, "CNWTileSurfaceMesh alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMesh)
 #endif

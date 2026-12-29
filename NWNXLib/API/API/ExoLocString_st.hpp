@@ -20,6 +20,9 @@ struct ExoLocString_st
 #endif
 };
 
+static_assert(sizeof(ExoLocString_st) == 24, "ExoLocString_st sizeof mismatch");
+static_assert(alignof(ExoLocString_st) == 8, "ExoLocString_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(ExoLocString_st)
 #endif

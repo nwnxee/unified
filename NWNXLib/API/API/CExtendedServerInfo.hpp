@@ -67,6 +67,9 @@ struct CExtendedServerInfo
 #endif
 };
 
+static_assert(sizeof(CExtendedServerInfo) == 136, "CExtendedServerInfo sizeof mismatch");
+static_assert(alignof(CExtendedServerInfo) == 8, "CExtendedServerInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExtendedServerInfo)
 #endif

@@ -46,6 +46,9 @@ struct CompressedBufferHandler
 #endif
 };
 
+static_assert(sizeof(CompressedBufferHandler) == 104, "NWCompressedBuffer::CompressedBufferHandler sizeof mismatch");
+static_assert(alignof(CompressedBufferHandler) == 8, "NWCompressedBuffer::CompressedBufferHandler alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWCompressedBuffer_CompressedBufferHandler)
 #endif

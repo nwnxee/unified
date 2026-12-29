@@ -66,6 +66,9 @@ struct CNWSFaction
 #endif
 };
 
+static_assert(sizeof(CNWSFaction) == 56, "CNWSFaction sizeof mismatch");
+static_assert(alignof(CNWSFaction) == 8, "CNWSFaction alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSFaction)
 #endif

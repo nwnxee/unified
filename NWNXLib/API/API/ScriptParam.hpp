@@ -18,6 +18,9 @@ struct ScriptParam
 #endif
 };
 
+static_assert(sizeof(ScriptParam) == 32, "ScriptParam sizeof mismatch");
+static_assert(alignof(ScriptParam) == 8, "ScriptParam alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(ScriptParam)
 #endif

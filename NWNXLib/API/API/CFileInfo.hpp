@@ -25,6 +25,9 @@ struct CFileInfo
 #endif
 };
 
+static_assert(sizeof(CFileInfo) == 32, "CFileInfo sizeof mismatch");
+static_assert(alignof(CFileInfo) == 8, "CFileInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CFileInfo)
 #endif

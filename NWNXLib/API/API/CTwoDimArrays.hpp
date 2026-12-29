@@ -540,6 +540,9 @@ struct CTwoDimArrays
 #endif
 };
 
+static_assert(sizeof(CTwoDimArrays) == 1064, "CTwoDimArrays sizeof mismatch");
+static_assert(alignof(CTwoDimArrays) == 8, "CTwoDimArrays alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CTwoDimArrays)
 #endif

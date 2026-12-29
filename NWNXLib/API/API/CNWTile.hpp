@@ -64,6 +64,9 @@ struct CNWTile : CCallbackHandlerBase
 #endif
 };
 
+static_assert(sizeof(CNWTile) == 48, "CNWTile sizeof mismatch");
+static_assert(alignof(CNWTile) == 8, "CNWTile alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTile)
 #endif

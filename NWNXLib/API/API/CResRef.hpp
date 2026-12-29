@@ -97,6 +97,9 @@ struct CResRef
 #endif
 };
 
+static_assert(sizeof(CResRef) == 17, "CResRef sizeof mismatch");
+static_assert(alignof(CResRef) == 1, "CResRef alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResRef)
 #endif

@@ -31,6 +31,9 @@ struct Event
 #endif
 };
 
+static_assert(sizeof(Event) == 96, "Nui::JSON::Event sizeof mismatch");
+static_assert(alignof(Event) == 8, "Nui::JSON::Event alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Nui_JSON_Event)
 #endif

@@ -24,6 +24,9 @@ struct CSpell_Add
 #endif
 };
 
+static_assert(sizeof(CSpell_Add) == 16, "CSpell_Add sizeof mismatch");
+static_assert(alignof(CSpell_Add) == 4, "CSpell_Add alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CSpell_Add)
 #endif

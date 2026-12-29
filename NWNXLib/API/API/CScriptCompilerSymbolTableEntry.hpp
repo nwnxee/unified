@@ -30,6 +30,9 @@ struct CScriptCompilerSymbolTableEntry
 #endif
 };
 
+static_assert(sizeof(CScriptCompilerSymbolTableEntry) == 20, "CScriptCompilerSymbolTableEntry sizeof mismatch");
+static_assert(alignof(CScriptCompilerSymbolTableEntry) == 4, "CScriptCompilerSymbolTableEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerSymbolTableEntry)
 #endif

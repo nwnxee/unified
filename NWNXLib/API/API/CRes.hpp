@@ -53,6 +53,9 @@ struct CRes
 #endif
 };
 
+static_assert(sizeof(CRes) == 96, "CRes sizeof mismatch");
+static_assert(alignof(CRes) == 8, "CRes alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CRes)
 #endif

@@ -27,6 +27,9 @@ struct CNWSExpressionNode
 #endif
 };
 
+static_assert(sizeof(CNWSExpressionNode) == 48, "CNWSExpressionNode sizeof mismatch");
+static_assert(alignof(CNWSExpressionNode) == 8, "CNWSExpressionNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSExpressionNode)
 #endif

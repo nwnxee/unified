@@ -25,6 +25,9 @@ struct CExoIniInternal
 #endif
 };
 
+static_assert(sizeof(CExoIniInternal) == 8, "CExoIniInternal sizeof mismatch");
+static_assert(alignof(CExoIniInternal) == 8, "CExoIniInternal alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoIniInternal)
 #endif

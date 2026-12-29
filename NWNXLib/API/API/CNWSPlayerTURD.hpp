@@ -59,6 +59,9 @@ struct CNWSPlayerTURD : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerTURD) == 872, "CNWSPlayerTURD sizeof mismatch");
+static_assert(alignof(CNWSPlayerTURD) == 8, "CNWSPlayerTURD alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerTURD)
 #endif

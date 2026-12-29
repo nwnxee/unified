@@ -38,6 +38,9 @@ struct CNWTileSetManager
 #endif
 };
 
+static_assert(sizeof(CNWTileSetManager) == 1856, "CNWTileSetManager sizeof mismatch");
+static_assert(alignof(CNWTileSetManager) == 8, "CNWTileSetManager alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSetManager)
 #endif

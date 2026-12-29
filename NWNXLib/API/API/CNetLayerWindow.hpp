@@ -108,6 +108,9 @@ struct CNetLayerWindow
 #endif
 };
 
+static_assert(sizeof(CNetLayerWindow) == 2400, "CNetLayerWindow sizeof mismatch");
+static_assert(alignof(CNetLayerWindow) == 8, "CNetLayerWindow alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetLayerWindow)
 #endif

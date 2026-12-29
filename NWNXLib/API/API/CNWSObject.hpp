@@ -332,6 +332,9 @@ struct CNWSObject : CGameObject
 #endif
 };
 
+static_assert(sizeof(CNWSObject) == 768, "CNWSObject sizeof mismatch");
+static_assert(alignof(CNWSObject) == 8, "CNWSObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSObject)
 #endif

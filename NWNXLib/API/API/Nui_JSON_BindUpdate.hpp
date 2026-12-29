@@ -29,6 +29,9 @@ struct BindUpdate
 #endif
 };
 
+static_assert(sizeof(BindUpdate) == 64, "Nui::JSON::BindUpdate sizeof mismatch");
+static_assert(alignof(BindUpdate) == 8, "Nui::JSON::BindUpdate alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Nui_JSON_BindUpdate)
 #endif

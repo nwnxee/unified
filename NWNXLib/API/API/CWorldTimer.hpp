@@ -101,6 +101,9 @@ struct CWorldTimer
 #endif
 };
 
+static_assert(sizeof(CWorldTimer) == 56, "CWorldTimer sizeof mismatch");
+static_assert(alignof(CWorldTimer) == 8, "CWorldTimer alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CWorldTimer)
 #endif

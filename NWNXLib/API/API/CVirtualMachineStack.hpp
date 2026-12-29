@@ -68,6 +68,9 @@ struct CVirtualMachineStack
 #endif
 };
 
+static_assert(sizeof(CVirtualMachineStack) == 32, "CVirtualMachineStack sizeof mismatch");
+static_assert(alignof(CVirtualMachineStack) == 8, "CVirtualMachineStack alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CVirtualMachineStack)
 #endif

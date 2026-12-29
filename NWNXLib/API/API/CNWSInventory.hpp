@@ -31,6 +31,9 @@ struct CNWSInventory
 #endif
 };
 
+static_assert(sizeof(CNWSInventory) == 80, "CNWSInventory sizeof mismatch");
+static_assert(alignof(CNWSInventory) == 8, "CNWSInventory alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSInventory)
 #endif

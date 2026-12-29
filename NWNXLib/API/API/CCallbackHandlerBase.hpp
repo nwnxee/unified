@@ -13,6 +13,9 @@ struct CCallbackHandlerBase
 #endif
 };
 
+static_assert(sizeof(CCallbackHandlerBase) == 1, "CCallbackHandlerBase sizeof mismatch");
+static_assert(alignof(CCallbackHandlerBase) == 1, "CCallbackHandlerBase alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CCallbackHandlerBase)
 #endif

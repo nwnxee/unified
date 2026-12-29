@@ -38,6 +38,9 @@ struct CNWSCombatRoundAction
 #endif
 };
 
+static_assert(sizeof(CNWSCombatRoundAction) == 40, "CNWSCombatRoundAction sizeof mismatch");
+static_assert(alignof(CNWSCombatRoundAction) == 4, "CNWSCombatRoundAction alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCombatRoundAction)
 #endif

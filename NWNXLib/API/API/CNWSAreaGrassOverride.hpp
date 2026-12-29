@@ -22,6 +22,9 @@ struct CNWSAreaGrassOverride
 #endif
 };
 
+static_assert(sizeof(CNWSAreaGrassOverride) == 48, "CNWSAreaGrassOverride sizeof mismatch");
+static_assert(alignof(CNWSAreaGrassOverride) == 8, "CNWSAreaGrassOverride alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSAreaGrassOverride)
 #endif

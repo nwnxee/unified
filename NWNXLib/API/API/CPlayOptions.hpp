@@ -47,6 +47,9 @@ struct CPlayOptions
 #endif
 };
 
+static_assert(sizeof(CPlayOptions) == 116, "CPlayOptions sizeof mismatch");
+static_assert(alignof(CPlayOptions) == 4, "CPlayOptions alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CPlayOptions)
 #endif

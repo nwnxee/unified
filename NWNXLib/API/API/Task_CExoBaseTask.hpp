@@ -41,6 +41,9 @@ struct CExoBaseTask
 #endif
 };
 
+static_assert(sizeof(CExoBaseTask) == 40, "Task::CExoBaseTask sizeof mismatch");
+static_assert(alignof(CExoBaseTask) == 8, "Task::CExoBaseTask alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Task_CExoBaseTask)
 #endif

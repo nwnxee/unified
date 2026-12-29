@@ -22,6 +22,9 @@ struct CNWClass
         BOOL bClassSkill;
     };
 
+    static_assert(sizeof(CNWClass_Skill) == 8, "CNWClass::CNWClass_Skill sizeof mismatch");
+    static_assert(alignof(CNWClass_Skill) == 4, "CNWClass::CNWClass_Skill alignof mismatch");
+
     uint32_t m_nName;
     uint32_t m_nShort;
     uint32_t m_nNameLower;
@@ -157,6 +160,9 @@ struct CNWClass
     NWN_CLASS_EXTENSION_CNWClass
 #endif
 };
+
+static_assert(sizeof(CNWClass) == 1328, "CNWClass sizeof mismatch");
+static_assert(alignof(CNWClass) == 8, "CNWClass alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWClass)

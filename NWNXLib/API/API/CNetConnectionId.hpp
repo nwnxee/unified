@@ -25,6 +25,9 @@ struct CNetConnectionId : DistinctSimpleType<uint32_t>
 #endif
 };
 
+static_assert(sizeof(CNetConnectionId) == 4, "CNetConnectionId sizeof mismatch");
+static_assert(alignof(CNetConnectionId) == 4, "CNetConnectionId alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetConnectionId)
 #endif

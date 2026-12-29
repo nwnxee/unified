@@ -49,6 +49,9 @@ struct SJournalEntry
 #endif
 };
 
+static_assert(sizeof(SJournalEntry) == 80, "SJournalEntry sizeof mismatch");
+static_assert(alignof(SJournalEntry) == 8, "SJournalEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(SJournalEntry)
 #endif

@@ -28,6 +28,9 @@ struct Quaternion
 #endif
 };
 
+static_assert(sizeof(Quaternion) == 16, "Quaternion sizeof mismatch");
+static_assert(alignof(Quaternion) == 4, "Quaternion alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Quaternion)
 #endif

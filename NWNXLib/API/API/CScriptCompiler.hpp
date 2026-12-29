@@ -310,6 +310,9 @@ struct CScriptCompiler
 #endif
 };
 
+static_assert(sizeof(CScriptCompiler) == 95216, "CScriptCompiler sizeof mismatch");
+static_assert(alignof(CScriptCompiler) == 8, "CScriptCompiler alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompiler)
 #endif

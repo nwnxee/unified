@@ -33,6 +33,9 @@ struct DataView
         }
     };
 
+    static_assert(sizeof(Shared) == 32, "DataView::Shared sizeof mismatch");
+    static_assert(alignof(Shared) == 8, "DataView::Shared alignof mismatch");
+
     using SharedRef = std::shared_ptr<Shared>;
 
     SharedRef m_shared;
@@ -69,6 +72,9 @@ struct DataView
     NWN_CLASS_EXTENSION_DataView
 #endif
 };
+
+static_assert(sizeof(DataView) == 32, "DataView sizeof mismatch");
+static_assert(alignof(DataView) == 8, "DataView alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(DataView)

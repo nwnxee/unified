@@ -43,6 +43,9 @@ struct CNWCCMessageData
 #endif
 };
 
+static_assert(sizeof(CNWCCMessageData) == 72, "CNWCCMessageData sizeof mismatch");
+static_assert(alignof(CNWCCMessageData) == 8, "CNWCCMessageData alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWCCMessageData)
 #endif

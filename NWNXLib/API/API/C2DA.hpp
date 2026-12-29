@@ -68,6 +68,9 @@ struct C2DA : CResHelper<CRes2DA, 2017>
 #endif
 };
 
+static_assert(sizeof(C2DA) == 96, "C2DA sizeof mismatch");
+static_assert(alignof(C2DA) == 8, "C2DA alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(C2DA)
 #endif

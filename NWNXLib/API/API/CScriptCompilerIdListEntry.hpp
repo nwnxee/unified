@@ -51,6 +51,9 @@ struct CScriptCompilerIdListEntry
 #endif
 };
 
+static_assert(sizeof(CScriptCompilerIdListEntry) == 192, "CScriptCompilerIdListEntry sizeof mismatch");
+static_assert(alignof(CScriptCompilerIdListEntry) == 8, "CScriptCompilerIdListEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerIdListEntry)
 #endif

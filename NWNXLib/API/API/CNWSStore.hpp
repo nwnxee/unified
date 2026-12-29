@@ -85,6 +85,9 @@ struct CNWSStore : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSStore) == 944, "CNWSStore sizeof mismatch");
+static_assert(alignof(CNWSStore) == 8, "CNWSStore alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSStore)
 #endif

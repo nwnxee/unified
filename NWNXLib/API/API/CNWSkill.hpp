@@ -35,6 +35,9 @@ struct CNWSkill
 #endif
 };
 
+static_assert(sizeof(CNWSkill) == 56, "CNWSkill sizeof mismatch");
+static_assert(alignof(CNWSkill) == 8, "CNWSkill alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSkill)
 #endif

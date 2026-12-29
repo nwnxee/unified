@@ -33,6 +33,9 @@ struct CNWSQuickbarButton
 #endif
 };
 
+static_assert(sizeof(CNWSQuickbarButton) == 96, "CNWSQuickbarButton sizeof mismatch");
+static_assert(alignof(CNWSQuickbarButton) == 8, "CNWSQuickbarButton alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSQuickbarButton)
 #endif

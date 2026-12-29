@@ -24,6 +24,9 @@ struct EncapsulatedKeyListEntryE1_st
 #endif
 };
 
+static_assert(sizeof(EncapsulatedKeyListEntryE1_st) == 44, "EncapsulatedKeyListEntryE1_st sizeof mismatch");
+static_assert(alignof(EncapsulatedKeyListEntryE1_st) == 4, "EncapsulatedKeyListEntryE1_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(EncapsulatedKeyListEntryE1_st)
 #endif

@@ -59,6 +59,9 @@ struct CNWSPlayer
             explicit WindowState(Nui::JSON::WindowToken token, Nui::JSON::WindowIdentifier id, const CExoString& eventScript) : m_token(token), m_id(id), m_eventScript(eventScript) {}
         };
 
+        static_assert(sizeof(WindowState) == 208, "CNWSPlayer::NuiState::WindowState sizeof mismatch");
+        static_assert(alignof(WindowState) == 8, "CNWSPlayer::NuiState::WindowState alignof mismatch");
+
         using WindowTokenList = std::vector<Nui::JSON::WindowToken>;
         using WindowTokenMap = std::unordered_map<Nui::JSON::WindowToken, WindowState>;
 
@@ -67,6 +70,9 @@ struct CNWSPlayer
         WindowTokenMap m_windows;
         std::map<Nui::JSON::WindowIdentifier, WindowState*> m_by_id;
     };
+
+    static_assert(sizeof(NuiState) == 136, "CNWSPlayer::NuiState sizeof mismatch");
+    static_assert(alignof(NuiState) == 8, "CNWSPlayer::NuiState alignof mismatch");
 
     CExoArrayList<CLastUpdateObject*> m_lstActiveObjectsLastUpdate;
     CExoArrayList<CLastUpdatePartyObject*> m_lstActivePartyObjectsLastUpdate;
@@ -159,6 +165,9 @@ struct CNWSPlayer
     NWN_CLASS_EXTENSION_CNWSPlayer
 #endif
 };
+
+static_assert(sizeof(CNWSPlayer) == 480, "CNWSPlayer sizeof mismatch");
+static_assert(alignof(CNWSPlayer) == 8, "CNWSPlayer alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayer)

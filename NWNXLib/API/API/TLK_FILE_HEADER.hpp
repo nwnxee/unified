@@ -21,6 +21,9 @@ struct TLK_FILE_HEADER
 #endif
 };
 
+static_assert(sizeof(TLK_FILE_HEADER) == 20, "TLK_FILE_HEADER sizeof mismatch");
+static_assert(alignof(TLK_FILE_HEADER) == 4, "TLK_FILE_HEADER alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(TLK_FILE_HEADER)
 #endif

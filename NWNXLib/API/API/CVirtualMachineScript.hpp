@@ -28,10 +28,16 @@ struct CVirtualMachineScript
             int32_t nInstPtrLevel;
         };
 
+        static_assert(sizeof(Target) == 16, "CVirtualMachineScript::JmpData::Target sizeof mismatch");
+        static_assert(alignof(Target) == 4, "CVirtualMachineScript::JmpData::Target alignof mismatch");
+
         bool bFromLongJmp;
         int32_t nRetVal;
         Target cTarget;
     };
+
+    static_assert(sizeof(JmpData) == 24, "CVirtualMachineScript::JmpData sizeof mismatch");
+    static_assert(alignof(JmpData) == 4, "CVirtualMachineScript::JmpData alignof mismatch");
 
     using JmpLabel = std::string;
     using JmpDataMap = std::unordered_map<JmpLabel, JmpData>;
@@ -68,6 +74,9 @@ struct CVirtualMachineScript
     NWN_CLASS_EXTENSION_CVirtualMachineScript
 #endif
 };
+
+static_assert(sizeof(CVirtualMachineScript) == 152, "CVirtualMachineScript sizeof mismatch");
+static_assert(alignof(CVirtualMachineScript) == 8, "CVirtualMachineScript alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CVirtualMachineScript)

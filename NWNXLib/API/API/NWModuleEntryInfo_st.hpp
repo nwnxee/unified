@@ -22,6 +22,9 @@ struct NWModuleEntryInfo_st
 #endif
 };
 
+static_assert(sizeof(NWModuleEntryInfo_st) == 40, "NWModuleEntryInfo_st sizeof mismatch");
+static_assert(alignof(NWModuleEntryInfo_st) == 4, "NWModuleEntryInfo_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWModuleEntryInfo_st)
 #endif

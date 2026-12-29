@@ -60,6 +60,9 @@ struct CNWSTile : CNWTile
 #endif
 };
 
+static_assert(sizeof(CNWSTile) == 104, "CNWSTile sizeof mismatch");
+static_assert(alignof(CNWSTile) == 8, "CNWSTile alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSTile)
 #endif

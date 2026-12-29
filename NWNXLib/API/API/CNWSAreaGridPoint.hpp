@@ -18,6 +18,9 @@ struct CNWSAreaGridPoint
 #endif
 };
 
+static_assert(sizeof(CNWSAreaGridPoint) == 8, "CNWSAreaGridPoint sizeof mismatch");
+static_assert(alignof(CNWSAreaGridPoint) == 4, "CNWSAreaGridPoint alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSAreaGridPoint)
 #endif

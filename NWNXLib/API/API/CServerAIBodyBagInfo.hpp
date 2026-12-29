@@ -26,6 +26,9 @@ struct CServerAIBodyBagInfo
 #endif
 };
 
+static_assert(sizeof(CServerAIBodyBagInfo) == 16, "CServerAIBodyBagInfo sizeof mismatch");
+static_assert(alignof(CServerAIBodyBagInfo) == 4, "CServerAIBodyBagInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerAIBodyBagInfo)
 #endif

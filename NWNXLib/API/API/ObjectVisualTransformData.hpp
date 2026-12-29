@@ -37,6 +37,9 @@ struct ObjectVisualTransformData
 #endif
 };
 
+static_assert(sizeof(ObjectVisualTransformData) == 48, "ObjectVisualTransformData sizeof mismatch");
+static_assert(alignof(ObjectVisualTransformData) == 8, "ObjectVisualTransformData alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(ObjectVisualTransformData)
 #endif

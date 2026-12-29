@@ -26,6 +26,9 @@ struct CKeyTableInfo
 #endif
 };
 
+static_assert(sizeof(CKeyTableInfo) == 96, "CKeyTableInfo sizeof mismatch");
+static_assert(alignof(CKeyTableInfo) == 8, "CKeyTableInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CKeyTableInfo)
 #endif

@@ -25,6 +25,9 @@ struct CNetLayerPlayerCDKeyInfo
 #endif
 };
 
+static_assert(sizeof(CNetLayerPlayerCDKeyInfo) == 40, "CNetLayerPlayerCDKeyInfo sizeof mismatch");
+static_assert(alignof(CNetLayerPlayerCDKeyInfo) == 8, "CNetLayerPlayerCDKeyInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetLayerPlayerCDKeyInfo)
 #endif

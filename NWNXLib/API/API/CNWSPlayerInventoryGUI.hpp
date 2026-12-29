@@ -34,6 +34,9 @@ struct CNWSPlayerInventoryGUI
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerInventoryGUI) == 32, "CNWSPlayerInventoryGUI sizeof mismatch");
+static_assert(alignof(CNWSPlayerInventoryGUI) == 8, "CNWSPlayerInventoryGUI alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerInventoryGUI)
 #endif

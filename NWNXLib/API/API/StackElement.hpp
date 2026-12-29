@@ -155,6 +155,9 @@ struct StackElement
 #endif
 };
 
+static_assert(sizeof(StackElement) == 24, "StackElement sizeof mismatch");
+static_assert(alignof(StackElement) == 8, "StackElement alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(StackElement)
 #endif

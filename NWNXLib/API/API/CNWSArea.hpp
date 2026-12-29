@@ -227,6 +227,9 @@ struct CNWSArea : CNWArea, CResHelper<CResARE, 2012>, CGameObject
 #endif
 };
 
+static_assert(sizeof(CNWSArea) == 960, "CNWSArea sizeof mismatch");
+static_assert(alignof(CNWSArea) == 8, "CNWSArea alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSArea)
 #endif

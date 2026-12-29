@@ -25,6 +25,9 @@ struct CNWSAreaSetTileTileData
 #endif
 };
 
+static_assert(sizeof(CNWSAreaSetTileTileData) == 24, "CNWSAreaSetTileTileData sizeof mismatch");
+static_assert(alignof(CNWSAreaSetTileTileData) == 4, "CNWSAreaSetTileTileData alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSAreaSetTileTileData)
 #endif

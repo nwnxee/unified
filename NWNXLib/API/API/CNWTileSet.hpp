@@ -48,6 +48,9 @@ struct CNWTileSet : CResHelper<CResSET, 2013>
 #endif
 };
 
+static_assert(sizeof(CNWTileSet) == 152, "CNWTileSet sizeof mismatch");
+static_assert(alignof(CNWTileSet) == 8, "CNWTileSet alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSet)
 #endif

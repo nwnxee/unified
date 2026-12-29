@@ -50,6 +50,9 @@ struct CExoFile
 #endif
 };
 
+static_assert(sizeof(CExoFile) == 16, "CExoFile sizeof mismatch");
+static_assert(alignof(CExoFile) == 8, "CExoFile alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoFile)
 #endif

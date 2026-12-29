@@ -27,6 +27,9 @@ struct CWorldJournalEntry
 #endif
 };
 
+static_assert(sizeof(CWorldJournalEntry) == 56, "CWorldJournalEntry sizeof mismatch");
+static_assert(alignof(CWorldJournalEntry) == 8, "CWorldJournalEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CWorldJournalEntry)
 #endif

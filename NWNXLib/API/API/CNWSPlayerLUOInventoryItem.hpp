@@ -23,6 +23,9 @@ struct CNWSPlayerLUOInventoryItem
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerLUOInventoryItem) == 16, "CNWSPlayerLUOInventoryItem sizeof mismatch");
+static_assert(alignof(CNWSPlayerLUOInventoryItem) == 4, "CNWSPlayerLUOInventoryItem alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerLUOInventoryItem)
 #endif

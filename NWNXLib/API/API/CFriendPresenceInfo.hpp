@@ -29,6 +29,9 @@ struct CFriendPresenceInfo : CExtendedServerInfo
 #endif
 };
 
+static_assert(sizeof(CFriendPresenceInfo) == 184, "CFriendPresenceInfo sizeof mismatch");
+static_assert(alignof(CFriendPresenceInfo) == 8, "CFriendPresenceInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CFriendPresenceInfo)
 #endif

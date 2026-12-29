@@ -39,6 +39,9 @@ struct CResSET : CRes
 #endif
 };
 
+static_assert(sizeof(CResSET) == 128, "CResSET sizeof mismatch");
+static_assert(alignof(CResSET) == 8, "CResSET alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResSET)
 #endif

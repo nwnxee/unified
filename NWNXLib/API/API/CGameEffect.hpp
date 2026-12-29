@@ -104,6 +104,9 @@ struct CGameEffect
 #endif
 };
 
+static_assert(sizeof(CGameEffect) == 272, "CGameEffect sizeof mismatch");
+static_assert(alignof(CGameEffect) == 8, "CGameEffect alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CGameEffect)
 #endif

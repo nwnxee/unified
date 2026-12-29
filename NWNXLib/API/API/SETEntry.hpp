@@ -18,6 +18,9 @@ struct SETEntry
 #endif
 };
 
+static_assert(sizeof(SETEntry) == 32, "SETEntry sizeof mismatch");
+static_assert(alignof(SETEntry) == 8, "SETEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(SETEntry)
 #endif

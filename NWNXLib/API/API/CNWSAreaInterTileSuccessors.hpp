@@ -22,6 +22,9 @@ struct CNWSAreaInterTileSuccessors
 #endif
 };
 
+static_assert(sizeof(CNWSAreaInterTileSuccessors) == 24, "CNWSAreaInterTileSuccessors sizeof mismatch");
+static_assert(alignof(CNWSAreaInterTileSuccessors) == 4, "CNWSAreaInterTileSuccessors alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSAreaInterTileSuccessors)
 #endif

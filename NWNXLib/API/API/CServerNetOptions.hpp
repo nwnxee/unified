@@ -25,6 +25,9 @@ struct CServerNetOptions
 #endif
 };
 
+static_assert(sizeof(CServerNetOptions) == 32, "CServerNetOptions sizeof mismatch");
+static_assert(alignof(CServerNetOptions) == 8, "CServerNetOptions alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerNetOptions)
 #endif

@@ -50,6 +50,9 @@ struct CItemRepository
 #endif
 };
 
+static_assert(sizeof(CItemRepository) == 24, "CItemRepository sizeof mismatch");
+static_assert(alignof(CItemRepository) == 8, "CItemRepository alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CItemRepository)
 #endif

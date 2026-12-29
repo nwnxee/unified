@@ -81,6 +81,9 @@ struct CNWSPlayerLastUpdateObject
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerLastUpdateObject) == 3576, "CNWSPlayerLastUpdateObject sizeof mismatch");
+static_assert(alignof(CNWSPlayerLastUpdateObject) == 8, "CNWSPlayerLastUpdateObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerLastUpdateObject)
 #endif

@@ -124,6 +124,9 @@ struct CExoResMan
 #endif
 };
 
+static_assert(sizeof(CExoResMan) == 128, "CExoResMan sizeof mismatch");
+static_assert(alignof(CExoResMan) == 8, "CExoResMan alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoResMan)
 #endif

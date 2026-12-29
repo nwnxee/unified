@@ -45,6 +45,9 @@ struct CScriptEvent
 #endif
 };
 
+static_assert(sizeof(CScriptEvent) == 72, "CScriptEvent sizeof mismatch");
+static_assert(alignof(CScriptEvent) == 8, "CScriptEvent alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptEvent)
 #endif

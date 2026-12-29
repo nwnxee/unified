@@ -48,6 +48,9 @@ struct CScriptLocation
 #endif
 };
 
+static_assert(sizeof(CScriptLocation) == 28, "CScriptLocation sizeof mismatch");
+static_assert(alignof(CScriptLocation) == 4, "CScriptLocation alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptLocation)
 #endif

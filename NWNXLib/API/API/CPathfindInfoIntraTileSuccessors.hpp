@@ -24,6 +24,9 @@ struct CPathfindInfoIntraTileSuccessors
 #endif
 };
 
+static_assert(sizeof(CPathfindInfoIntraTileSuccessors) == 24, "CPathfindInfoIntraTileSuccessors sizeof mismatch");
+static_assert(alignof(CPathfindInfoIntraTileSuccessors) == 4, "CPathfindInfoIntraTileSuccessors alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CPathfindInfoIntraTileSuccessors)
 #endif

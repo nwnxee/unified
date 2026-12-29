@@ -30,6 +30,9 @@ struct CServerAIList
 #endif
 };
 
+static_assert(sizeof(CServerAIList) == 24, "CServerAIList sizeof mismatch");
+static_assert(alignof(CServerAIList) == 8, "CServerAIList alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerAIList)
 #endif

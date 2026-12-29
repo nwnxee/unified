@@ -26,6 +26,9 @@ struct CGameObjectArrayNode
 #endif
 };
 
+static_assert(sizeof(CGameObjectArrayNode) == 24, "CGameObjectArrayNode sizeof mismatch");
+static_assert(alignof(CGameObjectArrayNode) == 8, "CGameObjectArrayNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CGameObjectArrayNode)
 #endif

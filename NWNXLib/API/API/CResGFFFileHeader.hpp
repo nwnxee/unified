@@ -30,6 +30,9 @@ struct CResGFFFileHeader
 #endif
 };
 
+static_assert(sizeof(CResGFFFileHeader) == 56, "CResGFFFileHeader sizeof mismatch");
+static_assert(alignof(CResGFFFileHeader) == 4, "CResGFFFileHeader alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResGFFFileHeader)
 #endif

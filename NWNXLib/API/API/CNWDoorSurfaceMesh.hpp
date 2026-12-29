@@ -40,6 +40,9 @@ struct CNWDoorSurfaceMesh : CResHelper<CResDWK, 2052>
 #endif
 };
 
+static_assert(sizeof(CNWDoorSurfaceMesh) == 208, "CNWDoorSurfaceMesh sizeof mismatch");
+static_assert(alignof(CNWDoorSurfaceMesh) == 8, "CNWDoorSurfaceMesh alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWDoorSurfaceMesh)
 #endif

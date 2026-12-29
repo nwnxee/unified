@@ -151,6 +151,9 @@ struct CResGFF : CRes
 #endif
 };
 
+static_assert(sizeof(CResGFF) == 280, "CResGFF sizeof mismatch");
+static_assert(alignof(CResGFF) == 8, "CResGFF alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResGFF)
 #endif

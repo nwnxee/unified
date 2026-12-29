@@ -44,6 +44,9 @@ struct CNetLayerSessionInfo
 #endif
 };
 
+static_assert(sizeof(CNetLayerSessionInfo) == 240, "CNetLayerSessionInfo sizeof mismatch");
+static_assert(alignof(CNetLayerSessionInfo) == 8, "CNetLayerSessionInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetLayerSessionInfo)
 #endif

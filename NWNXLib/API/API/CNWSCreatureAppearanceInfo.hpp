@@ -73,6 +73,9 @@ struct CNWSCreatureAppearanceInfo
 #endif
 };
 
+static_assert(sizeof(CNWSCreatureAppearanceInfo) == 176, "CNWSCreatureAppearanceInfo sizeof mismatch");
+static_assert(alignof(CNWSCreatureAppearanceInfo) == 8, "CNWSCreatureAppearanceInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCreatureAppearanceInfo)
 #endif

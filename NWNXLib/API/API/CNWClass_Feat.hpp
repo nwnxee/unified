@@ -24,6 +24,9 @@ struct CNWClass_Feat
 #endif
 };
 
+static_assert(sizeof(CNWClass_Feat) == 16, "CNWClass_Feat sizeof mismatch");
+static_assert(alignof(CNWClass_Feat) == 4, "CNWClass_Feat alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWClass_Feat)
 #endif

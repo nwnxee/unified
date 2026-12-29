@@ -56,6 +56,9 @@ struct LerpVector
 #endif
 };
 
+static_assert(sizeof(LerpVector) == 192, "LerpVector sizeof mismatch");
+static_assert(alignof(LerpVector) == 8, "LerpVector alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(LerpVector)
 #endif

@@ -21,6 +21,9 @@ struct CNWSInvitationDetails
 #endif
 };
 
+static_assert(sizeof(CNWSInvitationDetails) == 12, "CNWSInvitationDetails sizeof mismatch");
+static_assert(alignof(CNWSInvitationDetails) == 4, "CNWSInvitationDetails alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSInvitationDetails)
 #endif

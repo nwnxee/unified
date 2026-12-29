@@ -32,6 +32,9 @@ struct CERFKey
 #endif
 };
 
+static_assert(sizeof(CERFKey) == 24, "CERFKey sizeof mismatch");
+static_assert(alignof(CERFKey) == 4, "CERFKey alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CERFKey)
 #endif

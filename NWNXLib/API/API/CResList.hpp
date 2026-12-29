@@ -17,6 +17,9 @@ struct CResList : CResStruct
 #endif
 };
 
+static_assert(sizeof(CResList) == 20, "CResList sizeof mismatch");
+static_assert(alignof(CResList) == 4, "CResList alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResList)
 #endif

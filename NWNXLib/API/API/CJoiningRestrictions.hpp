@@ -47,6 +47,9 @@ struct CJoiningRestrictions
 #endif
 };
 
+static_assert(sizeof(CJoiningRestrictions) == 116, "CJoiningRestrictions sizeof mismatch");
+static_assert(alignof(CJoiningRestrictions) == 4, "CJoiningRestrictions alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CJoiningRestrictions)
 #endif

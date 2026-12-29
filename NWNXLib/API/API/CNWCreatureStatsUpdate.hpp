@@ -67,6 +67,9 @@ struct CNWCreatureStatsUpdate
 #endif
 };
 
+static_assert(sizeof(CNWCreatureStatsUpdate) == 128, "CNWCreatureStatsUpdate sizeof mismatch");
+static_assert(alignof(CNWCreatureStatsUpdate) == 8, "CNWCreatureStatsUpdate alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWCreatureStatsUpdate)
 #endif

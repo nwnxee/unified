@@ -23,6 +23,9 @@ struct BiffFileHeader_st
 #endif
 };
 
+static_assert(sizeof(BiffFileHeader_st) == 52, "BiffFileHeader_st sizeof mismatch");
+static_assert(alignof(BiffFileHeader_st) == 4, "BiffFileHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(BiffFileHeader_st)
 #endif

@@ -31,6 +31,9 @@ struct CServerAIEventNode
 #endif
 };
 
+static_assert(sizeof(CServerAIEventNode) == 32, "CServerAIEventNode sizeof mismatch");
+static_assert(alignof(CServerAIEventNode) == 8, "CServerAIEventNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerAIEventNode)
 #endif

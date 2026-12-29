@@ -21,6 +21,9 @@ struct CResetOption
 #endif
 };
 
+static_assert(sizeof(CResetOption) == 20, "CResetOption sizeof mismatch");
+static_assert(alignof(CResetOption) == 4, "CResetOption alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResetOption)
 #endif

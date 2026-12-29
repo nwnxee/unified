@@ -105,6 +105,9 @@ struct CNWSDoor : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSDoor) == 1312, "CNWSDoor sizeof mismatch");
+static_assert(alignof(CNWSDoor) == 8, "CNWSDoor alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSDoor)
 #endif

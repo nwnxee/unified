@@ -77,6 +77,9 @@ struct CExoNet
 #endif
 };
 
+static_assert(sizeof(CExoNet) == 16, "CExoNet sizeof mismatch");
+static_assert(alignof(CExoNet) == 8, "CExoNet alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoNet)
 #endif

@@ -165,6 +165,9 @@ struct CNetLayer
 #endif
 };
 
+static_assert(sizeof(CNetLayer) == 16, "CNetLayer sizeof mismatch");
+static_assert(alignof(CNetLayer) == 8, "CNetLayer alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetLayer)
 #endif

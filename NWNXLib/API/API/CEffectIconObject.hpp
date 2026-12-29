@@ -21,6 +21,9 @@ struct CEffectIconObject
 #endif
 };
 
+static_assert(sizeof(CEffectIconObject) == 12, "CEffectIconObject sizeof mismatch");
+static_assert(alignof(CEffectIconObject) == 4, "CEffectIconObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CEffectIconObject)
 #endif

@@ -72,6 +72,9 @@ struct CNWSCombatAttackData
 #endif
 };
 
+static_assert(sizeof(CNWSCombatAttackData) == 240, "CNWSCombatAttackData sizeof mismatch");
+static_assert(alignof(CNWSCombatAttackData) == 8, "CNWSCombatAttackData alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCombatAttackData)
 #endif

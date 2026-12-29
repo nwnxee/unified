@@ -43,6 +43,9 @@ struct CNWReentrantServerStats
 #endif
 };
 
+static_assert(sizeof(CNWReentrantServerStats) == 104, "CNWReentrantServerStats sizeof mismatch");
+static_assert(alignof(CNWReentrantServerStats) == 8, "CNWReentrantServerStats alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWReentrantServerStats)
 #endif

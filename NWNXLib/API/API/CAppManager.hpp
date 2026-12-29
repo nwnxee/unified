@@ -54,6 +54,9 @@ struct CAppManager
 #endif
 };
 
+static_assert(sizeof(CAppManager) == 56, "CAppManager sizeof mismatch");
+static_assert(alignof(CAppManager) == 8, "CAppManager alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CAppManager)
 #endif

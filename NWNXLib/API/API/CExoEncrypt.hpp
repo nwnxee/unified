@@ -25,6 +25,9 @@ struct CExoEncrypt
 #endif
 };
 
+static_assert(sizeof(CExoEncrypt) == 168, "CExoEncrypt sizeof mismatch");
+static_assert(alignof(CExoEncrypt) == 4, "CExoEncrypt alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoEncrypt)
 #endif

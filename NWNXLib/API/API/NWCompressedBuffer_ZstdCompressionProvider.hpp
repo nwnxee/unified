@@ -34,6 +34,9 @@ struct ZstdCompressionProvider : CompressionProvider
 #endif
 };
 
+static_assert(sizeof(ZstdCompressionProvider) == 24, "NWCompressedBuffer::ZstdCompressionProvider sizeof mismatch");
+static_assert(alignof(ZstdCompressionProvider) == 8, "NWCompressedBuffer::ZstdCompressionProvider alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWCompressedBuffer_ZstdCompressionProvider)
 #endif

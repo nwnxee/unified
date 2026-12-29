@@ -20,6 +20,9 @@ struct NWModuleCutScene_st
 #endif
 };
 
+static_assert(sizeof(NWModuleCutScene_st) == 24, "NWModuleCutScene_st sizeof mismatch");
+static_assert(alignof(NWModuleCutScene_st) == 4, "NWModuleCutScene_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWModuleCutScene_st)
 #endif

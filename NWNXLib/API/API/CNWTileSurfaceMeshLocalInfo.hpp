@@ -22,6 +22,9 @@ struct CNWTileSurfaceMeshLocalInfo
 #endif
 };
 
+static_assert(sizeof(CNWTileSurfaceMeshLocalInfo) == 108, "CNWTileSurfaceMeshLocalInfo sizeof mismatch");
+static_assert(alignof(CNWTileSurfaceMeshLocalInfo) == 4, "CNWTileSurfaceMeshLocalInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMeshLocalInfo)
 #endif

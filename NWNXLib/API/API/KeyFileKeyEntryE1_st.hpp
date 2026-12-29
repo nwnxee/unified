@@ -23,6 +23,9 @@ struct KeyFileKeyEntryE1_st
 #endif
 };
 
+static_assert(sizeof(KeyFileKeyEntryE1_st) == 44, "KeyFileKeyEntryE1_st sizeof mismatch");
+static_assert(alignof(KeyFileKeyEntryE1_st) == 4, "KeyFileKeyEntryE1_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(KeyFileKeyEntryE1_st)
 #endif

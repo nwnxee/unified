@@ -33,6 +33,9 @@ struct NWPlayerCharacterList_st
 #endif
 };
 
+static_assert(sizeof(NWPlayerCharacterList_st) == 88, "NWPlayerCharacterList_st sizeof mismatch");
+static_assert(alignof(NWPlayerCharacterList_st) == 8, "NWPlayerCharacterList_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWPlayerCharacterList_st)
 #endif

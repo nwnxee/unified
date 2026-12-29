@@ -19,6 +19,9 @@ struct CResGFFField
 #endif
 };
 
+static_assert(sizeof(CResGFFField) == 12, "CResGFFField sizeof mismatch");
+static_assert(alignof(CResGFFField) == 4, "CResGFFField alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResGFFField)
 #endif

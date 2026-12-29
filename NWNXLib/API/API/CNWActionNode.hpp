@@ -36,6 +36,9 @@ struct CNWActionNode
 #endif
 };
 
+static_assert(sizeof(CNWActionNode) == 28, "CNWActionNode sizeof mismatch");
+static_assert(alignof(CNWActionNode) == 4, "CNWActionNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWActionNode)
 #endif

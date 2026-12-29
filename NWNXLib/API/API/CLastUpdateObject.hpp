@@ -133,6 +133,9 @@ struct CLastUpdateObject
 #endif
 };
 
+static_assert(sizeof(CLastUpdateObject) == 688, "CLastUpdateObject sizeof mismatch");
+static_assert(alignof(CLastUpdateObject) == 8, "CLastUpdateObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CLastUpdateObject)
 #endif

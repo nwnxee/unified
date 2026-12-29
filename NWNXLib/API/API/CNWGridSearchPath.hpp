@@ -22,6 +22,9 @@ struct CNWGridSearchPath
 #endif
 };
 
+static_assert(sizeof(CNWGridSearchPath) == 24, "CNWGridSearchPath sizeof mismatch");
+static_assert(alignof(CNWGridSearchPath) == 4, "CNWGridSearchPath alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWGridSearchPath)
 #endif

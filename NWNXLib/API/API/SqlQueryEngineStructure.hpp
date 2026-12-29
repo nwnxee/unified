@@ -54,6 +54,9 @@ struct SqlQueryEngineStructure : SharedPtrEngineStructure<SqlQueryEngineStructur
 #endif
 };
 
+static_assert(sizeof(SqlQueryEngineStructure) == 24, "SqlQueryEngineStructure sizeof mismatch");
+static_assert(alignof(SqlQueryEngineStructure) == 8, "SqlQueryEngineStructure alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(SqlQueryEngineStructure)
 #endif

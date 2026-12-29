@@ -743,6 +743,9 @@ struct CNWSVirtualMachineCommands : CVirtualMachineCmdImplementer
 #endif
 };
 
+static_assert(sizeof(CNWSVirtualMachineCommands) == 40, "CNWSVirtualMachineCommands sizeof mismatch");
+static_assert(alignof(CNWSVirtualMachineCommands) == 8, "CNWSVirtualMachineCommands alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSVirtualMachineCommands)
 #endif

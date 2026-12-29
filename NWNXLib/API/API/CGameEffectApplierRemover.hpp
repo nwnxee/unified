@@ -26,6 +26,9 @@ struct CGameEffectApplierRemover
 #endif
 };
 
+static_assert(sizeof(CGameEffectApplierRemover) == 8, "CGameEffectApplierRemover sizeof mismatch");
+static_assert(alignof(CGameEffectApplierRemover) == 8, "CGameEffectApplierRemover alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CGameEffectApplierRemover)
 #endif

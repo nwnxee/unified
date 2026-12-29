@@ -18,6 +18,9 @@ struct Exo2DAHeader_st
 #endif
 };
 
+static_assert(sizeof(Exo2DAHeader_st) == 8, "Exo2DAHeader_st sizeof mismatch");
+static_assert(alignof(Exo2DAHeader_st) == 4, "Exo2DAHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Exo2DAHeader_st)
 #endif

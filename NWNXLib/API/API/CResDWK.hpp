@@ -30,6 +30,9 @@ struct CResDWK : CRes
 #endif
 };
 
+static_assert(sizeof(CResDWK) == 112, "CResDWK sizeof mismatch");
+static_assert(alignof(CResDWK) == 8, "CResDWK alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResDWK)
 #endif

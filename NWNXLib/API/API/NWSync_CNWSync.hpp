@@ -54,6 +54,9 @@ struct CNWSync
         static CExoString ParseJson(const char* fromJson, size_t jsonSize, ManifestMetaData& out);
     };
 
+    static_assert(sizeof(ManifestMetaData) == 144, "NWSync::CNWSync::ManifestMetaData sizeof mismatch");
+    static_assert(alignof(ManifestMetaData) == 8, "NWSync::CNWSync::ManifestMetaData alignof mismatch");
+
     struct ManifestInfo
     {
         Hash::SHA1 m_sha1;
@@ -65,6 +68,9 @@ struct CNWSync
         ManifestMetaData m_metadata;
     };
 
+    static_assert(sizeof(ManifestInfo) == 248, "NWSync::CNWSync::ManifestInfo sizeof mismatch");
+    static_assert(alignof(ManifestInfo) == 8, "NWSync::CNWSync::ManifestInfo alignof mismatch");
+
     struct ManifestEntry
     {
         Hash::SHA1 m_sha1;
@@ -73,12 +79,18 @@ struct CNWSync
         int m_size;
     };
 
+    static_assert(sizeof(ManifestEntry) == 88, "NWSync::CNWSync::ManifestEntry sizeof mismatch");
+    static_assert(alignof(ManifestEntry) == 8, "NWSync::CNWSync::ManifestEntry alignof mismatch");
+
     struct Stats
     {
         uint64_t m_diskbytes = 0;
 
         explicit Stats() {}
     };
+
+    static_assert(sizeof(Stats) == 8, "NWSync::CNWSync::Stats sizeof mismatch");
+    static_assert(alignof(Stats) == 8, "NWSync::CNWSync::Stats alignof mismatch");
 
     struct ResRefBatchInsertEntry
     {
@@ -90,12 +102,18 @@ struct CNWSync
         ResRefBatchInsertEntry(const Hash::SHA1& sha1, DataBlockRef buf, RESTYPE resType) : m_resrefSha1(sha1), m_data(buf), m_resType(0xFFFF) {}
     };
 
+    static_assert(sizeof(ResRefBatchInsertEntry) == 88, "NWSync::CNWSync::ResRefBatchInsertEntry sizeof mismatch");
+    static_assert(alignof(ResRefBatchInsertEntry) == 8, "NWSync::CNWSync::ResRefBatchInsertEntry alignof mismatch");
+
     struct MappingBatchInsertEntry
     {
         Hash::SHA1 m_resrefSha1;
         CExoString m_resRef;
         RESTYPE m_resType;
     };
+
+    static_assert(sizeof(MappingBatchInsertEntry) == 88, "NWSync::CNWSync::MappingBatchInsertEntry sizeof mismatch");
+    static_assert(alignof(MappingBatchInsertEntry) == 8, "NWSync::CNWSync::MappingBatchInsertEntry alignof mismatch");
 
     struct AsyncHousekeepingStatus
     {
@@ -109,6 +127,9 @@ struct CNWSync
         CExoString m_humanReadable;
         int m_percentage;
     };
+
+    static_assert(sizeof(AsyncHousekeepingStatus) == 32, "NWSync::CNWSync::AsyncHousekeepingStatus sizeof mismatch");
+    static_assert(alignof(AsyncHousekeepingStatus) == 8, "NWSync::CNWSync::AsyncHousekeepingStatus alignof mismatch");
 
     using ResRefBatchInsertEntryAsyncResult = std::string;
 
@@ -148,6 +169,9 @@ struct CNWSync
     NWN_CLASS_EXTENSION_NWSync_CNWSync
 #endif
 };
+
+static_assert(sizeof(CNWSync) == 24, "NWSync::CNWSync sizeof mismatch");
+static_assert(alignof(CNWSync) == 8, "NWSync::CNWSync alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSync_CNWSync)

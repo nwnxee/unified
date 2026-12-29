@@ -20,6 +20,9 @@ struct BiffFileVarResEntryV1_st
 #endif
 };
 
+static_assert(sizeof(BiffFileVarResEntryV1_st) == 16, "BiffFileVarResEntryV1_st sizeof mismatch");
+static_assert(alignof(BiffFileVarResEntryV1_st) == 4, "BiffFileVarResEntryV1_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(BiffFileVarResEntryV1_st)
 #endif

@@ -27,6 +27,9 @@ struct RESID
 #endif
 };
 
+static_assert(sizeof(RESID) == 16, "RESID sizeof mismatch");
+static_assert(alignof(RESID) == 4, "RESID alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(RESID)
 #endif

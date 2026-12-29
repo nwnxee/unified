@@ -78,6 +78,9 @@ struct JsonEngineStructure : SharedPtrEngineStructure<JsonEngineStructureShared>
 #endif
 };
 
+static_assert(sizeof(JsonEngineStructure) == 24, "JsonEngineStructure sizeof mismatch");
+static_assert(alignof(JsonEngineStructure) == 8, "JsonEngineStructure alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(JsonEngineStructure)
 #endif

@@ -20,6 +20,9 @@ struct CNWSPlayerJournalQuestUpdates
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerJournalQuestUpdates) == 24, "CNWSPlayerJournalQuestUpdates sizeof mismatch");
+static_assert(alignof(CNWSPlayerJournalQuestUpdates) == 8, "CNWSPlayerJournalQuestUpdates alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerJournalQuestUpdates)
 #endif

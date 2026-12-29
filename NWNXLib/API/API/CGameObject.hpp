@@ -97,6 +97,9 @@ struct CGameObject : CCallbackHandlerBase
 #endif
 };
 
+static_assert(sizeof(CGameObject) == 24, "CGameObject sizeof mismatch");
+static_assert(alignof(CGameObject) == 8, "CGameObject alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CGameObject)
 #endif

@@ -35,6 +35,9 @@ struct CNWItemProperty
 #endif
 };
 
+static_assert(sizeof(CNWItemProperty) == 48, "CNWItemProperty sizeof mismatch");
+static_assert(alignof(CNWItemProperty) == 8, "CNWItemProperty alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWItemProperty)
 #endif

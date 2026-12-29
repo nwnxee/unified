@@ -23,6 +23,9 @@ struct SETSection
 #endif
 };
 
+static_assert(sizeof(SETSection) == 32, "SETSection sizeof mismatch");
+static_assert(alignof(SETSection) == 8, "SETSection alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(SETSection)
 #endif

@@ -32,6 +32,9 @@ struct CNWSTransition
 #endif
 };
 
+static_assert(sizeof(CNWSTransition) == 24, "CNWSTransition sizeof mismatch");
+static_assert(alignof(CNWSTransition) == 8, "CNWSTransition alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSTransition)
 #endif

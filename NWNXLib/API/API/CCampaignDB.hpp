@@ -84,6 +84,9 @@ struct CCampaignDB
 #endif
 };
 
+static_assert(sizeof(CCampaignDB) == 168, "CCampaignDB sizeof mismatch");
+static_assert(alignof(CCampaignDB) == 8, "CCampaignDB alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CCampaignDB)
 #endif

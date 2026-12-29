@@ -443,6 +443,9 @@ struct CNWSMessage : CNWMessage
 #endif
 };
 
+static_assert(sizeof(CNWSMessage) == 112, "CNWSMessage sizeof mismatch");
+static_assert(alignof(CNWSMessage) == 8, "CNWSMessage alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSMessage)
 #endif

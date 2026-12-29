@@ -58,6 +58,9 @@ struct CNWSBarter
 #endif
 };
 
+static_assert(sizeof(CNWSBarter) == 64, "CNWSBarter sizeof mismatch");
+static_assert(alignof(CNWSBarter) == 8, "CNWSBarter alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSBarter)
 #endif

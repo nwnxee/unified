@@ -43,6 +43,9 @@ struct CExoStringList
 #endif
 };
 
+static_assert(sizeof(CExoStringList) == 24, "CExoStringList sizeof mismatch");
+static_assert(alignof(CExoStringList) == 8, "CExoStringList alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoStringList)
 #endif

@@ -26,6 +26,9 @@ struct CScriptCompilerIdentifierHashTableEntry
 #endif
 };
 
+static_assert(sizeof(CScriptCompilerIdentifierHashTableEntry) == 12, "CScriptCompilerIdentifierHashTableEntry sizeof mismatch");
+static_assert(alignof(CScriptCompilerIdentifierHashTableEntry) == 4, "CScriptCompilerIdentifierHashTableEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerIdentifierHashTableEntry)
 #endif

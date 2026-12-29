@@ -25,6 +25,9 @@ struct DataWriteStream : virtual DataStream
 #endif
 };
 
+static_assert(sizeof(DataWriteStream) == 8, "DataWriteStream sizeof mismatch");
+static_assert(alignof(DataWriteStream) == 8, "DataWriteStream alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(DataWriteStream)
 #endif

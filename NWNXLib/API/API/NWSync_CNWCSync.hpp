@@ -49,6 +49,9 @@ struct CNWCSync : InstanceLookup::List<CNWCSync>
         Progress() : m_currentState(NWSYNC_STATE_DISCOVERY), m_currentStatePercentage(0), m_currentFile(0), m_totalFiles(0), m_averageNetworkBps(0), m_averageDiskBps(0), m_allFilesBytesTransferred(0), m_allFilesBytesTotal(0), m_manifestFilesBytesTotal(0), m_manifestFiles(0), m_manifestFilesBytesSkip(0), m_manifestFilesSkip(0), m_manifestParseProgress(0), m_manifestMetadataReceived(false) {}
     };
 
+    static_assert(sizeof(Progress) == 288, "NWSync::CNWCSync::Progress sizeof mismatch");
+    static_assert(alignof(Progress) == 8, "NWSync::CNWCSync::Progress alignof mismatch");
+
     CNWCSyncInternal* m_internal;
 
     CNWCSync(const CExoString& manifestUrl, const Hash::SHA1& manifestHash, const CExoString& serverAddress, const CExoString& serverKxpk);
@@ -62,6 +65,9 @@ struct CNWCSync : InstanceLookup::List<CNWCSync>
     NWN_CLASS_EXTENSION_NWSync_CNWCSync
 #endif
 };
+
+static_assert(sizeof(CNWCSync) == 16, "NWSync::CNWCSync sizeof mismatch");
+static_assert(alignof(CNWCSync) == 8, "NWSync::CNWCSync alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSync_CNWCSync)

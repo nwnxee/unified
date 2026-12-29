@@ -40,6 +40,9 @@ struct CResLTR : CRes
 #endif
 };
 
+static_assert(sizeof(CResLTR) == 192, "CResLTR sizeof mismatch");
+static_assert(alignof(CResLTR) == 8, "CResLTR alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResLTR)
 #endif

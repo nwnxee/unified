@@ -36,6 +36,9 @@ struct CassowarySolverEngineStructure : SharedPtrEngineStructure<CassowarySolver
 #endif
 };
 
+static_assert(sizeof(CassowarySolverEngineStructure) == 24, "CassowarySolverEngineStructure sizeof mismatch");
+static_assert(alignof(CassowarySolverEngineStructure) == 8, "CassowarySolverEngineStructure alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CassowarySolverEngineStructure)
 #endif

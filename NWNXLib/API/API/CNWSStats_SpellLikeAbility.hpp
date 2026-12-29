@@ -23,6 +23,9 @@ struct CNWSStats_SpellLikeAbility
 #endif
 };
 
+static_assert(sizeof(CNWSStats_SpellLikeAbility) == 12, "CNWSStats_SpellLikeAbility sizeof mismatch");
+static_assert(alignof(CNWSStats_SpellLikeAbility) == 4, "CNWSStats_SpellLikeAbility alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSStats_SpellLikeAbility)
 #endif

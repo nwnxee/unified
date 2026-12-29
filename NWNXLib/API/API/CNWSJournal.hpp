@@ -33,6 +33,9 @@ struct CNWSJournal
 #endif
 };
 
+static_assert(sizeof(CNWSJournal) == 24, "CNWSJournal sizeof mismatch");
+static_assert(alignof(CNWSJournal) == 8, "CNWSJournal alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSJournal)
 #endif

@@ -76,6 +76,9 @@ struct CNWSItemPropertyHandler : CItemPropertyApplierRemover
 #endif
 };
 
+static_assert(sizeof(CNWSItemPropertyHandler) == 24, "CNWSItemPropertyHandler sizeof mismatch");
+static_assert(alignof(CNWSItemPropertyHandler) == 8, "CNWSItemPropertyHandler alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSItemPropertyHandler)
 #endif

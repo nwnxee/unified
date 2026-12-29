@@ -17,6 +17,9 @@ struct CResStruct
 #endif
 };
 
+static_assert(sizeof(CResStruct) == 4, "CResStruct sizeof mismatch");
+static_assert(alignof(CResStruct) == 4, "CResStruct alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CResStruct)
 #endif

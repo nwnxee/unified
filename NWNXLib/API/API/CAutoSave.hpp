@@ -22,6 +22,9 @@ struct CAutoSave
 #endif
 };
 
+static_assert(sizeof(CAutoSave) == 16, "CAutoSave sizeof mismatch");
+static_assert(alignof(CAutoSave) == 4, "CAutoSave alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CAutoSave)
 #endif

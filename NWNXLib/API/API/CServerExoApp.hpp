@@ -224,6 +224,9 @@ struct CServerExoApp : CBaseExoApp
 #endif
 };
 
+static_assert(sizeof(CServerExoApp) == 16, "CServerExoApp sizeof mismatch");
+static_assert(alignof(CServerExoApp) == 8, "CServerExoApp alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerExoApp)
 #endif

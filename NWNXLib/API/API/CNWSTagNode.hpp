@@ -18,6 +18,9 @@ struct CNWSTagNode
 #endif
 };
 
+static_assert(sizeof(CNWSTagNode) == 72, "CNWSTagNode sizeof mismatch");
+static_assert(alignof(CNWSTagNode) == 4, "CNWSTagNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSTagNode)
 #endif

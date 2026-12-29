@@ -23,6 +23,9 @@ struct CNetPort
 #endif
 };
 
+static_assert(sizeof(CNetPort) == 2, "CNetPort sizeof mismatch");
+static_assert(alignof(CNetPort) == 2, "CNetPort alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetPort)
 #endif

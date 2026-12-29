@@ -27,6 +27,9 @@ struct CStoreCustomer
 #endif
 };
 
+static_assert(sizeof(CStoreCustomer) == 24, "CStoreCustomer sizeof mismatch");
+static_assert(alignof(CStoreCustomer) == 4, "CStoreCustomer alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CStoreCustomer)
 #endif

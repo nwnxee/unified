@@ -32,6 +32,9 @@ struct NullCompressionProvider : CompressionProvider
 #endif
 };
 
+static_assert(sizeof(NullCompressionProvider) == 24, "NWCompressedBuffer::NullCompressionProvider sizeof mismatch");
+static_assert(alignof(NullCompressionProvider) == 8, "NWCompressedBuffer::NullCompressionProvider alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWCompressedBuffer_NullCompressionProvider)
 #endif

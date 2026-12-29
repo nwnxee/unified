@@ -40,6 +40,9 @@ struct EncapsulatedHeader_st
 #endif
 };
 
+static_assert(sizeof(EncapsulatedHeader_st) == 160, "EncapsulatedHeader_st sizeof mismatch");
+static_assert(alignof(EncapsulatedHeader_st) == 4, "EncapsulatedHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(EncapsulatedHeader_st)
 #endif

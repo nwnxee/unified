@@ -34,6 +34,9 @@ struct CTlkFile : CExoFile
 #endif
 };
 
+static_assert(sizeof(CTlkFile) == 96, "CTlkFile sizeof mismatch");
+static_assert(alignof(CTlkFile) == 8, "CTlkFile alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CTlkFile)
 #endif

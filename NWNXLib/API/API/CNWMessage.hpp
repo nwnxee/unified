@@ -122,6 +122,9 @@ struct CNWMessage
 #endif
 };
 
+static_assert(sizeof(CNWMessage) == 104, "CNWMessage sizeof mismatch");
+static_assert(alignof(CNWMessage) == 8, "CNWMessage alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWMessage)
 #endif

@@ -34,6 +34,9 @@ struct CEncounterListEntry
 #endif
 };
 
+static_assert(sizeof(CEncounterListEntry) == 40, "CEncounterListEntry sizeof mismatch");
+static_assert(alignof(CEncounterListEntry) == 4, "CEncounterListEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CEncounterListEntry)
 #endif

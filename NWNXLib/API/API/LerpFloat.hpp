@@ -27,9 +27,15 @@ struct LerpFloat
             World() : m_day(0), m_time(0) {}
         };
 
+        static_assert(sizeof(World) == 8, "LerpFloat::TimeType::World sizeof mismatch");
+        static_assert(alignof(World) == 4, "LerpFloat::TimeType::World alignof mismatch");
+
         uint64_t m_real;
         World m_world;
     };
+
+    static_assert(sizeof(TimeType) == 16, "LerpFloat::TimeType sizeof mismatch");
+    static_assert(alignof(TimeType) == 8, "LerpFloat::TimeType alignof mismatch");
 
     LerpTimerType m_timer_type;
     mutable float m_value_to;
@@ -118,6 +124,9 @@ struct LerpFloat
     NWN_CLASS_EXTENSION_LerpFloat
 #endif
 };
+
+static_assert(sizeof(LerpFloat) == 64, "LerpFloat sizeof mismatch");
+static_assert(alignof(LerpFloat) == 8, "LerpFloat alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(LerpFloat)

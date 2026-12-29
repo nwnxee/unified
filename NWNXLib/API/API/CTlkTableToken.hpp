@@ -23,6 +23,9 @@ struct CTlkTableToken
 #endif
 };
 
+static_assert(sizeof(CTlkTableToken) == 48, "CTlkTableToken sizeof mismatch");
+static_assert(alignof(CTlkTableToken) == 8, "CTlkTableToken alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CTlkTableToken)
 #endif

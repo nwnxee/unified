@@ -20,6 +20,9 @@ struct KeyFileResFileName_st
 #endif
 };
 
+static_assert(sizeof(KeyFileResFileName_st) == 12, "KeyFileResFileName_st sizeof mismatch");
+static_assert(alignof(KeyFileResFileName_st) == 4, "KeyFileResFileName_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(KeyFileResFileName_st)
 #endif

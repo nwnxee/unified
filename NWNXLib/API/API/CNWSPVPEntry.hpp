@@ -20,6 +20,9 @@ struct CNWSPVPEntry
 #endif
 };
 
+static_assert(sizeof(CNWSPVPEntry) == 12, "CNWSPVPEntry sizeof mismatch");
+static_assert(alignof(CNWSPVPEntry) == 4, "CNWSPVPEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPVPEntry)
 #endif

@@ -43,6 +43,9 @@ struct CNWSWaypoint : CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSWaypoint) == 808, "CNWSWaypoint sizeof mismatch");
+static_assert(alignof(CNWSWaypoint) == 8, "CNWSWaypoint alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSWaypoint)
 #endif

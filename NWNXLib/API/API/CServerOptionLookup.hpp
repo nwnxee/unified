@@ -27,6 +27,9 @@ struct CServerOptionLookup
 #endif
 };
 
+static_assert(sizeof(CServerOptionLookup) == 32, "CServerOptionLookup sizeof mismatch");
+static_assert(alignof(CServerOptionLookup) == 8, "CServerOptionLookup alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerOptionLookup)
 #endif

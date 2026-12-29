@@ -32,6 +32,9 @@ struct CKeyTableEntry
 #endif
 };
 
+static_assert(sizeof(CKeyTableEntry) == 56, "CKeyTableEntry sizeof mismatch");
+static_assert(alignof(CKeyTableEntry) == 8, "CKeyTableEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CKeyTableEntry)
 #endif

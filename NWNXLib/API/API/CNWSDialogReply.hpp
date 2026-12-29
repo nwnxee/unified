@@ -41,6 +41,9 @@ struct CNWSDialogReply
 #endif
 };
 
+static_assert(sizeof(CNWSDialogReply) == 120, "CNWSDialogReply sizeof mismatch");
+static_assert(alignof(CNWSDialogReply) == 8, "CNWSDialogReply alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSDialogReply)
 #endif

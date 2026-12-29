@@ -42,6 +42,9 @@ struct CExoEncapsulatedFile : CExoPackedFile
 #endif
 };
 
+static_assert(sizeof(CExoEncapsulatedFile) == 96, "CExoEncapsulatedFile sizeof mismatch");
+static_assert(alignof(CExoEncapsulatedFile) == 8, "CExoEncapsulatedFile alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoEncapsulatedFile)
 #endif

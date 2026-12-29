@@ -36,6 +36,9 @@ struct Advertisement
         bool ShouldLoadOnClient() const;
     };
 
+    static_assert(sizeof(Manifest) == 64, "NWSync::Advertisement::Manifest sizeof mismatch");
+    static_assert(alignof(Manifest) == 1, "NWSync::Advertisement::Manifest alignof mismatch");
+
     Hash::SHA1 m_primary_manifest;
     std::vector<Manifest> m_additional_manifests;
     CExoString m_url;
@@ -52,6 +55,9 @@ struct Advertisement
     NWN_CLASS_EXTENSION_NWSync_Advertisement
 #endif
 };
+
+static_assert(sizeof(Advertisement) == 104, "NWSync::Advertisement sizeof mismatch");
+static_assert(alignof(Advertisement) == 8, "NWSync::Advertisement alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWSync_Advertisement)

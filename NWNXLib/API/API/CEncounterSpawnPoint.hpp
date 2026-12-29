@@ -26,6 +26,9 @@ struct CEncounterSpawnPoint
 #endif
 };
 
+static_assert(sizeof(CEncounterSpawnPoint) == 16, "CEncounterSpawnPoint sizeof mismatch");
+static_assert(alignof(CEncounterSpawnPoint) == 4, "CEncounterSpawnPoint alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CEncounterSpawnPoint)
 #endif

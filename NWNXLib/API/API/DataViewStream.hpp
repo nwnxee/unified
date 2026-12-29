@@ -37,6 +37,9 @@ struct DataViewStream : DataReadStream
 #endif
 };
 
+static_assert(sizeof(DataViewStream) == 40, "DataViewStream sizeof mismatch");
+static_assert(alignof(DataViewStream) == 8, "DataViewStream alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(DataViewStream)
 #endif

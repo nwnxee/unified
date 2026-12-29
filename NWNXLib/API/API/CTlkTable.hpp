@@ -72,6 +72,9 @@ struct CTlkTable
 #endif
 };
 
+static_assert(sizeof(CTlkTable) == 168, "CTlkTable sizeof mismatch");
+static_assert(alignof(CTlkTable) == 8, "CTlkTable alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CTlkTable)
 #endif

@@ -18,6 +18,9 @@ struct CSpell_Delete
 #endif
 };
 
+static_assert(sizeof(CSpell_Delete) == 2, "CSpell_Delete sizeof mismatch");
+static_assert(alignof(CSpell_Delete) == 1, "CSpell_Delete alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CSpell_Delete)
 #endif

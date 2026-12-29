@@ -25,6 +25,9 @@ struct Vector2
 #endif
 };
 
+static_assert(sizeof(Vector2) == 8, "Vector2 sizeof mismatch");
+static_assert(alignof(Vector2) == 4, "Vector2 alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(Vector2)
 #endif

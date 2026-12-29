@@ -47,6 +47,9 @@ struct CFactionManager
 #endif
 };
 
+static_assert(sizeof(CFactionManager) == 64, "CFactionManager sizeof mismatch");
+static_assert(alignof(CFactionManager) == 8, "CFactionManager alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CFactionManager)
 #endif

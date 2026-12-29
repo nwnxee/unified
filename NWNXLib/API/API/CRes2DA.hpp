@@ -35,6 +35,9 @@ struct CRes2DA : CRes
 #endif
 };
 
+static_assert(sizeof(CRes2DA) == 120, "CRes2DA sizeof mismatch");
+static_assert(alignof(CRes2DA) == 8, "CRes2DA alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CRes2DA)
 #endif

@@ -28,6 +28,9 @@ struct CScriptCompilerStructureFieldEntry
 #endif
 };
 
+static_assert(sizeof(CScriptCompilerStructureFieldEntry) == 48, "CScriptCompilerStructureFieldEntry sizeof mismatch");
+static_assert(alignof(CScriptCompilerStructureFieldEntry) == 8, "CScriptCompilerStructureFieldEntry alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CScriptCompilerStructureFieldEntry)
 #endif

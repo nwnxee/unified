@@ -62,6 +62,9 @@ struct CNWSCreatureStats_ClassInfo
 #endif
 };
 
+static_assert(sizeof(CNWSCreatureStats_ClassInfo) == 392, "CNWSCreatureStats_ClassInfo sizeof mismatch");
+static_assert(alignof(CNWSCreatureStats_ClassInfo) == 8, "CNWSCreatureStats_ClassInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCreatureStats_ClassInfo)
 #endif

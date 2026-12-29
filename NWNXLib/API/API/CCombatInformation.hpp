@@ -60,6 +60,9 @@ struct CCombatInformation
 #endif
 };
 
+static_assert(sizeof(CCombatInformation) == 112, "CCombatInformation sizeof mismatch");
+static_assert(alignof(CCombatInformation) == 8, "CCombatInformation alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CCombatInformation)
 #endif

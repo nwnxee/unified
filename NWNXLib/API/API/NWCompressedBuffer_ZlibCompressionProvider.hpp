@@ -32,6 +32,9 @@ struct ZlibCompressionProvider : CompressionProvider
 #endif
 };
 
+static_assert(sizeof(ZlibCompressionProvider) == 24, "NWCompressedBuffer::ZlibCompressionProvider sizeof mismatch");
+static_assert(alignof(ZlibCompressionProvider) == 8, "NWCompressedBuffer::ZlibCompressionProvider alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWCompressedBuffer_ZlibCompressionProvider)
 #endif

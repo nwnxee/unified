@@ -41,6 +41,9 @@ struct CNWAmbientSound
 #endif
 };
 
+static_assert(sizeof(CNWAmbientSound) == 48, "CNWAmbientSound sizeof mismatch");
+static_assert(alignof(CNWAmbientSound) == 8, "CNWAmbientSound alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWAmbientSound)
 #endif

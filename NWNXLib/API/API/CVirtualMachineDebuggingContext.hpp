@@ -35,6 +35,9 @@ struct CVirtualMachineDebuggingContext
 #endif
 };
 
+static_assert(sizeof(CVirtualMachineDebuggingContext) == 24, "CVirtualMachineDebuggingContext sizeof mismatch");
+static_assert(alignof(CVirtualMachineDebuggingContext) == 8, "CVirtualMachineDebuggingContext alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CVirtualMachineDebuggingContext)
 #endif

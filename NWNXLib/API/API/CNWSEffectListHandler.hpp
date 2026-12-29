@@ -409,6 +409,9 @@ struct CNWSEffectListHandler : CGameEffectApplierRemover
 #endif
 };
 
+static_assert(sizeof(CNWSEffectListHandler) == 24, "CNWSEffectListHandler sizeof mismatch");
+static_assert(alignof(CNWSEffectListHandler) == 8, "CNWSEffectListHandler alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSEffectListHandler)
 #endif

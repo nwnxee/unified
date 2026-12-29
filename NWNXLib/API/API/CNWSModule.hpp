@@ -230,6 +230,9 @@ struct CNWSModule : CResHelper<CResIFO, 2014>, CGameObject
 #endif
 };
 
+static_assert(sizeof(CNWSModule) == 1344, "CNWSModule sizeof mismatch");
+static_assert(alignof(CNWSModule) == 8, "CNWSModule alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSModule)
 #endif

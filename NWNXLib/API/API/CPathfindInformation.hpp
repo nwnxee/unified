@@ -139,6 +139,9 @@ struct CPathfindInformation
 #endif
 };
 
+static_assert(sizeof(CPathfindInformation) == 488, "CPathfindInformation sizeof mismatch");
+static_assert(alignof(CPathfindInformation) == 8, "CPathfindInformation alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CPathfindInformation)
 #endif

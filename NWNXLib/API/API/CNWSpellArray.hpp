@@ -26,6 +26,9 @@ struct CNWSpellArray
 #endif
 };
 
+static_assert(sizeof(CNWSpellArray) == 16, "CNWSpellArray sizeof mismatch");
+static_assert(alignof(CNWSpellArray) == 8, "CNWSpellArray alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSpellArray)
 #endif

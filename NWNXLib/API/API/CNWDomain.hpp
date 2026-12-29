@@ -32,6 +32,9 @@ struct CNWDomain
 #endif
 };
 
+static_assert(sizeof(CNWDomain) == 80, "CNWDomain sizeof mismatch");
+static_assert(alignof(CNWDomain) == 4, "CNWDomain alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWDomain)
 #endif

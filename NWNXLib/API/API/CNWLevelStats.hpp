@@ -35,6 +35,9 @@ struct CNWLevelStats
 #endif
 };
 
+static_assert(sizeof(CNWLevelStats) == 360, "CNWLevelStats sizeof mismatch");
+static_assert(alignof(CNWLevelStats) == 8, "CNWLevelStats alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWLevelStats)
 #endif

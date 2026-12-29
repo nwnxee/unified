@@ -26,6 +26,9 @@ struct KeyFileHeader_st
 #endif
 };
 
+static_assert(sizeof(KeyFileHeader_st) == 64, "KeyFileHeader_st sizeof mismatch");
+static_assert(alignof(KeyFileHeader_st) == 4, "KeyFileHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(KeyFileHeader_st)
 #endif

@@ -43,6 +43,9 @@ struct MaterialShaderParam
 #endif
 };
 
+static_assert(sizeof(MaterialShaderParam) == 108, "MaterialShaderParam sizeof mismatch");
+static_assert(alignof(MaterialShaderParam) == 4, "MaterialShaderParam alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(MaterialShaderParam)
 #endif

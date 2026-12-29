@@ -30,6 +30,9 @@ struct CExoAliasList
 #endif
 };
 
+static_assert(sizeof(CExoAliasList) == 8, "CExoAliasList sizeof mismatch");
+static_assert(alignof(CExoAliasList) == 8, "CExoAliasList alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoAliasList)
 #endif

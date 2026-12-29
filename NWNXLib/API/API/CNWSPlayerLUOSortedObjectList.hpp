@@ -26,6 +26,9 @@ struct CNWSPlayerLUOSortedObjectList
 #endif
 };
 
+static_assert(sizeof(CNWSPlayerLUOSortedObjectList) == 12, "CNWSPlayerLUOSortedObjectList sizeof mismatch");
+static_assert(alignof(CNWSPlayerLUOSortedObjectList) == 4, "CNWSPlayerLUOSortedObjectList alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSPlayerLUOSortedObjectList)
 #endif

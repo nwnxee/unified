@@ -27,6 +27,9 @@ struct CItemPropertyApplierRemover
 #endif
 };
 
+static_assert(sizeof(CItemPropertyApplierRemover) == 8, "CItemPropertyApplierRemover sizeof mismatch");
+static_assert(alignof(CItemPropertyApplierRemover) == 8, "CItemPropertyApplierRemover alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CItemPropertyApplierRemover)
 #endif

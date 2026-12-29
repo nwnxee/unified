@@ -125,6 +125,9 @@ struct CNWSItem : CNWItem, CNWSObject
 #endif
 };
 
+static_assert(sizeof(CNWSItem) == 1128, "CNWSItem sizeof mismatch");
+static_assert(alignof(CNWSItem) == 8, "CNWSItem alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSItem)
 #endif

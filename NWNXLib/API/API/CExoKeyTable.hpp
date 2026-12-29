@@ -75,6 +75,9 @@ struct CExoKeyTable
 #endif
 };
 
+static_assert(sizeof(CExoKeyTable) == 136, "CExoKeyTable sizeof mismatch");
+static_assert(alignof(CExoKeyTable) == 8, "CExoKeyTable alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CExoKeyTable)
 #endif

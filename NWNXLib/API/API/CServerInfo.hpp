@@ -54,6 +54,9 @@ struct CServerInfo
 #endif
 };
 
+static_assert(sizeof(CServerInfo) == 2176, "CServerInfo sizeof mismatch");
+static_assert(alignof(CServerInfo) == 8, "CServerInfo alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CServerInfo)
 #endif

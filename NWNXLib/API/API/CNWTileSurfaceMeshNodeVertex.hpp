@@ -20,6 +20,9 @@ struct CNWTileSurfaceMeshNodeVertex
 #endif
 };
 
+static_assert(sizeof(CNWTileSurfaceMeshNodeVertex) == 40, "CNWTileSurfaceMeshNodeVertex sizeof mismatch");
+static_assert(alignof(CNWTileSurfaceMeshNodeVertex) == 4, "CNWTileSurfaceMeshNodeVertex alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMeshNodeVertex)
 #endif

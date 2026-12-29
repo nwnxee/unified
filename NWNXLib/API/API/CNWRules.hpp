@@ -32,6 +32,9 @@ struct CNWRules
         float f;
     };
 
+    static_assert(sizeof(CachedRulesetEntry) == 24, "CNWRules::CachedRulesetEntry sizeof mismatch");
+    static_assert(alignof(CachedRulesetEntry) == 8, "CNWRules::CachedRulesetEntry alignof mismatch");
+
     float m_fRangeTypes[5];
     CNWBaseItemArray * m_pBaseItemArray;
     uint32_t m_nExperienceTable[41];
@@ -97,6 +100,9 @@ struct CNWRules
     NWN_CLASS_EXTENSION_CNWRules
 #endif
 };
+
+static_assert(sizeof(CNWRules) == 408, "CNWRules sizeof mismatch");
+static_assert(alignof(CNWRules) == 8, "CNWRules alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWRules)

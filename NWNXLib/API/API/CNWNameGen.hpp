@@ -31,6 +31,9 @@ struct CNWNameGen : CResHelper<CResLTR, 2036>
 #endif
 };
 
+static_assert(sizeof(CNWNameGen) == 48, "CNWNameGen sizeof mismatch");
+static_assert(alignof(CNWNameGen) == 8, "CNWNameGen alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWNameGen)
 #endif

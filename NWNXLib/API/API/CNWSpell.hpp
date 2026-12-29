@@ -89,6 +89,9 @@ struct CNWSpell
 #endif
 };
 
+static_assert(sizeof(CNWSpell) == 440, "CNWSpell sizeof mismatch");
+static_assert(alignof(CNWSpell) == 8, "CNWSpell alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSpell)
 #endif

@@ -102,6 +102,9 @@ struct CVirtualMachineDebuggerInstance
 #endif
 };
 
+static_assert(sizeof(CVirtualMachineDebuggerInstance) == 360, "CVirtualMachineDebuggerInstance sizeof mismatch");
+static_assert(alignof(CVirtualMachineDebuggerInstance) == 8, "CVirtualMachineDebuggerInstance alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CVirtualMachineDebuggerInstance)
 #endif

@@ -18,6 +18,9 @@ struct CNWTileSurfaceMeshSortSuccessors
 #endif
 };
 
+static_assert(sizeof(CNWTileSurfaceMeshSortSuccessors) == 8, "CNWTileSurfaceMeshSortSuccessors sizeof mismatch");
+static_assert(alignof(CNWTileSurfaceMeshSortSuccessors) == 4, "CNWTileSurfaceMeshSortSuccessors alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileSurfaceMeshSortSuccessors)
 #endif

@@ -121,6 +121,9 @@ struct CNWSCombatRound
 #endif
 };
 
+static_assert(sizeof(CNWSCombatRound) == 12160, "CNWSCombatRound sizeof mismatch");
+static_assert(alignof(CNWSCombatRound) == 8, "CNWSCombatRound alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWSCombatRound)
 #endif

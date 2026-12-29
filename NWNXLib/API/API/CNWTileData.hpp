@@ -45,6 +45,9 @@ struct CNWTileData
 #endif
 };
 
+static_assert(sizeof(CNWTileData) == 184, "CNWTileData sizeof mismatch");
+static_assert(alignof(CNWTileData) == 8, "CNWTileData alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWTileData)
 #endif

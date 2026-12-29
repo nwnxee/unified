@@ -31,6 +31,9 @@ struct DataBlockStream : DataViewStream, DataWriteStream
 #endif
 };
 
+static_assert(sizeof(DataBlockStream) == 64, "DataBlockStream sizeof mismatch");
+static_assert(alignof(DataBlockStream) == 8, "DataBlockStream alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(DataBlockStream)
 #endif

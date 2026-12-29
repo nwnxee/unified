@@ -22,6 +22,9 @@ struct CTlkResFile : CResHelper<CResTLK, 2018>, CTlkFile
 #endif
 };
 
+static_assert(sizeof(CTlkResFile) == 136, "CTlkResFile sizeof mismatch");
+static_assert(alignof(CTlkResFile) == 8, "CTlkResFile alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CTlkResFile)
 #endif

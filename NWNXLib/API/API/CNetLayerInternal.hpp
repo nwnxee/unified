@@ -38,6 +38,9 @@ struct CNetLayerInternal
         CExoString m_sLegacyCDKey;
     };
 
+    static_assert(sizeof(IntendedConnectionData) == 56, "CNetLayerInternal::IntendedConnectionData sizeof mismatch");
+    static_assert(alignof(IntendedConnectionData) == 8, "CNetLayerInternal::IntendedConnectionData alignof mismatch");
+
     enum class KXPacket
     {
         InvalidateAndDrop = 0,
@@ -263,6 +266,9 @@ struct CNetLayerInternal
     NWN_CLASS_EXTENSION_CNetLayerInternal
 #endif
 };
+
+static_assert(sizeof(CNetLayerInternal) == 42620840, "CNetLayerInternal sizeof mismatch");
+static_assert(alignof(CNetLayerInternal) == 8, "CNetLayerInternal alignof mismatch");
 
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNetLayerInternal)

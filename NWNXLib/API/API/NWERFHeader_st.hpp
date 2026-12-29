@@ -27,6 +27,9 @@ struct NWERFHeader_st
 #endif
 };
 
+static_assert(sizeof(NWERFHeader_st) == 160, "NWERFHeader_st sizeof mismatch");
+static_assert(alignof(NWERFHeader_st) == 4, "NWERFHeader_st alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(NWERFHeader_st)
 #endif

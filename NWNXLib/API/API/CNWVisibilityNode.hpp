@@ -33,6 +33,9 @@ struct CNWVisibilityNode
 #endif
 };
 
+static_assert(sizeof(CNWVisibilityNode) == 8, "CNWVisibilityNode sizeof mismatch");
+static_assert(alignof(CNWVisibilityNode) == 4, "CNWVisibilityNode alignof mismatch");
+
 #ifdef NWN_API_EPILOGUE
 NWN_API_EPILOGUE(CNWVisibilityNode)
 #endif
