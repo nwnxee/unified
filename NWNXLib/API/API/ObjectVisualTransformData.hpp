@@ -6,7 +6,6 @@
 
 #include "CAurObjectVisualTransformData.hpp"
 
-struct CNWCMessage;
 struct CNWMessage;
 struct CNWSPlayer;
 
@@ -25,7 +24,6 @@ struct ObjectVisualTransformData
 
     ObjectVisualTransformData() {}
     static void Write(CNWSPlayer*, CNWMessage*, const ObjectVisualTransformData&);
-    static ObjectVisualTransformData Read(CNWCMessage*);
     bool Clear()
     {
         bool ret = !m_scopes.empty();

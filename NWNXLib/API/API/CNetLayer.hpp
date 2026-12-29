@@ -105,7 +105,6 @@ struct CNetLayer
     BOOL StartEnumerateSessions(uint32_t * nMaxSessionsInSection, BOOL bEnumerateSpecificSession = false, const CNetPeer cOnlyPeer = CNetPeer(), BOOL bEnumerateLocalOnly = true);
     BOOL StartEnumerateSessions(uint32_t nMaxSessionsInEverySection, BOOL bEnumerateSpecificSession = false, const CNetPeer cOnlyPeer = CNetPeer(), BOOL bEnumerateLocalOnly = true);
     BOOL StartEnumerateSessionsSection(uint32_t nEnumerateSection, uint32_t nSize, CExoString* sServerListToEnumerate);
-    BOOL EnumerateSessionsLoop();
     BOOL GetAnySessionsEnumerated();
     BOOL EndEnumerateSessionsSection(uint32_t nEnumerateSection);
     BOOL EndEnumerateSessions();

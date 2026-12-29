@@ -130,7 +130,6 @@ struct CResGFF : CRes
     void ReleaseResource();
     CResGFFStruct* GetStruct(CResStruct* pStructure);
     CResGFFField* GetField(CResStruct* pStructure, uint32_t nFieldIndex);
-    CResGFFField* GetField(CResGFFStruct* pStruct, uint32_t nFieldIndex);
     CResGFFLabel* GetLabel(CResStruct* pStructure, uint32_t nFieldIndex);
     uint8_t* GetDataField(CResGFFField* pField, uint32_t& nMaxSize);
     uint8_t* GetDataLayoutField(CResGFFField* pField, uint32_t& nMaxSize);

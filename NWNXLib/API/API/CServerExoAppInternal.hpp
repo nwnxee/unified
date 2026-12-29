@@ -16,7 +16,6 @@
 #include "OBJECT_ID.hpp"
 #include "RESTYPE.hpp"
 #include "STRREF.hpp"
-#include "Support.hpp"
 
 struct C2DA;
 struct CCampaignDB;
@@ -175,7 +174,7 @@ struct CServerExoAppInternal
     CWorldTimer * GetActiveTimer(OBJECT_ID oid = 0x7f000000);
     CNWSPlayer * GetClientObjectByObjectId(OBJECT_ID nObjectId);
     CNWSPlayer * GetClientObjectByPlayerId(uint32_t nPlayerId);
-    BOOL SaveGame(uint32_t nSlot, CExoString & sSaveName, CExoString & sModuleName, CNWSPlayer * pPlayer = nullptr, BOOL bAutoSave = false, CExoString & sOverwriteName = g_sDefaultOverwriteName);
+    BOOL SaveGame(uint32_t nSlot, CExoString & sSaveName, CExoString & sModuleName, CNWSPlayer * pPlayer, BOOL bAutoSave, CExoString & sOverwriteName);
     BOOL CopyModuleToCurrentGame(CExoString & sOldFilename, CExoString & sNewFilename, RESTYPE nResType);
     BOOL LoadGame(uint32_t nSlot, CExoString & sSaveName, CExoString & sModuleName, CNWSPlayer * pPlayer = nullptr);
     void SetEstimatedSaveSize(const CExoString & sFile, RESTYPE nResType);
@@ -211,7 +210,6 @@ struct CServerExoAppInternal
     void UpdateClientsForObject(OBJECT_ID oidObjectToUpdate);
     void MarkUpdateClientsForObject(OBJECT_ID oidObjectToUpdate);
     void UpdateClientGameObjectsForPlayer(CNWSPlayer * pPlayer, BOOL bForce, uint64_t nCurrentSystemTime = 0);
-    void SaveGame();
     BOOL UnloadModule();
     BOOL LoadModule(CExoString moduleResRef, CUUID uuidOverride, BOOL bIsSaveGame = false, CNWSPlayer * pPlayer = nullptr, int32_t sourceType = 0, const NWSync::Advertisement& nwsyncModuleSourceAdvert = {});
     BOOL GetModuleExists(const CExoString & sModuleResRef);

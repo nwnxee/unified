@@ -15,7 +15,6 @@
 
 extern class CExoBase *g_pExoBase;
 extern class CExoResMan *g_pExoResMan;
-extern class CExoString g_sDefaultOverwriteName;
 
 extern "C" {
 int hydro_hex2bin(uint8_t *bin, size_t bin_maxlen, const char *hex, size_t hex_len, const char *ignore, const char **hex_end_p);

@@ -51,7 +51,6 @@ struct CWorldTimer
     static const uint32_t DAYS_IN_MONTH;
     static const uint32_t DAYS_IN_YEAR;
     static const uint32_t HOURS_IN_DAY;
-    static const uint32_t MINUTES_IN_DAY;
     static const uint32_t SECONDS_IN_MINUTE;
     static const uint32_t MILLISECONDS_IN_SECOND;
     static const uint32_t MILLISECONDS_IN_MINUTE;

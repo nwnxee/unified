@@ -80,16 +80,6 @@ struct CNWTileSurfaceMesh : CResHelper<CResWOK, 2016>
     CNWTileSurfaceMeshHashTableEntry * m_pcIntraTileHashTable;
     CNWTileSurfaceMeshLocalInfo m_pcIntraTileGenSuccessorsLocalInfo;
 
-    static const int32_t TRIADJ_UNKNOWN;
-    static const int32_t TRIADJ_TILE_END;
-    static const int32_t TRIADJ_NO_EDGE;
-    static const int32_t MAX_TILE_EXITS;
-    static const int32_t GOAL_TILE_EXIT;
-    static const int32_t UNKNOWN_TILE_EXIT;
-    static const int32_t TIMEUNIT_NODE_EXPANSION;
-    static const int32_t TIMEUNIT_NODE_ALTERNATIVE_GENERATION;
-    static const float INTRATILE_ESTIMATE_INCREMENT;
-    static const float INTRATILE_ESTIMATE_MULTIPLIER;
     static int64_t m_nLOSMaterials;
 
     CNWTileSurfaceMesh();

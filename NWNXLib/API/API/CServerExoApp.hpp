@@ -15,7 +15,6 @@
 #include "List.hpp"
 #include "NWSync_Advertisement.hpp"
 #include "OBJECT_ID.hpp"
-#include "Support.hpp"
 
 struct CCampaignDB;
 struct CConnectionLib;
@@ -70,7 +69,7 @@ struct CServerExoApp : CBaseExoApp
     virtual void GetExtendedServerInfo(class CExtendedServerInfo* pInfo);
     CNWSModule * GetModule();
     CExoString GetModuleName();
-    BOOL SaveGame(uint32_t nSlot, CExoString & sSaveName, CExoString & sModuleName, CNWSPlayer * pPlayer = nullptr, BOOL bAutoSave = false, CExoString & sOverwriteName = g_sDefaultOverwriteName);
+    BOOL SaveGame(uint32_t nSlot, CExoString & sSaveName, CExoString & sModuleName, CNWSPlayer * pPlayer, BOOL bAutoSave, CExoString & sOverwriteName);
     BOOL LoadGame(uint32_t nSlot, CExoString & sSaveName, CExoString & sModuleName, CNWSPlayer * pPlayer = nullptr);
     BOOL StartNewModule(CExoString & sModuleName);
     void SetMoveToModulePending(BOOL bPending);

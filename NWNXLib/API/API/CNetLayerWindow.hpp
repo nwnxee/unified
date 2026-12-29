@@ -67,7 +67,6 @@ struct CNetLayerWindow
     static const uint32_t MAX_SEQUENCE;
     static const uint32_t NUM_BUFFERS;
     static const uint32_t MAX_TIMEOUT_LOWRES_COUNT;
-    static const uint32_t MAX_FAUX_NAGLE_LOWRES_COUNT;
     static const uint32_t DEFAULT_ACK_TIMEOUT;
     static const uint32_t DEFAULT_FAUX_NAGLE_TIMEOUT;
     static const uint32_t DEFAULT_PACKET_TIMEOUT;
@@ -102,7 +101,6 @@ struct CNetLayerWindow
     BOOL UnpacketizeFullMessages(BOOL bHighPriority);
     void DoubleOutgoingBufferSize();
     void CutOutgoingBufferSize();
-    BOOL HasQueuedMessages();
 
 #ifdef NWN_CLASS_EXTENSION_CNetLayerWindow
     NWN_CLASS_EXTENSION_CNetLayerWindow

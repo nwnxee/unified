@@ -68,7 +68,6 @@ struct JsonEngineStructure : SharedPtrEngineStructure<JsonEngineStructureShared>
     JsonEngineStructure();
     JsonEngineStructure(const json& j, const CExoString& err = "");
     JsonEngineStructure(json&& j, CExoString&& err);
-    JsonEngineStructure* VMDeepCopy() const;
     void SaveToGFF(CResGFF* g, CResStruct* s) override;
     void LoadFromGff(CResGFF* g, CResStruct* s) override;
     CExoString GetError() const;
