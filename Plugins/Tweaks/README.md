@@ -69,6 +69,7 @@ Tweaks stuff. See below.
 | `NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH` | true or false | An open inventory panel whose owner is not (or no longer) a creature is closed instead of crashing the server. |
 | `NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH` | true or false | A creature jumping to another area while linked to an area of effect that is in no area no longer crashes the server. |
 | `NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS` | true or false | Removing an item property (e.g. unequipping a True Seeing or darkvision item while Darkness has left an inactive blindness) no longer frees one of its effects twice, which crashes the server. |
+| `NWNX_TWEAKS_KEEP_CAMERA_HEIGHT` | true or false (default: true) | The height set with `SetCameraHeight()` is kept when a player's own body is sent to them anew (a new appearance or phenotype, changed armour, some jumps). The client then puts the camera back to its own height, and a script can only set it again a moment later, so the view flashed or stayed wrong. `AttachCamera()` and a new area still reset it. |
 
 ## Environment variable values
 
