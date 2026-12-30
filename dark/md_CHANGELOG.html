@@ -144,6 +144,7 @@ New Plugins</h4>
 <ul>
 <li>Watchcat: Improved hang detection. When the main loop stalls, Watchcat repeatedly samples the main thread’s callstack, aggregates the most frequent stacks, and logs them to pinpoint the cause. Stalls that never recover force a fatal shutdown. Do not run alongside the Watchdog: They really don't get along.</li>
 <li>ItemAppearance: Lists the appearances an item can take, with blacklist and sync rules, and gets the next, previous or a random one for simple items and weapons.</li>
+<li>TestPlayer: Fake players for headless test servers. Turns a creature into a player character with no client behind it, so PC-only scripts can be tested without anyone logging in. Does nothing unless <code>NWNX_TESTPLAYER_ENABLE</code> is set.</li>
 </ul>
 <h4><a class="anchor" id="autotoc_md13"></a>
 New NWScript Functions</h4>
@@ -1788,7 +1789,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Wed Dec 30 2026 21:08:25 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 30 2026 22:57:46 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
