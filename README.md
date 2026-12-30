@@ -92,15 +92,19 @@ As of NWN:EE Release 8193 it is possible to run `nwserver-linux` and NWNX:EE on 
 
 Please note that you need a modern C++17 compatible compiler to build NWNX:EE. The code is confirmed to build on GCC 7.4+, Clang 5.0+ might work but is not supported. It may be possible to build on an older compiler.
 
+You also need CMake 3.25 or newer, and Ninja (`ninja-build` on Debian and Ubuntu) for the presets.
+
 Each plugin may have one or more dependencies that must be satisfied in order to build that plugin. Refer to each individual plugin's CMakeLists.txt to determine their dependencies.
 
 To build the typical way:
 
 - Execute: `./Scripts/buildnwnx.sh`
 
-Or, if you want to compile manually:
+Or, with the CMake presets:
 
-- Execute: `mkdir build-nwnx && cd build-nwnx && cmake .. && make`
+- Execute: `cmake --workflow --preset release` (or `sanitize` for the address and undefined behaviour sanitizers)
+
+The plugins are written to `Binaries` in both cases. For your own settings, add presets to `CMakeUserPresets.json`, which git ignores.
 
 ## Compiling NWNX:EE (docker)
 

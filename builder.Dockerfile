@@ -9,6 +9,7 @@ RUN buildDeps="build-essential \
     ssh-client \
     zip \
     cmake \
+    ninja-build \
     gperf \
     gcc \
     g++ \

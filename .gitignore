@@ -12,7 +12,7 @@ cmake-build-*/
 .vs/
 out/
 CMakeSettings.json
-CMakePresets.json
+CMakeUserPresets.json
 .cache/
 Build/
 
