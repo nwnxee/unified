@@ -1,6 +1,7 @@
 #include "nwnx.hpp"
 
 #include "API/CAppManager.hpp"
+#include "API/CNWReentrantServerStats.hpp"
 #include "API/CServerExoAppInternal.hpp"
 #include "API/CVirtualMachine.hpp"
 #include "Globals.hpp"

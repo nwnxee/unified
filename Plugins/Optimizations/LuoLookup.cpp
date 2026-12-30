@@ -7,6 +7,7 @@
 #include "API/CNWSCreature.hpp"
 #include "API/CNWSArea.hpp"
 #include "API/CNWSPlaceable.hpp"
+#include "API/CLastUpdateObject.hpp"
 
 namespace Optimizations {
 

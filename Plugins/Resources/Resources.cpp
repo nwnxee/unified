@@ -2,11 +2,11 @@
 #include "API/CExoResMan.hpp"
 #include "API/CExoString.hpp"
 #include "API/CNWSModule.hpp"
-#include "API/CNWCSync.hpp"
+#include "API/NWSync_CNWCSync.hpp"
 #include "API/CNWRules.hpp"
-#include "API/SHA1.hpp"
+#include "API/Hash_SHA1.hpp"
 #include "API/HttpConnection.hpp"
-#include "API/NWSyncAdvertisement.hpp"
+#include "API/NWSync_Advertisement.hpp"
 #include "API/CExoStringList.hpp"
 
 #include <unistd.h>

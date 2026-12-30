@@ -1,5 +1,5 @@
 #include "nwnx.hpp"
-#include "API/Database.hpp"
+#include "API/NWSQLite_Database.hpp"
 #include "API/CNWRules.hpp"
 #include "API/C2DA.hpp"
 #include "API/CTwoDimArrays.hpp"

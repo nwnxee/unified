@@ -1,6 +1,6 @@
 #include "nwnx.hpp"
 #include "API/CNWSObject.hpp"
-#include "API/Database.hpp"
+#include "API/NWSQLite_Database.hpp"
 #include <random>
 
 using namespace NWNXLib;

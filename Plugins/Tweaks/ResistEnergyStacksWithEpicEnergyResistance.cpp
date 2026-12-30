@@ -1,7 +1,9 @@
 #include "nwnx.hpp"
 
 #include "API/CNWSCreature.hpp"
+#include "API/CNWSCreatureStats.hpp"
 #include "API/CNWRules.hpp"
+#include "API/Support.hpp"
 
 namespace Tweaks {
 
@@ -145,7 +147,7 @@ void ResistEnergyStacksWithEpicEnergyResistance()
                 auto it = Globals::Rules()->m_ruleset_2da_cache.find(hashedFeatLabel);
                 if (it != Globals::Rules()->m_ruleset_2da_cache.end())
                 {
-                    CachedRulesetEntry *epicResistanceEntry = &it->second;
+                    CNWRules::CachedRulesetEntry *epicResistanceEntry = &it->second;
                     int32_t resistance = Globals::Rules()->GetRulesetIntEntry(CRULES_HASHEDSTR("RESISTANCE_TO_ENERGY"), 5);
 
                     epicResistanceEntry->i += resistance;
