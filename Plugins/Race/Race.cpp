@@ -893,11 +893,12 @@ void Race::LoadRaceInfoHook(CNWRules *pRules)
 {
     s_LoadRaceInfoHook->CallOriginal<void>(pRules);
 
-    // Initialize the parent race to Invalid
+    // Initialize the parent race to Invalid. try_emplace: a rules reload (NWNX_Administration_ReloadRules) runs this
+    // again, and must keep the parent races the module already set.
     auto twoda = pRules->m_p2DArrays->GetCached2DA("RACIALTYPES", true);
     for (int raceId = 0; raceId < twoda->m_nNumRows; raceId++)
     {
-        g_plugin->m_RaceParent[raceId] = RacialType::Invalid;
+        g_plugin->m_RaceParent.try_emplace(raceId, RacialType::Invalid);
     }
 }
 
