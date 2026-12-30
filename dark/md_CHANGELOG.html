@@ -145,6 +145,7 @@ New Plugins</h4>
 <li>Watchcat: Improved hang detection. When the main loop stalls, Watchcat repeatedly samples the main thread’s callstack, aggregates the most frequent stacks, and logs them to pinpoint the cause. Stalls that never recover force a fatal shutdown. Do not run alongside the Watchdog: They really don't get along.</li>
 <li>ItemAppearance: Lists the appearances an item can take, with blacklist and sync rules, and gets the next, previous or a random one for simple items and weapons.</li>
 <li>TestPlayer: Fake players for headless test servers. Turns a creature into a player character with no client behind it, so PC-only scripts can be tested without anyone logging in. Does nothing unless <code>NWNX_TESTPLAYER_ENABLE</code> is set.</li>
+<li>Chess: Chess games in plugin memory (legal moves, check, mate, the draw rules, FEN and PGN, using the vendored header-only chess-library) and engine moves from a user-installed Stockfish, computed on a worker thread and delivered by polling or the <code>NWNX_ON_CHESS_BESTMOVE</code> event.</li>
 </ul>
 <h4><a class="anchor" id="autotoc_md13"></a>
 New NWScript Functions</h4>
@@ -168,6 +169,7 @@ New NWScript Functions</h4>
 <li>Item: RefreshInventoryWindow(), RefreshWieldedItems()</li>
 <li>Creature: SetItemVisibleWhileCasting()</li>
 <li>Item: SetArmorClassOverride(), GetArmorClassOverride(), ClearArmorClassOverride()</li>
+<li>Chess: NewGame(), EndGame(), MakeMove(), GetLegalMoves(), GetMoves(), GetFEN(), GetPGN(), GetStatus(), GetSideToMove(), GetPieceAt(), RequestBestMove(), GetBestMoveResult(), GetBestMoveState()</li>
 </ul>
 <h2><a class="anchor" id="autotoc_md14"></a>
 Changed</h2>
@@ -1789,7 +1791,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Wed Dec 30 2026 22:57:46 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 30 2026 22:58:33 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
