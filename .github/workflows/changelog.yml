@@ -1,0 +1,33 @@
+name: Changelog
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'changelog.d/**'
+      - 'CHANGELOG.md'
+      - 'Scripts/changelog.py'
+      - '.github/workflows/changelog.yml'
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'changelog.d/**'
+      - 'CHANGELOG.md'
+      - 'Scripts/changelog.py'
+      - '.github/workflows/changelog.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+    - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+
+    - name: Check the fragments
+      run: python3 Scripts/changelog.py check
+
+    - name: Fold them
+      run: python3 Scripts/changelog.py fold && git diff --stat
