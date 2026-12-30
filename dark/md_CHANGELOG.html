@@ -115,6 +115,7 @@ Added</h2>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_GRID_SEARCH_OUT_OF_BOUNDS</code> to keep the grid pathfinder (CNWSArea::PlotGridPath) from writing a searched mark outside its array, a heap overflow that crashes the server later, elsewhere.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_SKILL_CHECK_DISPLAY</code> to show skill checks with a DC over 127 with the real DC in the combat log.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_NUI_EVENT_CRASH</code> which fixes a server crash when a NUI event holds invalid UTF-8.</li>
+<li>Tweaks: added <code>NWNX_TWEAKS_FIX_MESSAGE_STRING_LENGTH</code> which fixes a server crash when a string in a client message is longer than the message.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS</code> which fixes a server crash when removing an item property frees one of its effects twice.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_SPLIT_ITEM_IN_FOREIGN_CONTAINER</code> which refuses to split a stack inside a container owned by another object, as the engine puts the new stack in the wrong inventory, and refuses splits of items with no owner.</li>
 <li>Tweaks: added <code>NWNX_TWEAKS_FIX_STALE_ITEMS_IN_ITEM_REPOSITORY</code> which fixes a server crash when an inventory holds an item ID that no longer resolves to an item.</li>
@@ -196,6 +197,7 @@ Removed</h2>
 <h2><a class="anchor" id="autotoc_md17"></a>
 Fixed</h2>
 <ul>
+<li>Events: client message reads stop at the end of the message; the <code>NWNX_ON_CLIENT_SET_DEVICE_PROPERTY_*</code> events report the property name lowercased, as the game stores it, and don't fire for a message without a whole property name.</li>
 <li>Optimizations: <code>CACHE_SCRIPTS</code> and <code>CACHE_SCRIPT_CHUNKS</code> key their caches by script name and chunk text instead of a 32-bit hash, so two names can no longer run each other's code, and drop cached scripts when ResMan's sources change (folders, haks, NWSync, overrides, compiler writes, files changed in a folder).</li>
 <li>Player: <code>PossessCreature()</code> with <code>bMindImmune = FALSE</code> now removes the possessor's mind immunity, and the immunity no longer stays after unpossessing when <code>PossessCreature()</code> was called from a spell script.</li>
 <li>Ruby: the plugin is skipped when the Ruby headers aren't found, instead of failing the build on <code>ruby.h</code>.</li>
@@ -1784,7 +1786,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Sun Dec 20 2026 18:41:04 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 30 2026 19:12:24 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
