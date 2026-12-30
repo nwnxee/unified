@@ -15,6 +15,7 @@
 #include "API/CServerInfo.hpp"
 #include "API/CFactionManager.hpp"
 #include "API/CNWSFaction.hpp"
+#include "API/CNWRules.hpp"
 
 #include <filesystem>
 #include <unordered_map>
@@ -365,4 +366,40 @@ NWNX_EXPORT ArgumentStack SetSaveable(ArgumentStack&& args)
     if (error)
         LOG_ERROR("SetSaveable: can't create %s%s: %s", sVault.c_str(), sFolder.c_str(), error.message().c_str());
     return true;
+}
+
+NWNX_EXPORT ArgumentStack LevelUp(ArgumentStack&& args)
+{
+    const auto oid = args.extract<ObjectID>();
+    const auto cls = args.extract<int32_t>();
+      ASSERT_OR_THROW(cls >= 0 && cls < Globals::Rules()->m_nNumClasses);
+    const auto skill = args.extract<int32_t>();
+      ASSERT_OR_THROW(skill < Globals::Rules()->m_nNumSkills);
+    const auto ranks = args.extract<int32_t>();
+      ASSERT_OR_THROW(ranks >= 0 && ranks <= 127);
+    if (!FindFake(oid))
+        return -1;
+    auto* pStats = Utils::AsNWSCreature(Utils::GetGameObject(oid))->m_pStats;
+
+    // What HandlePlayerToServerLevelUpMessage does with a client's choices.
+    auto* pLevelStats = new CNWLevelStats;
+    pLevelStats->m_nClass = cls;
+    pLevelStats->m_nAbilityGain = (pStats->GetLevel(false) + 1) % 4 ? 6 : 0;
+    pLevelStats->m_nHitDie = 1;
+    if (skill >= 0)
+        pLevelStats->SetSkillRankChange(skill, static_cast<char>(ranks));
+    uint8_t domain1 = 0, domain2 = 0, school = 0;
+    for (int i = 0; i < pStats->m_nNumMultiClasses; i++)
+    {
+        const auto& info = pStats->m_ClassInfo[i];
+        if (info.m_nClass != cls)
+            continue;
+        domain1 = info.m_nDomain[0];
+        domain2 = info.m_nDomain[1];
+        school = info.m_nSchool;
+    }
+    const auto error = static_cast<int32_t>(pStats->ValidateLevelUp(pLevelStats, domain1, domain2, school));
+    if (error)
+        delete pLevelStats; // the engine keeps an accepted one
+    return error;
 }

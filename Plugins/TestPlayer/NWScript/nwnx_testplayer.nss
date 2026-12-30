@@ -67,6 +67,15 @@ int NWNX_TestPlayer_GiveReputation(object oCreature);
 /// @return TRUE if oCreature had a fake player.
 int NWNX_TestPlayer_SetSaveable(object oCreature, int bSaveable = TRUE);
 
+/// @brief Level up a fake player as a client's level-up message does, through the server's own check of the choices.
+/// @remark It needs the XP for the level. One hit point is taken, no feats or spells, and the domains and school it has.
+/// @param oCreature The fake player's creature.
+/// @param nClass The class to take the level in.
+/// @param nSkill A skill to raise, or -1 for none.
+/// @param nRanks The ranks to add to it.
+/// @return 0 if the level was taken, the string reference of the reason if it was refused, or -1 if oCreature has no fake player.
+int NWNX_TestPlayer_LevelUp(object oCreature, int nClass, int nSkill = -1, int nRanks = 0);
+
 /// @}
 
 int NWNX_TestPlayer_Attach(object oCreature, string sPlayerName, string sCDKey)
@@ -141,5 +150,15 @@ int NWNX_TestPlayer_SetSaveable(object oCreature, int bSaveable = TRUE)
     NWNXPushInt(bSaveable);
     NWNXPushObject(oCreature);
     NWNXCall(NWNX_TestPlayer, "SetSaveable");
+    return NWNXPopInt();
+}
+
+int NWNX_TestPlayer_LevelUp(object oCreature, int nClass, int nSkill = -1, int nRanks = 0)
+{
+    NWNXPushInt(nRanks);
+    NWNXPushInt(nSkill);
+    NWNXPushInt(nClass);
+    NWNXPushObject(oCreature);
+    NWNXCall(NWNX_TestPlayer, "LevelUp");
     return NWNXPopInt();
 }
