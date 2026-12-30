@@ -19,6 +19,7 @@ add_plugin(Tweaks
     "FixInventoryPanelOwnerCrash.cpp"
     "FixItemPropertyRemovedStaleEffects.cpp"
     "FixNuiEventCrash.cpp"
+    "FixMessageStringLength.cpp"
     "FixSanctuaryTurnedHostile.cpp"
     "FixSkillCheckDisplay.cpp"
     "FixSplitItemInForeignContainer.cpp"
