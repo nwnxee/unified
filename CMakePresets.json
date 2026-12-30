@@ -1,0 +1,43 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "release",
+            "displayName": "Release (RelWithDebInfo)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "sanitize",
+            "displayName": "Release with address and undefined behaviour sanitizers",
+            "inherits": "release",
+            "cacheVariables": {
+                "SANITIZE_ADDRESS": "On",
+                "SANITIZE_UNDEFINED": "On"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "release", "configurePreset": "release" },
+        { "name": "sanitize", "configurePreset": "sanitize" }
+    ],
+    "workflowPresets": [
+        {
+            "name": "release",
+            "steps": [
+                { "type": "configure", "name": "release" },
+                { "type": "build", "name": "release" }
+            ]
+        },
+        {
+            "name": "sanitize",
+            "steps": [
+                { "type": "configure", "name": "sanitize" },
+                { "type": "build", "name": "sanitize" }
+            ]
+        }
+    ]
+}

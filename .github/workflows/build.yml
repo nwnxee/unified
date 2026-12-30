@@ -56,8 +56,9 @@ jobs:
         restore-keys: |
           gcc-ccache-
 
-    - name: Create Build Environment
-      run: cmake -E make_directory ${{runner.workspace}}/build
+    # Until the builder image is rebuilt with ninja-build.
+    - name: Install Ninja
+      run: command -v ninja || (apt-get update && apt-get install -y --no-install-recommends ninja-build)
 
     - name: Configure CMake
       shell: cmake -P {0}
@@ -65,9 +66,7 @@ jobs:
         set(ENV{PATH} "$ENV{GITHUB_WORKSPACE}:$ENV{PATH}")
         execute_process(
           COMMAND cmake
-            -S .
-            -B build
-            -D CMAKE_BUILD_TYPE=$ENV{BUILD_TYPE}
+            --preset release
             -D CMAKE_C_COMPILER_LAUNCHER=ccache
             -D CMAKE_CXX_COMPILER_LAUNCHER=ccache
           RESULT_VARIABLE result
@@ -89,7 +88,7 @@ jobs:
         execute_process(COMMAND ccache -p)
         execute_process(COMMAND ccache -z)
         execute_process(
-          COMMAND cmake --build build -j 4
+          COMMAND cmake --build --preset release -j 4
           RESULT_VARIABLE result
         )
         if (NOT result EQUAL 0)

@@ -12,7 +12,7 @@ while getopts "hcj:dst" o; do
         c) # Clean build - remove Binaries and re-execute cmake
             CLEAN=0
             ;;
-        j) # Concurrent job count for the make command
+        j) # Concurrent job count for the build
             JOBS="-j $OPTARG"
             ;;
         s) # Enable the address and undefined behaviour sanitisers
@@ -43,7 +43,7 @@ pushd ./build-nwnx
 
 cmake -D CMAKE_BUILD_TYPE=$BUILD_TYPE $SANITIZE ..
 
-make ${JOBS} all
+cmake --build . ${JOBS}
 
 popd
 

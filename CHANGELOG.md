@@ -77,6 +77,7 @@ https://github.com/nwnxee/unified/compare/build8193.37.13...HEAD
 - Race: the effect-apply hook no longer adds a child-race map entry for every new effect parameter or copies the child list, and does nothing when no child races are set.
 - ItemAppearance: `GetRandomWeaponAppearance()` caches each item class's choice lists, and returns -1 at once for an item class whose rules allow no weapon instead of searching for one on every call.
 - Optimizations: `NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG` no longer copies the tag on every lookup, add and remove, and keeps untagged objects in a list of their own so removing one is cheap.
+- Build: CMake 3.25 or newer is required. `CMakePresets.json` adds `release` and `sanitize` presets that build with Ninja: `cmake --workflow --preset release`. Personal presets go in `CMakeUserPresets.json`.
 
 ### Deprecated
 - N/A
