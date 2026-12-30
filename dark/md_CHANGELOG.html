@@ -184,6 +184,7 @@ Changed</h2>
 <li>ItemAppearance: <code>GetRandomWeaponAppearance()</code> caches each item class's choice lists, and returns -1 at once for an item class whose rules allow no weapon instead of searching for one on every call.</li>
 <li>Optimizations: <code>NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG</code> no longer copies the tag on every lookup, add and remove, and keeps untagged objects in a list of their own so removing one is cheap.</li>
 <li>Build: CMake 3.25 or newer is required. <code>CMakePresets.json</code> adds <code>release</code> and <code>sanitize</code> presets that build with Ninja: <code>cmake --workflow --preset release</code>. Personal presets go in <code>CMakeUserPresets.json</code>.</li>
+<li>Build: changelog entries are files in <code>changelog.d/</code>, folded into <code><a class="el" href="CHANGELOG_8md.html">CHANGELOG.md</a></code> by <code>Scripts/changelog.py</code>, so pull requests no longer conflict over the changelog.</li>
 </ul>
 <h2><a class="anchor" id="autotoc_md15"></a>
 Deprecated</h2>
@@ -1787,7 +1788,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Wed Dec 30 2026 20:57:52 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 30 2026 21:08:25 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
