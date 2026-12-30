@@ -9,7 +9,7 @@ if(DOXYGEN_FOUND)
     set(DOXYGEN_LAYOUT_FILE ${CMAKE_SOURCE_DIR}/docgen/DoxygenLayout.xml)
     set(DOXYGEN_FILE_PATTERNS *.nss;*.md)
     set(DOXYGEN_EXCLUDE_PATTERNS */*-nwnx/*; */Plugins/*/NWScript/*_t.nss; */Plugins/*/NWScript/*_t?.nss;
-                                 */Plugins/Redis/cpp_redis)
+                                 */Plugins/Redis/cpp_redis; */changelog.d/*)
     set(DOXYGEN_EXTENSION_MAPPING nss=C++)
     set(DOXYGEN_DISABLE_INDEX YES)
     set(DOXYGEN_SOURCE_BROWSER YES)

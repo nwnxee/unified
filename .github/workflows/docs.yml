@@ -25,6 +25,11 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
     - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0  # the changelog fold orders fragments by when they merged
+
+    - name: Fold the changelog fragments
+      run: python3 Scripts/changelog.py fold --keep
 
     - name: Cache Doxygen
       uses: actions/cache@v3
