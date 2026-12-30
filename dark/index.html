@@ -182,15 +182,17 @@ Running the server (Windows 10 WSL1)</h1>
 <h1><a class="anchor" id="autotoc_md690"></a>
 Compiling NWNX:EE (native)</h1>
 <p>Please note that you need a modern C++17 compatible compiler to build NWNX:EE. The code is confirmed to build on GCC 7.4+, Clang 5.0+ might work but is not supported. It may be possible to build on an older compiler.</p>
+<p>You also need CMake 3.25 or newer, and Ninja (<code>ninja-build</code> on Debian and Ubuntu) for the presets.</p>
 <p>Each plugin may have one or more dependencies that must be satisfied in order to build that plugin. Refer to each individual plugin's CMakeLists.txt to determine their dependencies.</p>
 <p>To build the typical way:</p>
 <ul>
 <li>Execute: <code>./Scripts/buildnwnx.sh</code></li>
 </ul>
-<p>Or, if you want to compile manually:</p>
+<p>Or, with the CMake presets:</p>
 <ul>
-<li>Execute: <code>mkdir build-nwnx &amp;&amp; cd build-nwnx &amp;&amp; cmake .. &amp;&amp; make</code></li>
+<li>Execute: <code>cmake --workflow --preset release</code> (or <code>sanitize</code> for the address and undefined behaviour sanitizers)</li>
 </ul>
+<p>The plugins are written to <code>Binaries</code> in both cases. For your own settings, add presets to <code>CMakeUserPresets.json</code>, which git ignores.</p>
 <h1><a class="anchor" id="autotoc_md691"></a>
 Compiling NWNX:EE (docker)</h1>
 <p>To build on Linux, MacOS, or Docker-Toolbox:</p>
@@ -247,7 +249,7 @@ Contact</h1>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Wed Dec 30 2026 19:12:24 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Wed Dec 30 2026 20:57:52 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
