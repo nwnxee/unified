@@ -228,7 +228,11 @@ Environment Variables</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>NWNX_TWEAKS_FIX_AOE_JUMP_WITHOUT_AREA_CRASH</code>   </td><td class="markdownTableBodyNone">true or false   </td><td class="markdownTableBodyNone">A creature jumping to another area while linked to an area of effect that is in no area no longer crashes the server.    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS</code>   </td><td class="markdownTableBodyNone">true or false   </td><td class="markdownTableBodyNone">Removing an item property (e.g. unequipping a True Seeing or darkvision item while Darkness has left an inactive blindness) no longer frees one of its effects twice, which crashes the server.   </td></tr>
+<td class="markdownTableBodyNone"><code>NWNX_TWEAKS_FIX_ITEM_PROPERTY_REMOVED_STALE_EFFECTS</code>   </td><td class="markdownTableBodyNone">true or false   </td><td class="markdownTableBodyNone">Removing an item property (e.g. unequipping a True Seeing or darkvision item while Darkness has left an inactive blindness) no longer frees one of its effects twice, which crashes the server.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>NWNX_TWEAKS_KEEP_CAMERA_HEIGHT</code>   </td><td class="markdownTableBodyNone">true or false (default: true)   </td><td class="markdownTableBodyNone">The height set with <code>SetCameraHeight()</code> is kept when a player's own body is sent to them anew (a new appearance or phenotype, changed armour, some jumps). The client then puts the camera back to its own height, and a script can only set it again a moment later, so the view flashed or stayed wrong. <code>AttachCamera()</code> and a new area still reset it.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>NWNX_TWEAKS_FIX_VISUAL_TRANSFORM_LERP_PROGRESS</code>   </td><td class="markdownTableBodyNone">true or false (default: true)   </td><td class="markdownTableBodyNone">A client that learns of a linear <code>SetObjectVisualTransform()</code> lerp after it began (e.g. the object comes into sight) joins it where it is instead of playing it from the start. Repeating lerps are unchanged.   </td></tr>
 </table>
 <h2><a class="anchor" id="autotoc_md666"></a>
 Environment variable values</h2>
@@ -363,7 +367,7 @@ NWNX_TWEAKS_FIX_CP1252_FROM_UTF8</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Thu Dec 31 2026 03:31:22 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Thu Dec 31 2026 03:55:00 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="dark/">Dark version</a>
 				</li>

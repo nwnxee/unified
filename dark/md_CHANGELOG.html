@@ -139,6 +139,8 @@ Added</h2>
 <li>Optimizations: added <code>NWNX_OPTIMIZATIONS_GET_OBJECT_BY_TAG</code> to keep the tag lookup table in a hash map, which makes <code>GetObjectByTag()</code> and adding or removing tagged objects faster on modules with many objects.</li>
 <li>Item: added <code>NWNX_ITEM_ARMOR_AC_OVERRIDE</code> and <code>NWNX_Item_{Set|Get|Clear}ArmorClassOverride()</code> so an armour keeps its base AC (and with it max Dex, check penalty, spell failure, weight and cost) whatever chest part it shows.</li>
 <li>Events: added events <code>NWNX_ON_INPUT_DRIVE_{BEFORE|AFTER}</code> which fire when the movement keys a player holds change; skipping stops the sideways movement.</li>
+<li>Tweaks: added <code>NWNX_TWEAKS_FIX_VISUAL_TRANSFORM_LERP_PROGRESS</code> (default on) so a client joins a linear visual transform lerp where it is instead of at its start.</li>
+<li>Tweaks: added <code>NWNX_TWEAKS_KEEP_CAMERA_HEIGHT</code> (default on) so the height set with <code>SetCameraHeight()</code> is kept when a player's own body is sent to them anew.</li>
 </ul>
 <h4><a class="anchor" id="autotoc_md12"></a>
 New Plugins</h4>
@@ -1792,7 +1794,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Thu Dec 31 2026 03:31:22 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Thu Dec 31 2026 03:55:01 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
