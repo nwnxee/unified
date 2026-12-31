@@ -1246,6 +1246,21 @@ _______________________________________
           ApplyEffectToObject(DURATION_TYPE_PERMANENT, EffectVisualEffect(VFX_DUR_CUTSCENE_INVISIBILITY), oBoulder);
 
 _______________________________________
+    ## Input Drive Events
+    - NWNX_ON_INPUT_DRIVE_BEFORE
+    - NWNX_ON_INPUT_DRIVE_AFTER
+
+    `OBJECT_SELF` = The player
+
+    Event Data Tag        | Type   | Notes
+    ----------------------|--------|-------
+    FLAGS                 | int    | The movement keys now held: 1 = walk forward, 2 = back, 3 = run forward, 4 = sidestep left, 8 = sidestep right, 16 = turn left, 32 = turn right
+
+    @note Fires when the held keys change. Letting go of any key gives 0, then the keys still held, if any.
+    @note Skipping the BEFORE event stops only the sideways movement, until the next change.
+    @note Doesn't fire while the creature can't move, nor for sidesteps in combat.
+
+_______________________________________
     ## Input Keyboard Events
     - NWNX_ON_INPUT_TOGGLE_PAUSE_BEFORE
     - NWNX_ON_INPUT_TOGGLE_PAUSE_AFTER
@@ -2156,6 +2171,8 @@ const string NWNX_ON_INPUT_CAST_SPELL_BEFORE = "NWNX_ON_INPUT_CAST_SPELL_BEFORE"
 const string NWNX_ON_INPUT_CAST_SPELL_AFTER = "NWNX_ON_INPUT_CAST_SPELL_AFTER";
 const string NWNX_ON_INPUT_KEYBOARD_BEFORE = "NWNX_ON_INPUT_KEYBOARD_BEFORE";
 const string NWNX_ON_INPUT_KEYBOARD_AFTER = "NWNX_ON_INPUT_KEYBOARD_AFTER";
+const string NWNX_ON_INPUT_DRIVE_BEFORE = "NWNX_ON_INPUT_DRIVE_BEFORE";
+const string NWNX_ON_INPUT_DRIVE_AFTER = "NWNX_ON_INPUT_DRIVE_AFTER";
 const string NWNX_ON_INPUT_TOGGLE_PAUSE_BEFORE = "NWNX_ON_INPUT_TOGGLE_PAUSE_BEFORE";
 const string NWNX_ON_INPUT_TOGGLE_PAUSE_AFTER = "NWNX_ON_INPUT_TOGGLE_PAUSE_AFTER";
 const string NWNX_ON_OBJECT_LOCK_BEFORE = "NWNX_ON_OBJECT_LOCK_BEFORE";
