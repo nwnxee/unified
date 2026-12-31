@@ -11,6 +11,7 @@ Functions and variables to control stacking of multiple bonuses of the same type
 * `NWNX_NOSTACK_ALWAYS_STACK_PENALTIES`: true or false. Defaults to false.
 * `NWNX_NOSTACK_SEPARATE_INVALID_OID_EFFECTS`: true or false. Defaults to false.
 * `NWNX_NOSTACK_IGNORE_SUPERNATURAL_INNATE`: true or false. Defaults to false.
+* `NWNX_NOSTACK_DAMAGE`: 0 or 1. Defaults to 0. See below.
 
 ### NWNX_NOSTACK_*
 
@@ -65,3 +66,23 @@ that don't give a bonus effect (i.e. healing or damaging spells) or add a dummy 
 ### NWNX_NOSTACK_IGNORE_SUPERNATURAL_INNATE
 Set this value to true if you want to ignore your stacking rules for Supernatural Innate effects. This is the type of effect used in the
 Race, SkillRanks and Feat plugins.
+
+### NWNX_NOSTACK_DAMAGE
+Controls how weapon damage bonuses of the same damage type combine. By default the engine keeps only the one with the
+highest rank in `iprp_damagecost.2da` per damage type, so a +4 warhammer with a 1d4 bludgeoning bonus deals the same as
+a plain +4 warhammer.
+
+| Value | Description |
+|---:|----|
+| 0 | Default value, vanilla behavior. |
+| 1 | Every damage bonus property (Damage Bonus and its vs. alignment group, race and specific alignment variants, ammunition and creature weapons included) adds to the highest enhancement bonus. |
+
+Enhancement bonuses never add to each other: the highest one counts, whether it comes from the item or a spell such as
+Greater Magic Weapon. A weapon damage effect counts as an enhancement when the item property it was applied from is an
+Enhancement Bonus or one of its vs. variants; any other weapon damage effect adds. Race, alignment, hand and elemental
+filters, damage immunity and resistance (applied once to each damage type's total), critical hits (each bonus is rolled
+again per multiplier), maximized damage and the damage bonus limit work as in the engine. Spell damage bonuses
+(`EffectDamageIncrease`) already add and are unchanged.
+The character sheet lists the weapon damage bonuses the same way: the highest enhancement and every other bonus.
+It also lists every `EffectDamageIncrease` without a spell id on its own, as combat adds them; the engine's sheet showed
+only the highest.
