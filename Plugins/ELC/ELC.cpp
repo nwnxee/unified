@@ -1568,8 +1568,8 @@ static auto s_ValidateCharacter = Hooks::HookFunction(&CNWSPlayer::ValidateChara
                             }
                         }
 
-                        // Check Opposition School
-                        if (pClassLeveledUpIn->m_bSpellbookRestricted && pClassLeveledUpIn->m_bNeedsToMemorizeSpells)
+                        // Check Opposition School. The client gives a new wizard every cantrip, whatever the school.
+                        if (nSpellLevel != 0 && pClassLeveledUpIn->m_bSpellbookRestricted && pClassLeveledUpIn->m_bNeedsToMemorizeSpells)
                         {
                             uint8_t nSchool = pCreatureStats->GetSchool(nMultiClassLeveledUpIn);
 
