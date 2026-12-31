@@ -17,6 +17,11 @@
 #include "API/CExoLinkedListNode.hpp"
 #include "API/CNWSModule.hpp"
 #include "API/CNWSPlayerTURD.hpp"
+#include "API/C2DA.hpp"
+#include "API/CNWPlaceMeshManager.hpp"
+#include "API/CNWPlaceableSurfaceMesh.hpp"
+#include "API/CTwoDimArrays.hpp"
+#include <algorithm>
 #include <unistd.h>
 #include <csignal>
 
@@ -615,10 +620,41 @@ NWNX_EXPORT ArgumentStack SetDebugValue(ArgumentStack&& args)
     return {};
 }
 
+// The engine sizes its walkmesh list from placeables.2da once, and keeps a row's mesh for good.
+static void RefreshPlaceableWalkMeshes()
+{
+    auto *pMeshes = Globals::AppManager()->m_pServerExoApp->GetPlaceMeshManager();
+    auto *pPlaceables = Globals::Rules()->m_p2DArrays->GetPlaceablesTable();
+    if (!pMeshes || !pMeshes->m_pSurfaceMeshLoaded || !pPlaceables)
+        return;
+
+    const int32_t nOld = pMeshes->m_nArraySize;
+    for (int32_t i = 0; i < nOld; i++)
+    {
+        auto *pMesh = pMeshes->m_pSurfaceMeshLoaded[i];
+        CExoString sModel;
+        if (!pMesh || !pPlaceables->GetCExoStringEntry(i, "ModelName", &sModel))
+            continue;
+        // Not deleted: placeables already standing may use it.
+        if (pMesh->m_cResRef != CResRef(sModel))
+            pMeshes->m_pSurfaceMeshLoaded[i] = nullptr;
+    }
+
+    if (pPlaceables->m_nNumRows > nOld)
+    {
+        auto **ppLoaded = new CNWPlaceableSurfaceMesh*[pPlaceables->m_nNumRows]();
+        std::copy_n(pMeshes->m_pSurfaceMeshLoaded, nOld, ppLoaded);
+        delete[] pMeshes->m_pSurfaceMeshLoaded;
+        pMeshes->m_pSurfaceMeshLoaded = ppLoaded;
+        pMeshes->m_nArraySize = pPlaceables->m_nNumRows;
+    }
+}
+
 NWNX_EXPORT ArgumentStack ReloadRules(ArgumentStack&&)
 {
     LOG_NOTICE("Reloading rules!");
     Globals::Rules()->ReloadAll();
+    RefreshPlaceableWalkMeshes();
     return {};
 }
 
