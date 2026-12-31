@@ -6,6 +6,7 @@
 #include "Services/Metrics/Resamplers.hpp"
 #include "Targets/AIMasterUpdates.hpp"
 #include "Targets/MainLoop.hpp"
+#include "Targets/Memory.hpp"
 #include "Targets/NetLayer.hpp"
 #include "Targets/NetMessages.hpp"
 #include "Targets/ObjectAIUpdates.hpp"
@@ -15,6 +16,7 @@
 #include "Targets/Scripts.hpp"
 #include "Timing.hpp"
 
+#include <algorithm>
 #include <queue>
 #include <stack>
 
@@ -77,6 +79,12 @@ Profiler::Profiler(Services::ProxyServiceList* services)
     if (Config::Get<bool>("ENABLE_MAIN_LOOP", true))
     {
         m_mainLoop = std::make_unique<MainLoop>(g_metrics);
+    }
+
+    if (Config::Get<bool>("ENABLE_MEMORY", true))
+    {
+        const auto interval = std::max<uint32_t>(1, Config::Get<uint32_t>("MEMORY_INTERVAL", 60));
+        m_memory = std::make_unique<Memory>(g_metrics, std::chrono::seconds(interval));
     }
 
     if (Config::Get<bool>("ENABLE_NET_LAYER", true))

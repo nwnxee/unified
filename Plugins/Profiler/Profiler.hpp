@@ -8,6 +8,7 @@ namespace Profiler {
 
 class AIMasterUpdates;
 class MainLoop;
+class Memory;
 class NetLayer;
 class NetMessages;
 class ObjectAIUpdates;
@@ -25,6 +26,7 @@ public:
 private:
     std::unique_ptr<AIMasterUpdates> m_aiMasterUpdates;
     std::unique_ptr<MainLoop> m_mainLoop;
+    std::unique_ptr<Memory> m_memory;
     std::unique_ptr<NetLayer> m_netLayer;
     std::unique_ptr<NetMessages> m_netMessages;
     std::unique_ptr<ObjectAIUpdates> m_objectAIUpdates;
