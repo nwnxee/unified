@@ -15,6 +15,7 @@
 #include "API/CNWSInventory.hpp"
 #include "API/CNWSPlayerInventoryGUI.hpp"
 #include "API/CNWSPlayerLUOInventory.hpp"
+#include "API/CLastUpdateObject.hpp"
 #include "API/CNWBaseItem.hpp"
 #include "API/CNWBaseItemArray.hpp"
 #include "API/CNWSRules.hpp"

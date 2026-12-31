@@ -9,6 +9,7 @@
 #include "API/CNWSItem.hpp"
 #include "API/CNWSRules.hpp"
 #include "API/CTwoDimArrays.hpp"
+#include "API/C2DA.hpp"
 
 #include <cmath>
 

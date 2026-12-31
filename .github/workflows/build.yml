@@ -56,10 +56,6 @@ jobs:
         restore-keys: |
           gcc-ccache-
 
-    # Until the builder image is rebuilt with ninja-build.
-    - name: Install Ninja
-      run: command -v ninja || (apt-get update && apt-get install -y --no-install-recommends ninja-build)
-
     - name: Configure CMake
       shell: cmake -P {0}
       run: |

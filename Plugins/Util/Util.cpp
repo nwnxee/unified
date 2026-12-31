@@ -24,6 +24,7 @@
 #include "API/CNWSArea.hpp"
 #include "API/CNWSModule.hpp"
 #include "API/NWMODULEENTRYINFO.hpp"
+#include "API/Support.hpp"
 
 #include <string>
 #include <cstdio>
@@ -411,10 +412,10 @@ NWNX_EXPORT ArgumentStack SetInstructionLimit(ArgumentStack&& args)
     {
         // We queue it on the main thread so it'll reset after the current script is done executing
         Tasks::QueueOnMainThread(
-            [](){ Globals::VirtualMachine()->m_nInstructionLimit = defaultInstructionLimit; });
+            [](){ const_cast<uint32_t&>(Globals::VirtualMachine()->m_nInstructionLimit) = defaultInstructionLimit; });
     }
     else
-        Globals::VirtualMachine()->m_nInstructionLimit = limit;
+        const_cast<uint32_t&>(Globals::VirtualMachine()->m_nInstructionLimit) = limit;
 
     return {};
 }

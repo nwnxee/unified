@@ -96,7 +96,7 @@ static Hooks::Hook s_SendServerToPlayerChatMessageHook = Hooks::HookFunction(
                             if (auto customHearingDistance = pListenerCreature->nwnxGet<float>("HEARING_DISTANCE:" + std::to_string(nChatMessageType)))
                                 distance = *customHearingDistance;
 
-                            float vSquared = Vector::MagnitudeSquared(pListenerCreature->m_vPosition - speakerPos);
+                            float vSquared = magnitudeSquared(pListenerCreature->m_vPosition - speakerPos);
 
                             if (pSpeakerArea == pListenerCreature->GetArea() && vSquared <= distance * distance)
                             {

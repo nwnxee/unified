@@ -26,6 +26,7 @@
 #include "API/CScriptLocation.hpp"
 #include "API/CExoString.hpp"
 #include "API/CExoArrayList.hpp"
+#include "API/CLastUpdateObject.hpp"
 #include "../Core/NWNXCore.hpp"
 #include "API/CNWSPlayer.hpp"
 

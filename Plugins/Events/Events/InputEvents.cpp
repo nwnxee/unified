@@ -4,6 +4,11 @@
 #include "API/CNWSCreature.hpp"
 #include "API/CAppManager.hpp"
 #include "API/CServerExoApp.hpp"
+#include "API/CServerExoAppInternal.hpp"
+#include "API/CPathfindInformation.hpp"
+#include "API/CLastUpdateObject.hpp"
+
+#include <chrono>
 
 namespace Events {
 
@@ -17,6 +22,7 @@ static Hooks::Hook s_AddMoveToPointActionToFrontHook;
 static Hooks::Hook s_AddCastSpellActionsHook;
 static Hooks::Hook s_HandlePlayerToServerInputMessageHook;
 static Hooks::Hook s_HandlePlayerToServerInventoryMessageHook;
+static Hooks::Hook s_MainLoopHook;
 
 static int32_t HandlePlayerToServerInputWalkToWaypointHook(CNWSMessage*, CNWSPlayer*);
 static int32_t AddAttackActionsHook(CNWSCreature*, ObjectID, int32_t, int32_t, int32_t);
@@ -26,6 +32,7 @@ static int32_t AddCastSpellActionsHook(CNWSCreature*, uint32_t, int32_t, int32_t
                                        int32_t, int32_t, int32_t, uint8_t, int32_t, int32_t, int32_t, uint8_t);
 static int32_t HandlePlayerToServerInputMessageHook(CNWSMessage*, CNWSPlayer*, uint8_t);
 static int32_t HandlePlayerToServerInventoryMessageHook(CNWSMessage*, CNWSPlayer*, uint8_t);
+static int32_t MainLoopHook(CServerExoAppInternal*);
 
 void InputEvents() __attribute__((constructor));
 void InputEvents()
@@ -52,7 +59,11 @@ void InputEvents()
                                                  &AddCastSpellActionsHook, Hooks::Order::Early);
     });
 
-    InitOnFirstSubscribe("NWNX_ON_INPUT_(KEYBOARD|TOGGLE_PAUSE|EMOTE)_.*", []() {
+    InitOnFirstSubscribe("NWNX_ON_INPUT_DRIVE_.*", []() {
+        s_MainLoopHook = Hooks::HookFunction(&CServerExoAppInternal::MainLoop, &MainLoopHook, Hooks::Order::Early);
+    });
+
+    InitOnFirstSubscribe("NWNX_ON_INPUT_(KEYBOARD|DRIVE|TOGGLE_PAUSE|EMOTE)_.*", []() {
         s_HandlePlayerToServerInputMessageHook = Hooks::HookFunction(
                 &CNWSMessage::HandlePlayerToServerInputMessage,
                 &HandlePlayerToServerInputMessageHook, Hooks::Order::Early);
@@ -207,6 +218,79 @@ int32_t AddCastSpellActionsHook(CNWSCreature *pCreature, uint32_t nSpellId, int3
     return retVal;
 }
 
+static constexpr uint8_t DRIVE_STRAFE = 0x04 | 0x08; // left and right
+
+struct DriveState
+{
+    uint8_t nFlags = 0;
+    bool bNoStrafe = false;
+};
+// Only holds creatures whose player has a movement key down.
+static std::unordered_map<ObjectID, DriveState> s_driveStates;
+
+int32_t MainLoopHook(CServerExoAppInternal *pThis)
+{
+    static std::chrono::steady_clock::time_point s_last;
+    const auto now = std::chrono::steady_clock::now();
+    if (s_driveStates.empty() || now - s_last < std::chrono::milliseconds(25))
+        return s_MainLoopHook->CallOriginal<int32_t>(pThis);
+    s_last = now;
+
+    auto *pServerExoApp = Globals::AppManager()->m_pServerExoApp;
+    for (auto it = s_driveStates.begin(); it != s_driveStates.end();)
+    {
+        auto *pCreature = Utils::AsNWSCreature(Utils::GetGameObject(it->first));
+        auto *pPlayer = pCreature ? pServerExoApp->GetClientObjectByObjectId(it->first) : nullptr;
+        // Logged out or controlling another creature: no key release will come for this one.
+        if (!pPlayer)
+        {
+            it = s_driveStates.erase(it);
+            continue;
+        }
+
+        auto *pLUO = it->second.bNoStrafe ? pPlayer->GetLastUpdateObject(it->first) : nullptr;
+        if (pLUO && pCreature->m_pcPathfindInformation)
+        {
+            // The client sidesteps on its own, again every 0.25 s; path number 0 makes it take the server's path instead.
+            pCreature->m_pcPathfindInformation->m_nClientPathNumber = 0;
+            pLUO->m_vPosition = {};
+            pLUO->m_vWalkTo = {};
+            pLUO->m_nPlayerPathNumber = 0xFF;
+            pLUO->m_nAnimation = -1;
+            pServerExoApp->GetNWSMessage()->SendServerToPlayerGameObjUpdate(pPlayer, it->first, 400);
+        }
+        ++it;
+    }
+
+    return s_MainLoopHook->CallOriginal<int32_t>(pThis);
+}
+
+// Returns false if the sideways movement has to be stopped.
+static bool SignalDrive(ObjectID oidPlayer, uint8_t nFlags)
+{
+    const auto it = s_driveStates.find(oidPlayer);
+    const auto state = it != s_driveStates.end() ? it->second : DriveState{};
+    if (state.nFlags == nFlags)
+        return !state.bNoStrafe;
+
+    auto PushAndSignal = [&](const std::string& ev) -> bool {
+        PushEventData("FLAGS", std::to_string(nFlags));
+
+        return SignalEvent(ev, oidPlayer);
+    };
+
+    const bool bNoStrafe = !PushAndSignal("NWNX_ON_INPUT_DRIVE_BEFORE") && (nFlags & DRIVE_STRAFE);
+
+    if (nFlags)
+        s_driveStates[oidPlayer] = {nFlags, bNoStrafe};
+    else
+        s_driveStates.erase(oidPlayer);
+
+    PushAndSignal("NWNX_ON_INPUT_DRIVE_AFTER");
+
+    return !bNoStrafe;
+}
+
 int32_t HandlePlayerToServerInputMessageHook(CNWSMessage *pMessage, CNWSPlayer *pPlayer, uint8_t nMinor)
 {
     static std::unordered_map<ObjectID, bool> skipDriveActionEvent;
@@ -243,12 +327,23 @@ int32_t HandlePlayerToServerInputMessageHook(CNWSMessage *pMessage, CNWSPlayer *
 
         case Constants::MessageInputMinor::DriveControl:
         {
+            const auto driveFlags = Utils::PeekMessage<uint8_t>(pMessage, 14);
+
+            // The hook is shared: s_MainLoopHook is only set once something subscribes to the drive events.
+            if (s_MainLoopHook && pMessage->m_nReadBufferPtr + 15 <= pMessage->m_nReadBufferSize &&
+                Utils::AsNWSCreature(Utils::GetGameObject(pPlayer->m_oidNWSObject)) &&
+                !SignalDrive(pPlayer->m_oidNWSObject, driveFlags))
+            {
+                auto *pData = pMessage->m_pnReadBuffer + pMessage->m_nReadBufferPtr;
+                pData[13] = 0; // path number
+                pData[14] &= ~DRIVE_STRAFE;
+            }
+
             if (skipDriveActionEvent[pPlayer->m_oidNWSObject])
                 return s_HandlePlayerToServerInputMessageHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
 
             int32_t retVal;
             std::string key;
-            auto driveFlags = Utils::PeekMessage<uint8_t>(pMessage, 14);
 
             switch (driveFlags)
             {
@@ -279,6 +374,8 @@ int32_t HandlePlayerToServerInputMessageHook(CNWSMessage *pMessage, CNWSPlayer *
         case Constants::MessageInputMinor::AbortDriveControl:
         {
             skipDriveActionEvent[pPlayer->m_oidNWSObject] = false;
+            if (s_MainLoopHook)
+                SignalDrive(pPlayer->m_oidNWSObject, 0);
             return s_HandlePlayerToServerInputMessageHook->CallOriginal<int32_t>(pMessage, pPlayer, nMinor);
         }
 

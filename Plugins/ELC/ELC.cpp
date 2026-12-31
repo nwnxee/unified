@@ -19,6 +19,8 @@
 #include "API/CNWSpell.hpp"
 #include "API/CNWSpellArray.hpp"
 #include "API/CTwoDimArrays.hpp"
+#include "API/C2DA.hpp"
+#include "API/Support.hpp"
 
 #include <set>
 #include <map>

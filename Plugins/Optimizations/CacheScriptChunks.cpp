@@ -4,6 +4,7 @@
 #include "API/CScriptCompiler.hpp"
 #include "API/CExoResMan.hpp"
 #include "API/CTlkTable.hpp"
+#include "API/DataBlock.hpp"
 
 namespace Optimizations {
 

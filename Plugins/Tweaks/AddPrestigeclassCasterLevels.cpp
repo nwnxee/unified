@@ -7,6 +7,7 @@
 #include "API/CServerExoAppInternal.hpp"
 #include "API/CNWSVirtualMachineCommands.hpp"
 #include "API/CTwoDimArrays.hpp"
+#include "API/C2DA.hpp"
 
 
 namespace Tweaks
