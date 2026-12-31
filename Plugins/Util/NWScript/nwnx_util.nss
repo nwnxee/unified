@@ -276,6 +276,22 @@ int NWNX_Util_UpdateResourceDirectory(string sAlias);
 /// @return TRUE if successful, FALSE on error.
 int NWNX_Util_SetStartingLocation(string sResRef, location locLocation, vector vDirection);
 
+/// @brief Reads what is waiting in a named pipe (FIFO), without waiting for more.
+/// @note The FIFO is created on first use in NWNX_UTIL_FIFO_DIR (default UserDirectory/fifo) and kept open
+/// for reading, so writers that open it blocking don't hang and nothing written between reads is lost.
+/// @param sFifo The FIFO's name: letters, digits, '_', '-' and '.', up to 64 characters, no leading '.'.
+/// @param nMax The most bytes to read, or -1 for all that is waiting. At most 1 MiB is read per call.
+/// @return The data, or "" if nothing is waiting or on error.
+string NWNX_Util_ReadFifo(string sFifo, int nMax = -1);
+
+/// @brief Writes sData to a named pipe (FIFO), without waiting.
+/// @note The FIFO is created on first use in NWNX_UTIL_FIFO_DIR. Nothing is written unless something has it open
+/// for reading. The write end stays open between calls, so a reader sees one stream and no EOF until it closes. Writes of up to 4096 bytes arrive whole; longer ones can interleave with other writers.
+/// @param sFifo The FIFO's name, as for NWNX_Util_ReadFifo().
+/// @param sData The data to write.
+/// @return The bytes written (less than sData's length if the pipe filled up), or -1 if nobody is reading or on error.
+int NWNX_Util_WriteFifo(string sFifo, string sData);
+
 /// @brief Print a string with no log decorations.
 /// @param sString String to print
 void NWNX_Util_RawPrint(string sString);
@@ -613,4 +629,20 @@ void NWNX_Util_RawPrint(string sString)
 {
     NWNXPushString(sString);
     NWNXCall(NWNX_Util, "RawPrint");
+}
+
+string NWNX_Util_ReadFifo(string sFifo, int nMax = -1)
+{
+    NWNXPushInt(nMax);
+    NWNXPushString(sFifo);
+    NWNXCall(NWNX_Util, "ReadFifo");
+    return NWNXPopString();
+}
+
+int NWNX_Util_WriteFifo(string sFifo, string sData)
+{
+    NWNXPushString(sData);
+    NWNXPushString(sFifo);
+    NWNXCall(NWNX_Util, "WriteFifo");
+    return NWNXPopInt();
 }
