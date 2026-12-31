@@ -243,6 +243,9 @@ Fixed</h2>
 <li>Core: Fixed the crash handler looping forever without a backtrace when it runs on a small signal stack, as it does with the .NET runtime loaded.</li>
 <li>Core: Fixed the crash handler hanging without a backtrace after a fault inside malloc or free (heap corruption): it no longer allocates.</li>
 <li>Tweaks: <code>NWNX_TWEAKS_FIX_INVENTORY_PANEL_OWNER_CRASH</code> closes the panel before the player's object update instead of while it is written, which threw away the update: a creature that left the game while a player had its inventory open stayed on that player's screen.</li>
+<li>Administration: <code><a class="el" href="group__admin.html#ga630c8b53f98ea80533a26108784aa31e" title="Reload all rules (2da stuff etc).">NWNX_Administration_ReloadRules()</a></code> now gives placeables.2da rows added or given another model by the reload their walkmesh.</li>
+<li>Race: <code><a class="el" href="group__admin.html#ga630c8b53f98ea80533a26108784aa31e" title="Reload all rules (2da stuff etc).">NWNX_Administration_ReloadRules()</a></code> no longer clears the parent races set with <code>NWNX_Race</code>.</li>
+<li>ELC: a specialist wizard is no longer refused for cantrips of the opposed school, which the client gives every new wizard.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md18"></a>
 8193.37.13</h1>
@@ -1795,7 +1798,7 @@ Fixed</h2>
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Thu Dec 31 2026 03:56:24 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Thu Dec 31 2026 03:57:40 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>
