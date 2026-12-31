@@ -1,5 +1,9 @@
 var NAVTREEINDEX17 =
 {
+"nwnx__chat_8nss_source.html":[4,0,3,3,0,0],
+"nwnx__chess_8nss.html":[4,0,3,4,1,0],
+"nwnx__chess_8nss_source.html":[4,0,3,4,1,0],
+"nwnx__consts_8nss.html":[4,0,1,0,0],
 "nwnx__consts_8nss_source.html":[4,0,1,0,0],
 "nwnx__core_8nss.html":[4,0,1,0,1],
 "nwnx__core_8nss_source.html":[4,0,1,0,1],
@@ -245,9 +249,5 @@ var NAVTREEINDEX17 =
 "nwnx__redis_8nss.html#a9f8067e15e30b67de09dbf15265ee0a3":[4,0,3,31,0,0,52],
 "nwnx__redis_8nss.html#aa06c1f9939f50ad8be2061beec1037d9":[4,0,3,31,0,0,67],
 "nwnx__redis_8nss.html#aa115536a39d70bc9b7d95181d0e04675":[4,0,3,31,0,0,201],
-"nwnx__redis_8nss.html#aa1a8c962748c1fa7cbb71d9cd21fe8d5":[4,0,3,31,0,0,141],
-"nwnx__redis_8nss.html#aa218f7637bdad0376c903ceb79f7e782":[4,0,3,31,0,0,192],
-"nwnx__redis_8nss.html#aa23ebd21a97de9f52059ac0ed997ebf0":[4,0,3,31,0,0,111],
-"nwnx__redis_8nss.html#aa474d2ac45393749daa014723818cf56":[4,0,3,31,0,0,119],
-"nwnx__redis_8nss.html#aa55c97cdf57d443ce2c2b37555b6a09e":[4,0,3,31,0,0,184]
+"nwnx__redis_8nss.html#aa1a8c962748c1fa7cbb71d9cd21fe8d5":[4,0,3,31,0,0,141]
 };

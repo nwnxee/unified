@@ -1,5 +1,9 @@
 var NAVTREEINDEX20 =
 {
+"structNWNX__EffectUnpacked.html#a85df1dde50a90a21f05b1733f14f9ce0":[0,14,2,21],
+"structNWNX__EffectUnpacked.html#a88077f7c3c07fc9e0dc34fe88a2de1b3":[0,14,2,29],
+"structNWNX__EffectUnpacked.html#a93c97b987314aa85431095de37e9be5e":[0,14,2,20],
+"structNWNX__EffectUnpacked.html#a93d6dc6ee232cd675bbde08e5e742f2d":[0,14,2,6],
 "structNWNX__EffectUnpacked.html#a9a5a594ffc65e33b8dc2a914668496b0":[0,14,2,32],
 "structNWNX__EffectUnpacked.html#aa78592d4b82d8395fe3552333271a315":[0,14,2,25],
 "structNWNX__EffectUnpacked.html#aaa72768f0647c1057c9417f82cccfd23":[0,14,2,36],

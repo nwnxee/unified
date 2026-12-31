@@ -1779,6 +1779,25 @@ Input Keyboard Events</h2>
 <p>location locPlayer = GetLocation(oPlayer); object oBoulder = CreateObject(OBJECT_TYPE_PLACEABLE, "plc_boulder", locPlayer, FALSE, "TESTPLC"); NWNX_Object_SetPosition(oPlayer, GetPositionFromLocation(locPlayer)); ApplyEffectToObject(DURATION_TYPE_PERMANENT, EffectVisualEffect(VFX_DUR_CUTSCENE_INVISIBILITY), oBoulder);</p>
 <hr  />
  <h2><a class="anchor" id="autotoc_md406"></a>
+Input Drive Events</h2>
+<ul>
+<li>NWNX_ON_INPUT_DRIVE_BEFORE</li>
+<li>NWNX_ON_INPUT_DRIVE_AFTER</li>
+</ul>
+<p><code>OBJECT_SELF</code> = The player</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Event Data Tag   </th><th class="markdownTableHeadNone">Type   </th><th class="markdownTableHeadNone">Notes    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">FLAGS   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">The movement keys now held: 1 = walk forward, 2 = back, 3 = run forward, 4 = sidestep left, 8 = sidestep right, 16 = turn left, 32 = turn right   </td></tr>
+</table>
+<dl class="section note"><dt>Note</dt><dd>Fires when the held keys change. Letting go of any key gives 0, then the keys still held, if any. </dd>
+<dd>
+Skipping the BEFORE event stops only the sideways movement, until the next change. </dd>
+<dd>
+Doesn't fire while the creature can't move, nor for sidesteps in combat.</dd></dl>
+<hr  />
+ <h2><a class="anchor" id="autotoc_md407"></a>
 Input Keyboard Events</h2>
 <ul>
 <li>NWNX_ON_INPUT_TOGGLE_PAUSE_BEFORE</li>
@@ -1793,7 +1812,7 @@ Input Keyboard Events</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>This event also fires when a non-dm player presses the spacebar.</dd></dl>
 <hr  />
- <h2><a class="anchor" id="autotoc_md407"></a>
+ <h2><a class="anchor" id="autotoc_md408"></a>
 Object Lock Events</h2>
 <ul>
 <li>NWNX_ON_OBJECT_LOCK_BEFORE</li>
@@ -1809,7 +1828,7 @@ Object Lock Events</h2>
 <td class="markdownTableBodyNone">ACTION_RESULT   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE/FALSE, only in _AFTER events   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md408"></a>
+ <h2><a class="anchor" id="autotoc_md409"></a>
 Object Unlock Events</h2>
 <ul>
 <li>NWNX_ON_OBJECT_UNLOCK_BEFORE</li>
@@ -1829,7 +1848,7 @@ Object Unlock Events</h2>
 <td class="markdownTableBodyNone">ACTION_RESULT   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE/FALSE, only in _AFTER events   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md409"></a>
+ <h2><a class="anchor" id="autotoc_md410"></a>
 UUID Collision Events</h2>
 <ul>
 <li>NWNX_ON_UUID_COLLISION_BEFORE</li>
@@ -1844,7 +1863,7 @@ UUID Collision Events</h2>
 </table>
 <p>Note: To get the existing object with <code>UUID</code> you can use GetObjectByUUID(), be aware that this event runs before the object is added to the world which means many functions (for example <code>GetArea(OBJECT_SELF)</code>) will not work.</p>
 <hr  />
- <h2><a class="anchor" id="autotoc_md410"></a>
+ <h2><a class="anchor" id="autotoc_md411"></a>
 Resource Events</h2>
 <ul>
 <li>NWNX_ON_RESOURCE_ADDED</li>
@@ -1864,7 +1883,7 @@ Resource Events</h2>
 </table>
 <p>Note: These events fire when a file gets added/removed/modified in resource folders like /nwnx, /development and those defined in the Custom Resman Definition File</p>
 <hr  />
- <h2><a class="anchor" id="autotoc_md411"></a>
+ <h2><a class="anchor" id="autotoc_md412"></a>
 ELC Events</h2>
 <ul>
 <li>NWNX_ON_ELC_VALIDATE_CHARACTER_BEFORE</li>
@@ -1873,7 +1892,7 @@ ELC Events</h2>
 <p><code>OBJECT_SELF</code> = The player</p>
 <p>Note: NWNX_ELC must be loaded for these events to work. The <code>_AFTER</code> event only fires if the character successfully completes validation.</p>
 <hr  />
- <h2><a class="anchor" id="autotoc_md412"></a>
+ <h2><a class="anchor" id="autotoc_md413"></a>
 Quickbar Events</h2>
 <ul>
 <li>NWNX_ON_QUICKBAR_SET_BUTTON_BEFORE</li>
@@ -1890,7 +1909,7 @@ Quickbar Events</h2>
 </table>
 <p>Note: Skipping the event does not prevent the client from changing the button clientside, the change won't however be saved to the bic file.</p>
 <hr  />
- <h2><a class="anchor" id="autotoc_md413"></a>
+ <h2><a class="anchor" id="autotoc_md414"></a>
 Calendar Events</h2>
 <ul>
 <li>NWNX_ON_CALENDAR_HOUR</li>
@@ -1910,7 +1929,7 @@ Calendar Events</h2>
 <td class="markdownTableBodyNone">NEW   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">The (Hour/Day/Month/Year) after the change. Not available in DAWN/DUSK.   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md414"></a>
+ <h2><a class="anchor" id="autotoc_md415"></a>
 Broadcast Spell Cast Events</h2>
 <ul>
 <li>NWNX_ON_BROADCAST_CAST_SPELL_BEFORE</li>
@@ -1949,7 +1968,7 @@ Broadcast Spell Cast Events</h2>
 <div class="line">}</div>
 </div><!-- fragment --> <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md415"></a>
+<h2><a class="anchor" id="autotoc_md416"></a>
 RunScript Debug Event</h2>
 <ul>
 <li>NWNX_ON_DEBUG_RUN_SCRIPT_BEFORE</li>
@@ -1966,7 +1985,7 @@ RunScript Debug Event</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>This event also runs for players that do not have permission to execute the command.</dd></dl>
 <hr  />
- <h2><a class="anchor" id="autotoc_md416"></a>
+ <h2><a class="anchor" id="autotoc_md417"></a>
 RunScriptChunk Debug Event</h2>
 <ul>
 <li>NWNX_ON_DEBUG_RUN_SCRIPT_CHUNK_BEFORE</li>
@@ -1985,7 +2004,7 @@ RunScriptChunk Debug Event</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>This event also runs for players that do not have permission to execute the command.</dd></dl>
 <hr  />
- <h2><a class="anchor" id="autotoc_md417"></a>
+ <h2><a class="anchor" id="autotoc_md418"></a>
 Play Visual Effect Event</h2>
 <ul>
 <li>NWNX_ON_DEBUG_PLAY_VISUAL_EFFECT_BEFORE</li>
@@ -2003,7 +2022,7 @@ Play Visual Effect Event</h2>
 <p>DURATION | float | TARGET_POSITION_X | float | Will be 0.0 when playing visual effects on an object TARGET_POSITION_Y | float | Will be 0.0 when playing visual effects on an object TARGET_POSITION_Z | float | Will be 0.0 when playing visual effects on an object</p>
 <dl class="section note"><dt>Note</dt><dd>This is the <code>dm_visualeffect</code> console command. <code>TARGET_OBJECT_ID</code> will be <code>OBJECT_INVALID</code> when playing visual effects at a position in an area.</dd></dl>
 <hr  />
- <h2><a class="anchor" id="autotoc_md418"></a>
+ <h2><a class="anchor" id="autotoc_md419"></a>
 Buy/Sell Store Events</h2>
 <ul>
 <li>NWNX_ON_STORE_REQUEST_BUY_BEFORE</li>
@@ -2026,7 +2045,7 @@ Buy/Sell Store Events</h2>
 </table>
 <dl class="section warning"><dt>Warning</dt><dd>RESULT in NWNX_ON_STORE_REQUEST_BUY_AFTER only fails if it's due to lack of gold. It will not fail if item does not fit in player's inventory. If you want to check and fail on that condition, you can do something like this in the NWNX_ON_STORE_REQUEST_BUY_AFTER event: ```c if (!GetBaseItemFitsInInventory(GetBaseItemType(oItem), oPlayer)) { NWNX_Events_SetEventResult("0"); return; } ```</dd></dl>
 <hr  />
- <h2><a class="anchor" id="autotoc_md419"></a>
+ <h2><a class="anchor" id="autotoc_md420"></a>
 Server Send Area Events</h2>
 <ul>
 <li>NWNX_ON_SERVER_SEND_AREA_BEFORE</li>
@@ -2042,7 +2061,7 @@ Server Send Area Events</h2>
 <td class="markdownTableBodyNone">PLAYER_NEW_TO_MODULE   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE if it's the player's first time logging into the server since a restart   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md420"></a>
+ <h2><a class="anchor" id="autotoc_md421"></a>
 Journal Open/Close Events</h2>
 <ul>
 <li>NWNX_ON_JOURNAL_OPEN_BEFORE</li>
@@ -2053,7 +2072,7 @@ Journal Open/Close Events</h2>
 <p><code>OBJECT_SELF</code> = The player</p>
 <p>Event Data Tag | Type | Notes -------------------&mdash;|-----&mdash;|----&mdash;</p>
 <hr  />
- <h2><a class="anchor" id="autotoc_md421"></a>
+ <h2><a class="anchor" id="autotoc_md422"></a>
 Input Emote Event</h2>
 <ul>
 <li>NWNX_ON_INPUT_EMOTE_BEFORE</li>
@@ -2068,7 +2087,7 @@ Input Emote Event</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>Some emotes have a voiceline that will still play when the event is skipped. These voicelines can be skipped in the NWNX_ON_QUICKCHAT_* event.</dd></dl>
 <hr  />
- <h2><a class="anchor" id="autotoc_md422"></a>
+ <h2><a class="anchor" id="autotoc_md423"></a>
 Combat Damage Resistance/Reduction Broken Event</h2>
 <ul>
 <li>NWNX_ON_COMBAT_DR_BROKEN_BEFORE</li>
@@ -2083,7 +2102,7 @@ Combat Damage Resistance/Reduction Broken Event</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>This event only fires when DR gets broken in combat.</dd></dl>
 <hr  />
- <h2><a class="anchor" id="autotoc_md423"></a>
+ <h2><a class="anchor" id="autotoc_md424"></a>
 Creature Unpossess Familiar Event</h2>
 <ul>
 <li>NWNX_ON_UNPOSSESS_FAMILIAR_BEFORE</li>
@@ -2097,7 +2116,7 @@ Creature Unpossess Familiar Event</h2>
 <td class="markdownTableBodyNone">FAMILIAR   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">The familiar. Convert to object with StringToObject()   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md424"></a>
+ <h2><a class="anchor" id="autotoc_md425"></a>
 Client Levelup Begin Event</h2>
 <ul>
 <li>NWNX_ON_CLIENT_LEVEL_UP_BEGIN_BEFORE</li>
@@ -2106,7 +2125,7 @@ Client Levelup Begin Event</h2>
 <p><code>OBJECT_SELF</code> = The player clicking the levelup button</p>
 <p>Event Data Tag | Type | Notes -------------------&mdash;|-----&mdash;|----&mdash;</p>
 <hr  />
- <h2><a class="anchor" id="autotoc_md425"></a>
+ <h2><a class="anchor" id="autotoc_md426"></a>
 Creature Possess Familiar Event</h2>
 <ul>
 <li>NWNX_ON_POSSESS_FAMILIAR_BEFORE</li>
@@ -2120,7 +2139,7 @@ Creature Possess Familiar Event</h2>
 <td class="markdownTableBodyNone">FAMILIAR   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">The familiar. Convert to object with StringToObject()   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md426"></a>
+ <h2><a class="anchor" id="autotoc_md427"></a>
 Player CharacterSheet Permitted Event</h2>
 <ul>
 <li>NWNX_ON_CHARACTER_SHEET_PERMITTED_BEFORE</li>
@@ -2135,7 +2154,7 @@ Player CharacterSheet Permitted Event</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>When skipping this event, be sure to set the event result. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md427"></a>
+<h2><a class="anchor" id="autotoc_md428"></a>
 Player CharacterSheet Open/Close Events</h2>
 <ul>
 <li>NWNX_ON_CHARACTER_SHEET_OPEN_BEFORE</li>
@@ -2151,7 +2170,7 @@ Player CharacterSheet Open/Close Events</h2>
 <td class="markdownTableBodyNone">TARGET   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">Convert to object with StringToObject()   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md428"></a>
+ <h2><a class="anchor" id="autotoc_md429"></a>
 Player Device Property Events</h2>
 <ul>
 <li>NWNX_ON_CLIENT_SET_DEVICE_PROPERTY_BEFORE</li>
@@ -2169,7 +2188,7 @@ Player Device Property Events</h2>
 <td class="markdownTableBodyNone">NEW_VALUE   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone"></td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md429"></a>
+ <h2><a class="anchor" id="autotoc_md430"></a>
 Input Drop Item Events</h2>
 <ul>
 <li>NWNX_ON_INPUT_DROP_ITEM_BEFORE</li>
@@ -2189,7 +2208,7 @@ Input Drop Item Events</h2>
 <td class="markdownTableBodyNone">POS_Z   </td><td class="markdownTableBodyNone">float   </td><td class="markdownTableBodyNone"></td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md430"></a>
+ <h2><a class="anchor" id="autotoc_md431"></a>
 Decrement Spell Count Events</h2>
 <ul>
 <li>NWNX_ON_DECREMENT_SPELL_COUNT_BEFORE</li>
@@ -2211,7 +2230,7 @@ Decrement Spell Count Events</h2>
 <td class="markdownTableBodyNone">CASTERLEVEL   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">Only returns for spell-like abilities   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md431"></a>
+ <h2><a class="anchor" id="autotoc_md432"></a>
 EventScript Events</h2>
 <ul>
 <li>NWNX_ON_RUN_EVENT_SCRIPT_BEFORE</li>
@@ -2229,7 +2248,7 @@ EventScript Events</h2>
 <dl class="section note"><dt>Note</dt><dd>This event should definitely be used with the Event ID Whitelist, which is turned on by default for this event. Until you add your EVENT_SCRIPT_ to the whitelist this event will not function: ```c NWNX_Events_SubscribeEvent("NWNX_ON_RUN_EVENT_SCRIPT_BEFORE", "creature_hb_ovr"); NWNX_Events_AddIDToWhitelist("NWNX_ON_RUN_EVENT_SCRIPT", EVENT_SCRIPT_MODULE_ON_HEARTBEAT); ``` </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Toggling the Whitelist to be off for this event will degrade performance. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md432"></a>
+<h2><a class="anchor" id="autotoc_md433"></a>
 Object Use Events (Placeables)</h2>
 <ul>
 <li>NWNX_ON_OBJECT_USE_BEFORE</li>
@@ -2243,7 +2262,7 @@ Object Use Events (Placeables)</h2>
 <td class="markdownTableBodyNone">OBJECT   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">The Object being used   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md433"></a>
+ <h2><a class="anchor" id="autotoc_md434"></a>
 Placeable Open Events (Placeables with inventory)</h2>
 <ul>
 <li>NWNX_ON_PLACEABLE_OPEN_BEFORE</li>
@@ -2259,7 +2278,7 @@ Placeable Open Events (Placeables with inventory)</h2>
 <td class="markdownTableBodyNone">BEFORE_SKIPPED   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE/FALSE, only in _AFTER events   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md434"></a>
+ <h2><a class="anchor" id="autotoc_md435"></a>
 Placeable Close Events (Placeables with inventory)</h2>
 <ul>
 <li>NWNX_ON_PLACEABLE_CLOSE_BEFORE</li>
@@ -2274,7 +2293,7 @@ Placeable Close Events (Placeables with inventory)</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>Skipping event is not allowed (since otherwise client UI will hang and be glitchy) <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md435"></a>
+<h2><a class="anchor" id="autotoc_md436"></a>
 Broadcast Safe Projectile Events</h2>
 <ul>
 <li>NWNX_ON_BROADCAST_SAFE_PROJECTILE_BEFORE</li>
@@ -2305,10 +2324,10 @@ Broadcast Safe Projectile Events</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>This event fires for all projectiles. It's recommended to use ID whitelists with this event. You can whitelist the event by the projectile type, spell id, or both: <div class="fragment"><div class="line"><a class="code" href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a>(<span class="stringliteral">&quot;NWNX_ON_BROADCAST_SAFE_PROJECTILE_TYPE&quot;</span>, NWNX_EVENTS_BROADCAST_SAFE_PROJECTILE_TYPE_*);</div>
 <div class="line"><a class="code" href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a>(<span class="stringliteral">&quot;NWNX_ON_BROADCAST_SAFE_PROJECTILE_SPELL&quot;</span>, SPELL_*);</div>
-<div class="ttc" id="agroup__events_html_ga7651182dbfadf41dd9007355dbadd769"><div class="ttname"><a href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a></div><div class="ttdeci">void NWNX_Events_AddIDToWhitelist(string sEvent, int nID)</div><div class="ttdoc">Add nID to the whitelist of sEvent.</div><div class="ttdef"><b>Definition:</b> <a href="nwnx__events_8nss_source.html#l02623">nwnx_events.nss:2623</a></div></div>
+<div class="ttc" id="agroup__events_html_ga7651182dbfadf41dd9007355dbadd769"><div class="ttname"><a href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a></div><div class="ttdeci">void NWNX_Events_AddIDToWhitelist(string sEvent, int nID)</div><div class="ttdoc">Add nID to the whitelist of sEvent.</div><div class="ttdef"><b>Definition:</b> <a href="nwnx__events_8nss_source.html#l02640">nwnx_events.nss:2640</a></div></div>
 </div><!-- fragment --> <code>TARGET_OBJECT_ID</code> will be <code>OBJECT_INVALID</code> if the projectile is cast at a location <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md436"></a>
+<h2><a class="anchor" id="autotoc_md437"></a>
 SetExperience Events</h2>
 <ul>
 <li>NWNX_ON_SET_EXPERIENCE_BEFORE</li>
@@ -2323,7 +2342,7 @@ SetExperience Events</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>To set a different xp value in the BEFORE event: Skip the event and call <a class="el" href="group__events.html#gae28a9b2f668f2efae2335efc748dca14">NWNX_Events_SetEventResult()</a> with the new value. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md437"></a>
+<h2><a class="anchor" id="autotoc_md438"></a>
 Broadcast Attack of Opportunity Events</h2>
 <ul>
 <li>NWNX_ON_BROADCAST_ATTACK_OF_OPPORTUNITY_BEFORE</li>
@@ -2339,7 +2358,7 @@ Broadcast Attack of Opportunity Events</h2>
 <td class="markdownTableBodyNone">MOVEMENT   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">Whether this attack of opportunity is being triggered from movement   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md438"></a>
+ <h2><a class="anchor" id="autotoc_md439"></a>
 Combat Attack of Opportunity Events</h2>
 <ul>
 <li>NWNX_ON_COMBAT_ATTACK_OF_OPPORTUNITY_BEFORE</li>
@@ -2354,7 +2373,7 @@ Combat Attack of Opportunity Events</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>If the BEFORE event is skipped the broadcasting creature will still make a tumble skill roll if moving. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md439"></a>
+<h2><a class="anchor" id="autotoc_md440"></a>
 Area Play Battle Music Events</h2>
 <ul>
 <li>NWNX_ON_AREA_PLAY_BATTLE_MUSIC_BEFORE</li>
@@ -2368,7 +2387,7 @@ Area Play Battle Music Events</h2>
 <td class="markdownTableBodyNone">PLAY   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE if the area is starting to play battle music, FALSE if stopping.   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md440"></a>
+ <h2><a class="anchor" id="autotoc_md441"></a>
 Combat Attack Target Change Events</h2>
 <ul>
 <li>NWNX_ON_ATTACK_TARGET_CHANGE_BEFORE</li>
@@ -2388,7 +2407,7 @@ Combat Attack Target Change Events</h2>
 <td class="markdownTableBodyNone">RETARGETABLE   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">TRUE if the new target can be changed using <a class="el" href="group__events.html#gae28a9b2f668f2efae2335efc748dca14">NWNX_Events_SetEventResult()</a> (Only in BEFORE)   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md441"></a>
+ <h2><a class="anchor" id="autotoc_md442"></a>
 Creature Tile Change Events</h2>
 <ul>
 <li>NWNX_ON_CREATURE_TILE_CHANGE_BEFORE</li>
@@ -2412,7 +2431,7 @@ Creature Tile Change Events</h2>
 <td class="markdownTableBodyNone">NEW_TILE_Y   </td><td class="markdownTableBodyNone">int   </td><td class="markdownTableBodyNone">The tile grid y position of the new tile.   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md442"></a>
+ <h2><a class="anchor" id="autotoc_md443"></a>
 Creature Jump To Point Events</h2>
 <ul>
 <li>NWNX_ON_CREATURE_JUMP_TO_POINT_BEFORE</li>
@@ -2432,7 +2451,7 @@ Creature Jump To Point Events</h2>
 <td class="markdownTableBodyNone">POS_Z   </td><td class="markdownTableBodyNone">float   </td><td class="markdownTableBodyNone">The z position the target is being moved to   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md443"></a>
+ <h2><a class="anchor" id="autotoc_md444"></a>
 Creature Jump To Object Events</h2>
 <ul>
 <li>NWNX_ON_CREATURE_JUMP_TO_OBJECT_BEFORE</li>
@@ -2446,7 +2465,7 @@ Creature Jump To Object Events</h2>
 <td class="markdownTableBodyNone">OBJECT   </td><td class="markdownTableBodyNone">object   </td><td class="markdownTableBodyNone">The object the creature is jumping to. Convert to object with StringToObject()   </td></tr>
 </table>
 <hr  />
- <h2><a class="anchor" id="autotoc_md444"></a>
+ <h2><a class="anchor" id="autotoc_md445"></a>
 Death Attack Events</h2>
 <ul>
 <li>NWNX_ON_DEATH_ATTACK_BEFORE</li>
@@ -2471,7 +2490,7 @@ To change the DC, call <a class="el" href="group__events.html#gae28a9b2f668f2efa
 <dd>
 Skipping the BEFORE event rolls no save and applies no paralysis. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md445"></a>
+<h2><a class="anchor" id="autotoc_md446"></a>
 Defensive Roll Events</h2>
 <ul>
 <li>NWNX_ON_DEFENSIVE_ROLL_BEFORE</li>
@@ -2496,7 +2515,7 @@ To change the DC, call <a class="el" href="group__events.html#gae28a9b2f668f2efa
 <dd>
 Skipping the BEFORE event rolls no save, deals full damage and spends no use. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md446"></a>
+<h2><a class="anchor" id="autotoc_md447"></a>
 Epic Dodge Events</h2>
 <ul>
 <li>NWNX_ON_EPIC_DODGE_BEFORE</li>
@@ -2515,7 +2534,7 @@ Epic Dodge Events</h2>
 <dd>
 Skipping the BEFORE event lets the hit land; the dodge stays available for a later hit this round. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md447"></a>
+<h2><a class="anchor" id="autotoc_md448"></a>
 Item Property Effect Apply/Remove Events</h2>
 <ul>
 <li>NWNX_ON_ITEMPROPERTY_EFFECT_APPLIED_BEFORE</li>
@@ -2559,7 +2578,7 @@ See the NWNX_Events README.md for an example script!</dd>
 The whitelist is enabled by default for these events, to whitelist a particular itemproperty, do the following: <div class="fragment"><div class="line"><a class="code" href="group__events.html#ga7651182dbfadf41dd9007355dbadd769">NWNX_Events_AddIDToWhitelist</a>(<span class="stringliteral">&quot;NWNX_ON_ITEMPROPERTY_EFFECT&quot;</span>, ITEM_PROPERTY_*);</div>
 </div><!-- fragment --> <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md448"></a>
+<h2><a class="anchor" id="autotoc_md449"></a>
 Ability Change Events</h2>
 <ul>
 <li>NWNX_ON_ABILITY_CHANGE_BEFORE</li>
@@ -2579,7 +2598,7 @@ Ability Change Events</h2>
 <dl class="section note"><dt>Note</dt><dd>The event only fires for players. It might fire a few times during (before) client enter when all the items are equipped and one or more of them have a bonus to abilities. To detect and possibly skip events happening before client enter one can use <code>GetIsObjectValid(GetArea(OBJECT_SELF))</code>.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>The nwscript function GetAbilityModifier() will return the <b>old</b> modifier when used in this event. Use the MOD event data to get the new value. <hr  />
  </dd></dl>
-<h2><a class="anchor" id="autotoc_md449"></a>
+<h2><a class="anchor" id="autotoc_md450"></a>
 Encumbrance Change Events</h2>
 <ul>
 <li>NWNX_ON_ENCUMBRANCE_CHANGE_AFTER</li>
@@ -3122,6 +3141,10 @@ Encumbrance Change Events</h2>
 <tr class="separator:ga81dab6b11718e63a862df18eb09efc5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gac72274f6f8511d272158bdb4c217af6d"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#gac72274f6f8511d272158bdb4c217af6d">NWNX_ON_INPUT_KEYBOARD_AFTER</a> = &quot;NWNX_ON_INPUT_KEYBOARD_AFTER&quot;</td></tr>
 <tr class="separator:gac72274f6f8511d272158bdb4c217af6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafd530d33023f2e90dfabf4cad2ae52aa"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#gafd530d33023f2e90dfabf4cad2ae52aa">NWNX_ON_INPUT_DRIVE_BEFORE</a> = &quot;NWNX_ON_INPUT_DRIVE_BEFORE&quot;</td></tr>
+<tr class="separator:gafd530d33023f2e90dfabf4cad2ae52aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga77530999bdcb07aa34c1c489d37cfc07"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga77530999bdcb07aa34c1c489d37cfc07">NWNX_ON_INPUT_DRIVE_AFTER</a> = &quot;NWNX_ON_INPUT_DRIVE_AFTER&quot;</td></tr>
+<tr class="separator:ga77530999bdcb07aa34c1c489d37cfc07"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga7c2df1fb0aee7da13a04d5abec14789c"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga7c2df1fb0aee7da13a04d5abec14789c">NWNX_ON_INPUT_TOGGLE_PAUSE_BEFORE</a> = &quot;NWNX_ON_INPUT_TOGGLE_PAUSE_BEFORE&quot;</td></tr>
 <tr class="separator:ga7c2df1fb0aee7da13a04d5abec14789c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga28e19f1f5255be48ea29eba5f0abb9b4"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__events.html#ga28e19f1f5255be48ea29eba5f0abb9b4">NWNX_ON_INPUT_TOGGLE_PAUSE_AFTER</a> = &quot;NWNX_ON_INPUT_TOGGLE_PAUSE_AFTER&quot;</td></tr>
@@ -3422,7 +3445,7 @@ Encumbrance Change Events</h2>
 			<ul>
 				<li class="navelem"><a class="el" href="dir_0b4eaef40a1fe20bedafe9e8e719ce66.html">Plugins</a></li><li class="navelem"><a class="el" href="dir_423adc3517f1d20a5f719b24142510ea.html">Events</a></li><li class="navelem"><a class="el" href="dir_d438fff93ba50245bdf84b5bdfe210e0.html">NWScript</a></li><li class="navelem"><a class="el" href="nwnx__events_8nss.html">nwnx_events.nss</a></li>
 				<li class="footer">
-					Generated on Wed Dec 30 2026 22:58:33 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Thu Dec 31 2026 03:31:22 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>

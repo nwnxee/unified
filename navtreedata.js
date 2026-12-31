@@ -51,19 +51,19 @@ var NAVTREEINDEX =
 "group__elc.html#autotoc_md324",
 "group__events.html#ga141c0e75d6dd0bf522c2bb53a43ee076",
 "group__events.html#ga61b209f51f3473db529cef4bc94eda3a",
-"group__events.html#gaab26e895e6768b8ddb239d941c3e75f0",
-"group__events.html#gaf59daa340fe1de9a3724f450729f1145",
-"group__feedback.html#ga2af6daebcdcae7af4bca293b19922206",
-"group__feedback.html#gaa064848c0c03e8b5418c0acc18fc02aa",
-"group__httpclient.html#ga8a86899cba3c2f173937f6d556a8ae16",
-"group__object.html#ga8cfbe44a7dd29ab5b685978c9d3ca0dc",
-"group__player.html#ga8e0a7d8bb62c2549bb4690ff90cf1ed5",
-"group__rename.html#rename",
-"group__tweaks.html#tweaks",
-"nwnx__consts_8nss_source.html",
-"nwnx__redis_8nss.html#aaa16922f699947466fcb4c045cab5921",
-"nwnx__redis__short_8nss.html#ac52cc49c02404817e46eb5079d95e8b4",
-"structNWNX__EffectUnpacked.html#a9a5a594ffc65e33b8dc2a914668496b0"
+"group__events.html#gaa99b0924a97b2a6105f27058c435c510",
+"group__events.html#gaf4f1b835e4a2b4f03fa788745a5013b9",
+"group__feedback.html#ga29f561dcc1df2d7dff159b3dd2224afc",
+"group__feedback.html#ga9e984cfc02a087ecde6c1344156742f7",
+"group__httpclient.html#ga7f838647808ba660f2dae5b5612f8448",
+"group__object.html#ga85410e9584fd04df21b8facb74d79075",
+"group__player.html#ga897b94ccc8e11a224e3daf65e7d8acc7",
+"group__rename.html#gaf3b4ba16315cc38473c5285eb913737e",
+"group__tweaks.html#autotoc_md672",
+"nwnx__chat_8nss_source.html",
+"nwnx__redis_8nss.html#aa218f7637bdad0376c903ceb79f7e782",
+"nwnx__redis__short_8nss.html#ac159a58b9aa44fbf3917d2cd972c1451",
+"structNWNX__EffectUnpacked.html#a85df1dde50a90a21f05b1733f14f9ce0"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

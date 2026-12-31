@@ -284,6 +284,8 @@ var group__events =
     [ "NWNX_ON_INPUT_CAST_SPELL_AFTER", "group__events.html#ga43e2a8c15d4bc72f7403d5f27b7efe42", null ],
     [ "NWNX_ON_INPUT_KEYBOARD_BEFORE", "group__events.html#ga81dab6b11718e63a862df18eb09efc5e", null ],
     [ "NWNX_ON_INPUT_KEYBOARD_AFTER", "group__events.html#gac72274f6f8511d272158bdb4c217af6d", null ],
+    [ "NWNX_ON_INPUT_DRIVE_BEFORE", "group__events.html#gafd530d33023f2e90dfabf4cad2ae52aa", null ],
+    [ "NWNX_ON_INPUT_DRIVE_AFTER", "group__events.html#ga77530999bdcb07aa34c1c489d37cfc07", null ],
     [ "NWNX_ON_INPUT_TOGGLE_PAUSE_BEFORE", "group__events.html#ga7c2df1fb0aee7da13a04d5abec14789c", null ],
     [ "NWNX_ON_INPUT_TOGGLE_PAUSE_AFTER", "group__events.html#ga28e19f1f5255be48ea29eba5f0abb9b4", null ],
     [ "NWNX_ON_OBJECT_LOCK_BEFORE", "group__events.html#ga6187ecd83a104fedadc3bf6345397a1b", null ],
