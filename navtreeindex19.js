@@ -1,5 +1,9 @@
 var NAVTREEINDEX19 =
 {
+"nwnx__redis__short_8nss.html#ab741fa254bef3c225249dc94a150a767":[4,0,3,31,0,3,198],
+"nwnx__redis__short_8nss.html#ab90bdda2db7f4dc1e959dfa64ac91996":[4,0,3,31,0,3,123],
+"nwnx__redis__short_8nss.html#ab94105ac205a71b2a783a2988467d810":[4,0,3,31,0,3,206],
+"nwnx__redis__short_8nss.html#aba7275366386eea5d106fdaeb53fffc1":[4,0,3,31,0,3,186],
 "nwnx__redis__short_8nss.html#abebbb105482c9e1ae315e9228ab0e7b7":[4,0,3,31,0,3,64],
 "nwnx__redis__short_8nss.html#abee9555dbc653e3c43e8238865b822f4":[4,0,3,31,0,3,154],
 "nwnx__redis__short_8nss.html#ac0ef22868eecadf2745bf78e064d6369":[4,0,3,31,0,3,137],
@@ -245,9 +249,5 @@ var NAVTREEINDEX19 =
 "structNWNX__EffectUnpacked.html#a2a662e0b9af4a7c7aff93d810cb87f54":[0,14,2,38],
 "structNWNX__EffectUnpacked.html#a332fd2e3db2012dc15d2fff35b88332e":[0,14,2,9],
 "structNWNX__EffectUnpacked.html#a35f34194735bf87011027e76349b7074":[0,14,2,24],
-"structNWNX__EffectUnpacked.html#a45dba0a5ad4b53d2f57c9b9231094829":[0,14,2,28],
-"structNWNX__EffectUnpacked.html#a4c8db350b2f07bd5ce4deaeb60471730":[0,14,2,41],
-"structNWNX__EffectUnpacked.html#a50ac28a82740b466e44088470b411582":[0,14,2,1],
-"structNWNX__EffectUnpacked.html#a55622130bb142447946053ce2d26743c":[0,14,2,23],
-"structNWNX__EffectUnpacked.html#a56c93a414f686f430db204b2cc5d74c5":[0,14,2,16]
+"structNWNX__EffectUnpacked.html#a45dba0a5ad4b53d2f57c9b9231094829":[0,14,2,28]
 };

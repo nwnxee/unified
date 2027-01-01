@@ -57,13 +57,13 @@ var NAVTREEINDEX =
 "group__feedback.html#ga9e984cfc02a087ecde6c1344156742f7",
 "group__httpclient.html#ga7f838647808ba660f2dae5b5612f8448",
 "group__object.html#ga85410e9584fd04df21b8facb74d79075",
-"group__player.html#ga897b94ccc8e11a224e3daf65e7d8acc7",
-"group__rename.html#gaf3b4ba16315cc38473c5285eb913737e",
-"group__tweaks.html#autotoc_md672",
-"nwnx__appearance_8nss_source.html",
-"nwnx__redis_8nss.html#a9f8067e15e30b67de09dbf15265ee0a3",
-"nwnx__redis__short_8nss.html#abebbb105482c9e1ae315e9228ab0e7b7",
-"structNWNX__EffectUnpacked.html#a5ed11b2fb51d8013abbf02a62fa3abef"
+"group__player.html#ga86c1edebbcfd652b79adf34e73b9c317",
+"group__rename.html#ga575681e01d33e2f8307dd67372173d4e",
+"group__tweaks.html#autotoc_md668",
+"modules.html",
+"nwnx__redis_8nss.html#a9a31fe90a4ecd343da6964700c13da3a",
+"nwnx__redis__short_8nss.html#ab741fa254bef3c225249dc94a150a767",
+"structNWNX__EffectUnpacked.html#a4c8db350b2f07bd5ce4deaeb60471730"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
