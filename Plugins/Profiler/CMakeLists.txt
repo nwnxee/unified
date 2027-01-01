@@ -3,6 +3,7 @@ add_plugin(Profiler
    "Timing.cpp"
    "Targets/AIMasterUpdates.cpp"
    "Targets/MainLoop.cpp"
+   "Targets/Memory.cpp"
    "Targets/NetLayer.cpp"
    "Targets/NetMessages.cpp"
    "Targets/ObjectAIUpdates.cpp"

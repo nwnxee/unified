@@ -15,6 +15,8 @@ Acquires shared hooks to expose various useful metrics.
 | NWNX_PROFILER_ENABLE_AI_MASTER_UPDATES       | bool     | true    |
 | NWNX_PROFILER_AI_MASTER_UPDATES_OVERKILL     | bool     | false   |
 | NWNX_PROFILER_ENABLE_MAIN_LOOP               | bool     | true    |
+| NWNX_PROFILER_ENABLE_MEMORY                  | bool     | true    |
+| NWNX_PROFILER_MEMORY_INTERVAL                | uint32_t | 60      |
 | NWNX_PROFILER_ENABLE_NET_LAYER               | bool     | true    |
 | NWNX_PROFILER_ENABLE_NET_MESSAGES            | bool     | true    |
 | NWNX_PROFILER_ENABLE_OBJECT_AI_UPDATES       | bool     | false   |
@@ -30,6 +32,19 @@ Acquires shared hooks to expose various useful metrics.
 | NWNX_PROFILER_SCRIPTS_AREA_TIMINGS           | bool     | true    |
 | NWNX_PROFILER_SCRIPTS_TYPE_TIMINGS           | bool     | true    |
 | NWNX_PROFILER_ENABLE_TICKRATE                | bool     | true    |
+
+## Memory
+
+`NWNX_PROFILER_ENABLE_MEMORY` pushes the server's memory every `NWNX_PROFILER_MEMORY_INTERVAL` seconds as `Memory`, so growth between restarts shows. A separate thread reads it, so the main loop pays nothing between samples. Fields:
+
+| Field | Meaning |
+| ----- | ------- |
+| RSS | Resident memory in bytes (`VmRSS` in `/proc/self/status`) |
+| PeakRSS | Highest resident memory since start, in bytes (`VmHWM`) |
+| HeapInUse | Bytes malloc has handed out and not had back (`mallinfo2` `uordblks + hblkhd`); `0` on a glibc older than 2.33 |
+| Threads | Thread count (`Threads`) |
+
+RSS also counts code, thread stacks and free memory malloc keeps, so RSS rising while HeapInUse stays flat points at fragmentation, not live data.
 
 ## Pathing outcomes
 
