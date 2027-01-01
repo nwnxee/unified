@@ -28,7 +28,7 @@ Replace `RegExpMatch` with `NWNX_FastRegExp_Match`, `RegExpIterate` with `NWNX_F
 - Match: the full match then each group (`""` for a group that took no part); `[]` for no match; json null with
   `JsonGetError()` set for an invalid expression. The expression is searched for, not matched against the whole string.
 - Iterate: an array of such arrays, one per match.
-- Replace: the new string, or `""` for an invalid expression. The replacement uses ECMAScript rules (`$&`, `$1`-`$99`, `$``, `$'`,
+- Replace: the new string, or `""` for an invalid expression. The replacement uses ECMAScript rules (`$&`, `$1`-`$99`, `` $` ``, `$'`,
   `$$`; a backslash is literal), or sed rules with `REGEXP_FORMAT_SED` (`&`, `\1`-`\9`).
 
 ```c
