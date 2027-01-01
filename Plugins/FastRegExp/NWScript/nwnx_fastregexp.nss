@@ -39,7 +39,7 @@ string NWNX_FastRegExp_Replace(string sRegExp, string sValue, string sReplacemen
 /// @brief Empties the cache of compiled expressions.
 void NWNX_FastRegExp_ClearCache();
 
-/// @brief Sets how many compiled expressions are kept (0 turns the cache off). Overrides NWNX_FASTREGEXP_CACHE_SIZE.
+/// @brief Sets how many compiled expressions are kept (0 or less turns the cache off). Overrides NWNX_FASTREGEXP_CACHE_SIZE.
 /// @param nSize The number of expressions to keep.
 void NWNX_FastRegExp_SetCacheSize(int nSize);
 

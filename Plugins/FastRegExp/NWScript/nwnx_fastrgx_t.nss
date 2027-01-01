@@ -101,6 +101,9 @@ void main()
     NWNX_FastRegExp_SetCacheSize(0);
     NWNX_FastRegExp_Match("b", "b");
     NWNX_Tests_Report("NWNX_FastRegExp", "SetCacheSize", NWNX_FastRegExp_GetCacheSize() == 0);
+    NWNX_FastRegExp_SetCacheSize(-1);
+    NWNX_FastRegExp_Match("b", "b");
+    NWNX_Tests_Report("NWNX_FastRegExp", "SetCacheSize negative", NWNX_FastRegExp_GetCacheSize() == 0);
     NWNX_FastRegExp_SetCacheSize(256);
 
     WriteTimestampedLogEntry("NWNX_FastRegExp unit test end.");

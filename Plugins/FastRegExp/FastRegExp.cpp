@@ -94,8 +94,7 @@ NWNX_EXPORT ArgumentStack ClearCache(ArgumentStack&&)
 NWNX_EXPORT ArgumentStack SetCacheSize(ArgumentStack&& args)
 {
     const auto nSize = args.extract<int32_t>();
-    ASSERT_OR_THROW(nSize >= 0);
-    s_cache.SetCapacity(static_cast<std::size_t>(nSize));
+    s_cache.SetCapacity(static_cast<std::size_t>(std::max(0, nSize)));
     return {};
 }
 
