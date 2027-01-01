@@ -10,6 +10,7 @@
 #include <iterator>
 #include <list>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -109,6 +110,126 @@ inline Regex::flag_type ToSyntaxFlags(int32_t nSyntaxFlags)
     if (nSyntaxFlags & SyntaxFlag::ICase)  flags |= Regex::icase;
     if (nSyntaxFlags & SyntaxFlag::NoSubs) flags |= Regex::nosubs;
     return flags;
+}
+
+// An ECMAScript expression as the engine reads it, rewritten for Boost's Perl syntax, where many escapes mean something
+// else (\v: any vertical space, \< and \>: word boundaries, \u: an upper case letter, \a, \h, \A, \Q...). In the engine
+// (libstdc++) an escape that isn't one of its own is the character itself. Anything the engine has an error for is left
+// to Boost, except a bad \u, which would be read as Boost's.
+inline std::string TranslateECMAScript(const std::string& sRegExp)
+{
+    std::string out;
+    out.reserve(sRegExp.size() + 16);
+
+    auto literal = [&](unsigned char c)
+    {
+        static const char hex[] = "0123456789abcdef";
+        out += "\\x";
+        out += hex[c >> 4];
+        out += hex[c & 15];
+    };
+    // The value of the nDigits hex digits at pos, or -1.
+    auto hexValue = [&](std::size_t pos, std::size_t nDigits)
+    {
+        if (pos + nDigits > sRegExp.size())
+            return -1;
+        int value = 0;
+        for (std::size_t i = pos; i < pos + nDigits; ++i)
+        {
+            const char c = sRegExp[i];
+            if (c >= '0' && c <= '9')      value = value * 16 + (c - '0');
+            else if (c >= 'a' && c <= 'f') value = value * 16 + (c - 'a' + 10);
+            else if (c >= 'A' && c <= 'F') value = value * 16 + (c - 'A' + 10);
+            else return -1;
+        }
+        return value;
+    };
+
+    bool inBracket = false;
+    for (std::size_t i = 0; i < sRegExp.size(); ++i)
+    {
+        const char c = sRegExp[i];
+        if (c == '\\' && i + 1 < sRegExp.size())
+        {
+            const char e = sRegExp[++i];
+            int value;
+            switch (e)
+            {
+                // The same in both. (\b is a backspace in brackets, \B an error.)
+                case 'd': case 'D': case 's': case 'S': case 'w': case 'W':
+                case 'b': case 'B': case 'f': case 'n': case 'r': case 't':
+                case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8': case '9':
+                    out += c;
+                    out += e;
+                    break;
+                case '0':
+                    literal(0); // Boost would read the digits after it as octal.
+                    break;
+                case 'v':
+                    literal('\v');
+                    break;
+                case 'x':
+                    if ((value = hexValue(i + 1, 2)) >= 0)
+                    {
+                        literal(static_cast<unsigned char>(value));
+                        i += 2;
+                    }
+                    else
+                        out += "\\x";
+                    break;
+                case 'u':
+                    if ((value = hexValue(i + 1, 4)) < 0)
+                        throw std::runtime_error("Unexpected end of regex when ascii character.");
+                    literal(static_cast<unsigned char>(value)); // The engine keeps the low byte only.
+                    i += 4;
+                    break;
+                case 'c':
+                    // The engine takes the character after \c as it is, not as a control character.
+                    if (i + 1 < sRegExp.size())
+                        literal(static_cast<unsigned char>(sRegExp[++i]));
+                    else
+                        out += "\\c";
+                    break;
+                default:
+                    literal(static_cast<unsigned char>(e));
+                    break;
+            }
+        }
+        else if (!inBracket && c == '[')
+        {
+            // [] matches nothing and [^] any character; Boost would take the ] as the first character of the set.
+            if (sRegExp.compare(i, 2, "[]") == 0)
+            {
+                out += "[^\\s\\S]";
+                i += 1;
+            }
+            else if (sRegExp.compare(i, 3, "[^]") == 0)
+            {
+                out += "[\\s\\S]";
+                i += 2;
+            }
+            else
+            {
+                inBracket = true;
+                out += c;
+            }
+        }
+        else if (inBracket && c == '[' && i + 1 < sRegExp.size() && std::string(":.=").find(sRegExp[i + 1]) != std::string::npos)
+        {
+            // [:class:], [.x.] or [=x=]: copied whole, so its ] doesn't end the set.
+            const auto end = sRegExp.find(std::string(1, sRegExp[i + 1]) + ']', i + 2);
+            const auto last = end == std::string::npos ? sRegExp.size() : end + 2;
+            out.append(sRegExp, i, last - i);
+            i = last - 1;
+        }
+        else
+        {
+            if (inBracket && c == ']')
+                inBracket = false;
+            out += c;
+        }
+    }
+    return out;
 }
 
 // REGEXP_MATCH_* / REGEXP_FORMAT_* -> Boost match flags (the format syntax itself is handled by Formatter).
@@ -298,7 +419,8 @@ public:
     {
         try
         {
-            return std::make_shared<const Regex>(sRegExp, ToSyntaxFlags(nSyntaxFlags));
+            const bool bECMAScript = (nSyntaxFlags & SyntaxFlag::GrammarMask) == SyntaxFlag::ECMAScript;
+            return std::make_shared<const Regex>(bECMAScript ? TranslateECMAScript(sRegExp) : sRegExp, ToSyntaxFlags(nSyntaxFlags));
         }
         catch (const boost::regex_error& e)
         {

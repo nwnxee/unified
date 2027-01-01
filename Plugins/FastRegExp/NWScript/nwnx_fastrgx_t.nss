@@ -56,6 +56,20 @@ void main()
     CompareMatch("error", "[", "x");
     CompareMatch("two grammars", "a", "a", REGEXP_BASIC | REGEXP_EXTENDED);
 
+    // Escapes that Boost's own syntax reads in another way.
+    CompareMatch("escape v, newline", "a\\vb", "a\nb");
+    CompareMatch("escape v, vertical tab", "a\\v-", "a\x0b-");
+    CompareMatch("escape u", "\\u0041+", "xAAy");
+    CompareMatch("escape u in a set", "[\\u0041-\\u0043]+", "xABCD");
+    CompareMatch("escape u, bad", "\\u00", "A");
+    CompareMatch("escape x", "\\x41", "A");
+    CompareMatch("escape c", "\\cA", "xA");
+    CompareMatch("escaped punctuation", "\\<b\\>\\'\\`", "a <b>'` c");
+    CompareMatch("escaped letters", "\\a\\e\\h\\l\\z\\A\\Q\\K", "xaehlzAQK");
+    CompareMatch("escaped letters in a set", "[\\h\\l]+", "abchlz");
+    CompareMatch("empty set", "a[]", "a]");
+    CompareMatch("any character set", "a[^]b", "a\nb");
+
     CompareIterate("groups", "(\\d)(\\S+)", "1i 2am 3 4asentence");
     CompareIterate("empty matches", "x*", "abc");
     CompareIterate("emotes", "[*\\[\\]()][^*\\[\\]()]*[*\\[\\]()]", "Well met *bows* friend. [smiles] (a drink)? *waves");
