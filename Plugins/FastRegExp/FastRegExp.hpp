@@ -239,10 +239,14 @@ inline boost::match_flag_type ToMatchFlags(int32_t nMatchFlags)
     // (REGEXP_EXTENDED: "a|ab" on "abc" is "a"), where Boost would take the longest: match_perl keeps the engine's rule.
     boost::match_flag_type flags = boost::match_default | boost::match_perl;
 
-    // PREV_AVAIL says the character before the input may be read. Script strings have nothing before them (the
-    // engine reads past the start of its buffer), so it is taken only for what it also does: ignore NOT_BOL / NOT_BOW.
+    // PREV_AVAIL says the character before the input may be read, so the start of the input isn't the start of a line:
+    // in the engine ^ then never matches there, and NOT_BOW is ignored. Script strings have nothing before them (the
+    // engine reads past the start of its buffer for \b), so that character itself isn't looked at.
     if (nMatchFlags & MatchFlag::PrevAvail)
-        nMatchFlags &= ~(MatchFlag::NotBol | MatchFlag::NotBow);
+    {
+        nMatchFlags |= MatchFlag::NotBol;
+        nMatchFlags &= ~MatchFlag::NotBow;
+    }
 
     // In ECMAScript mode ^ and $ are compiled as start / end of buffer (no_mod_m), which Boost checks with
     // match_not_bob / match_not_eob rather than match_not_bol / match_not_eol: set both.

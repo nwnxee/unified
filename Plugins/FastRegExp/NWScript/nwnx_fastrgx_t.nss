@@ -47,6 +47,9 @@ void main()
     CompareMatch("basic", "\\(a\\)b", "ab", REGEXP_BASIC);
     CompareMatch("extended longest", "a|ab", "abc", REGEXP_EXTENDED);
     CompareMatch("not_bol", "^abc", "abc", REGEXP_ECMASCRIPT, REGEXP_MATCH_NOT_BOL);
+    CompareMatch("prev_avail", "^abc", "abc", REGEXP_ECMASCRIPT, REGEXP_MATCH_PREV_AVAIL);
+    CompareMatch("prev_avail, not_bol", "^abc", "abc", REGEXP_ECMASCRIPT, REGEXP_MATCH_PREV_AVAIL | REGEXP_MATCH_NOT_BOL);
+    CompareMatch("prev_avail, no anchor", "abc", "abc", REGEXP_ECMASCRIPT, REGEXP_MATCH_PREV_AVAIL);
     CompareMatch("not_eol", "abc$", "abc", REGEXP_ECMASCRIPT, REGEXP_MATCH_NOT_EOL);
     CompareMatch("continuous", "b", "abc", REGEXP_ECMASCRIPT, REGEXP_MATCH_CONTINUOUS);
     CompareMatch("not_null", "x*", "abc", REGEXP_ECMASCRIPT, REGEXP_MATCH_NOT_NULL);

@@ -69,8 +69,8 @@ Checked against the base game (build 8193.37) by `nwnx_fastrgx_t` and a set of c
   "Parenthesis is not closed."); the base game sometimes words a particular case differently.
 - `.` does not match a form feed (`\f`) here; it does in the base game. (Neither matches `\n` or `\r`.)
 - `REGEXP_MATCH_NOT_BOW`: `\b` doesn't match at the start of the string, but does later on. The base game finds no match at all.
-- `REGEXP_MATCH_PREV_AVAIL` only cancels `REGEXP_MATCH_NOT_BOL` / `REGEXP_MATCH_NOT_BOW`: there is no character before a script
-  string to read (the base game reads outside the string).
+- `REGEXP_MATCH_PREV_AVAIL`: `^` doesn't match at the start of the string, as in the base game. `\b` and `\B` there can differ: there
+  is no character before a script string to read (the base game reads outside the string).
 
 Building: Boost.Regex is header-only. The system's Boost headers (1.77 or later) are used if found; otherwise CMake
 fetches Boost.Regex alone and uses it in standalone mode.
