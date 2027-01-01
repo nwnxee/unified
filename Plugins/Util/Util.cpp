@@ -32,6 +32,10 @@
 #include <cmath>
 #include <chrono>
 #include <unistd.h>
+#include <fcntl.h>
+#include <csignal>
+#include <cerrno>
+#include <cstring>
 #include <sys/stat.h>
 
 using namespace NWNXLib;
@@ -840,4 +844,145 @@ NWNX_EXPORT ArgumentStack SetStartingLocation(ArgumentStack&& args)
     pMod->m_pModuleEntryInfo->fDirX = vDirection.x;
     pMod->m_pModuleEntryInfo->fDirY = vDirection.y;
     return true;
+}
+
+// FIFOs live in one folder and are named, never pathed, so scripts can't reach elsewhere.
+static std::optional<std::string> FifoPath(const std::string& name)
+{
+    if (name.empty() || name.size() > 64 || name[0] == '.')
+        return std::nullopt;
+    for (char c : name)
+    {
+        if (!std::isalnum(static_cast<unsigned char>(c)) && c != '_' && c != '-' && c != '.')
+            return std::nullopt;
+    }
+
+    static const std::string dir = Config::Get<std::string>("FIFO_DIR",
+        std::string(Globals::ExoBase()->m_sUserDirectory.CStr()) + "/fifo");
+    if (mkdir(dir.c_str(), 0770) != 0 && errno != EEXIST)
+    {
+        LOG_ERROR("FIFO: can't create folder '%s': %s", dir, std::strerror(errno));
+        return std::nullopt;
+    }
+
+    std::string path = dir + "/" + name;
+    struct stat st;
+    if (stat(path.c_str(), &st) == 0)
+    {
+        if (!S_ISFIFO(st.st_mode))
+        {
+            LOG_ERROR("FIFO: '%s' exists and isn't a FIFO", path);
+            return std::nullopt;
+        }
+    }
+    else if (mkfifo(path.c_str(), 0660) != 0 && errno != EEXIST)
+    {
+        LOG_ERROR("FIFO: can't create '%s': %s", path, std::strerror(errno));
+        return std::nullopt;
+    }
+    return path;
+}
+
+NWNX_EXPORT ArgumentStack ReadFifo(ArgumentStack&& args)
+{
+    const auto name = args.extract<std::string>();
+    auto max = args.extract<int32_t>();
+
+    // The read end stays open: writers that open the FIFO blocking don't hang, and nothing
+    // written between two reads is lost.
+    static std::unordered_map<std::string, int> s_readers;
+    auto it = s_readers.find(name);
+    if (it == s_readers.end())
+    {
+        const auto path = FifoPath(name);
+        if (!path)
+            return std::string();
+        const int fd = open(path->c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+        if (fd < 0)
+        {
+            LOG_ERROR("FIFO: can't open '%s' to read: %s", *path, std::strerror(errno));
+            return std::string();
+        }
+        it = s_readers.emplace(name, fd).first;
+    }
+
+    constexpr size_t cap = 1024 * 1024;
+    const size_t want = max < 0 ? cap : std::min<size_t>(max, cap);
+    std::string out;
+    char buf[65536];
+    while (out.size() < want)
+    {
+        const ssize_t n = read(it->second, buf, std::min(sizeof(buf), want - out.size()));
+        if (n > 0)
+            out.append(buf, n);
+        else if (n < 0 && errno == EINTR)
+            continue;
+        else
+            break; // empty (EAGAIN) or no writer (0)
+    }
+    return out;
+}
+
+NWNX_EXPORT ArgumentStack WriteFifo(ArgumentStack&& args)
+{
+    const auto name = args.extract<std::string>();
+    const auto data = args.extract<std::string>();
+
+    // The write end stays open too, so a reader like `cat` sees one stream instead of an EOF
+    // after every write. Non-blocking: with no reader the open fails at once instead of freezing the server.
+    static std::unordered_map<std::string, int> s_writers;
+    auto it = s_writers.find(name);
+    if (it == s_writers.end())
+    {
+        const auto path = FifoPath(name);
+        if (!path)
+            return -1;
+        const int fd = open(path->c_str(), O_WRONLY | O_NONBLOCK | O_CLOEXEC);
+        if (fd < 0)
+        {
+            if (errno != ENXIO)
+                LOG_ERROR("FIFO: can't open '%s' to write: %s", *path, std::strerror(errno));
+            return -1;
+        }
+        it = s_writers.emplace(name, fd).first;
+    }
+    const int fd = it->second;
+
+    // A reader closing mid-write would raise SIGPIPE and kill the server; take EPIPE instead.
+    sigset_t pipe, old;
+    sigemptyset(&pipe);
+    sigaddset(&pipe, SIGPIPE);
+    pthread_sigmask(SIG_BLOCK, &pipe, &old);
+
+    size_t done = 0;
+    bool broken = false;
+    while (done < data.size())
+    {
+        const ssize_t n = write(fd, data.data() + done, data.size() - done);
+        if (n > 0)
+            done += n;
+        else if (n < 0 && errno == EINTR)
+            continue;
+        else
+        {
+            broken = n < 0 && errno == EPIPE;
+            break; // full (EAGAIN) or reader gone (EPIPE)
+        }
+    }
+
+    if (broken)
+    {
+        const timespec zero = {0, 0};
+        sigtimedwait(&pipe, nullptr, &zero);
+    }
+    pthread_sigmask(SIG_SETMASK, &old, nullptr);
+
+    if (broken)
+    {
+        // The next write reopens, and fails at once until someone reads again.
+        close(fd);
+        s_writers.erase(it);
+        return done ? static_cast<int32_t>(done) : -1;
+    }
+    return static_cast<int32_t>(done);
 }

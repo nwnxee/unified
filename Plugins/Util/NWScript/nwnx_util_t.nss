@@ -65,5 +65,12 @@ void main()
     string sModMame = NWNX_Util_GetModuleFile();
     NWNX_Tests_Report("NWNX_Util", "GetModuleFile", sModMame != "");
 
+    NWNX_Tests_Report("NWNX_Util", "WriteFifo with no reader", NWNX_Util_WriteFifo("nwnx_util_t", "x") == -1);
+    NWNX_Tests_Report("NWNX_Util", "ReadFifo empty", NWNX_Util_ReadFifo("nwnx_util_t") == "");
+    NWNX_Tests_Report("NWNX_Util", "WriteFifo", NWNX_Util_WriteFifo("nwnx_util_t", "hello fifo") == 10);
+    NWNX_Tests_Report("NWNX_Util", "ReadFifo max", NWNX_Util_ReadFifo("nwnx_util_t", 5) == "hello");
+    NWNX_Tests_Report("NWNX_Util", "ReadFifo rest", NWNX_Util_ReadFifo("nwnx_util_t") == " fifo");
+    NWNX_Tests_Report("NWNX_Util", "Fifo bad name", NWNX_Util_WriteFifo("../x", "x") == -1 && NWNX_Util_ReadFifo("a/b") == "");
+
     WriteTimestampedLogEntry("NWNX_Util unit test end.");
 }
