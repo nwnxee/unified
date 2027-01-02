@@ -16,6 +16,7 @@ var dir_0b4eaef40a1fe20bedafe9e8e719ce66 =
     [ "Encounter", "dir_bf7b181b7d07eec0e4a023ccab1d7777.html", "dir_bf7b181b7d07eec0e4a023ccab1d7777" ],
     [ "Events", "dir_423adc3517f1d20a5f719b24142510ea.html", "dir_423adc3517f1d20a5f719b24142510ea" ],
     [ "Experimental", "dir_6e0c5d987c338b0072956bd3eccf79be.html", null ],
+    [ "FastRegExp", "dir_3795ed11113b02a509d81820cf5cd1b7.html", "dir_3795ed11113b02a509d81820cf5cd1b7" ],
     [ "Feat", "dir_afbfad71a23b4f2e0a514ba6cf564f5b.html", "dir_afbfad71a23b4f2e0a514ba6cf564f5b" ],
     [ "Feedback", "dir_cec99290c1cd131a34cbea0b5d3e3a8f.html", "dir_cec99290c1cd131a34cbea0b5d3e3a8f" ],
     [ "HTTPClient", "dir_a4616a424a425d941529e94c470a7a5f.html", "dir_a4616a424a425d941529e94c470a7a5f" ],

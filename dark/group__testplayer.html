@@ -105,7 +105,7 @@ $(document).ready(function(){initNavTree('group__testplayer.html',''); initResiz
 <div class="contents">
 
 
-<h3><a id="testplayer"></a>Readme</h3><div class="textblock">Turns an existing creature into a player character with no client behind it, so scripts that only work on PCs (<code>GetIsPC()</code>, <code>GetFirstPC()</code>, <code>GetPCPlayerName()</code>, <code>GetPCPublicCDKey()</code>, SQLite object databases, ...) can be tested on a headless server without anyone logging in.A fake player takes a free player slot and is added to the server's player list. Everything the server sends it is dropped before it reaches the network, but counted by message type (see <code><a class="el" href="group__testplayer.html#gab2d646590271ac9cf112d570f039b7bc" title="Count the messages the server has sent a fake player, by type.">NWNX_TestPlayer_GetMessageCount()</a></code>), so a test can check what a client would have been sent. A fake player's character is not saved unless <code><a class="el" href="group__testplayer.html#ga5e93a1c0b9614fd6ec62c5efc3adaa81" title="Set whether a fake player&#39;s character is saved, by ExportSingleCharacter() or an autosave....">NWNX_TestPlayer_SetSaveable()</a></code> is called, so a test can also check what a saved character keeps.<b>This plugin is for test servers only.</b> It does nothing unless <code>NWNX_TESTPLAYER_ENABLE</code> is set, so loading it by accident on a live server can't create fake players.<h2><a class="anchor" id="autotoc_md659"></a>
+<h3><a id="testplayer"></a>Readme</h3><div class="textblock">Turns an existing creature into a player character with no client behind it, so scripts that only work on PCs (<code>GetIsPC()</code>, <code>GetFirstPC()</code>, <code>GetPCPlayerName()</code>, <code>GetPCPublicCDKey()</code>, SQLite object databases, ...) can be tested on a headless server without anyone logging in.A fake player takes a free player slot and is added to the server's player list. Everything the server sends it is dropped before it reaches the network, but counted by message type (see <code><a class="el" href="group__testplayer.html#gab2d646590271ac9cf112d570f039b7bc" title="Count the messages the server has sent a fake player, by type.">NWNX_TestPlayer_GetMessageCount()</a></code>), so a test can check what a client would have been sent. A fake player's character is not saved unless <code><a class="el" href="group__testplayer.html#ga5e93a1c0b9614fd6ec62c5efc3adaa81" title="Set whether a fake player&#39;s character is saved, by ExportSingleCharacter() or an autosave....">NWNX_TestPlayer_SetSaveable()</a></code> is called, so a test can also check what a saved character keeps.<b>This plugin is for test servers only.</b> It does nothing unless <code>NWNX_TESTPLAYER_ENABLE</code> is set, so loading it by accident on a live server can't create fake players.<h2><a class="anchor" id="autotoc_md663"></a>
 Environment Variables</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -113,7 +113,7 @@ Environment Variables</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>NWNX_TESTPLAYER_ENABLE</code>   </td><td class="markdownTableBodyCenter">true or false   </td><td class="markdownTableBodyNone">Default false. Must be true for <code><a class="el" href="group__testplayer.html#ga2ea4052955de9f95ed81e6d3016ea273" title="Make a creature a player character with no client behind it.">NWNX_TestPlayer_Attach()</a></code> to work.   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md660"></a>
+<h2><a class="anchor" id="autotoc_md664"></a>
 Limitations</h2>
 <ul>
 <li>Anything that needs a client to answer doesn't work: conversations, NUI events, area transitions started by the client.</li>
@@ -572,7 +572,7 @@ A creature made from a blueprint gets an empty level-up record for each level it
 		<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
 			<ul>
 				<li class="footer">
-					Generated on Fri Jan 1 2027 21:09:42 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
+					Generated on Sat Jan 2 2027 03:54:56 for NWNX:EE by <a href="http://www.doxygen.org/index.html">
 					<img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.9.1.
 					<a href="../">Light version</a>
 				</li>

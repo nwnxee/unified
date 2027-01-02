@@ -19,6 +19,7 @@ var modules =
     [ "Encounter", "group__encounter.html", "group__encounter" ],
     [ "Events", "group__events.html", "group__events" ],
     [ "Experimental", "group__experimental.html", "group__experimental" ],
+    [ "FastRegExp", "group__fastregexp.html", "group__fastregexp" ],
     [ "Feat", "group__feat.html", "group__feat" ],
     [ "Feedback", "group__feedback.html", "group__feedback" ],
     [ "HTTPClient", "group__httpclient.html", "group__httpclient" ],
