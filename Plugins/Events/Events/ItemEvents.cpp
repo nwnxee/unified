@@ -433,13 +433,16 @@ int32_t RunUnequipHook(CNWSCreature* thisPtr, ObjectID oidItemToUnequip, ObjectI
 void ItemEventHandlerHook(CNWSItem* thisPtr, uint32_t nEventId, ObjectID nCallerObjectId, void *pScript,
                                       uint32_t nCalendarDay, uint32_t nTimeOfDay)
 {
+    // Destroying the item frees thisPtr, so its ID must be read before the original runs.
+    const ObjectID oidItem = thisPtr->m_idSelf;
+
     auto CallOriginal = [&]() -> void {
         s_ItemEventHandlerHook->CallOriginal<void>(thisPtr, nEventId, nCallerObjectId, pScript, nCalendarDay, nTimeOfDay);
     };
 
     auto PushAndSignal = [&](const std::string& ev) -> bool {
         //PushEventData("EVENT_ID", std::to_string(nEventId));
-        return SignalEvent(ev, thisPtr->m_idSelf);
+        return SignalEvent(ev, oidItem);
     };
 
     auto HandleHookableEvent = [&](const std::string& eventName) -> void {
