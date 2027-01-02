@@ -59,6 +59,28 @@ void main()
     CompareMatch("error", "[", "x");
     CompareMatch("two grammars", "a", "a", REGEXP_BASIC | REGEXP_EXTENDED);
 
+    // The base game adds ECMAScript to the other grammars, so they are read as ECMAScript.
+    CompareMatch("extended, ^ and newline", "^b", "a\nb", REGEXP_EXTENDED);
+    CompareMatch("awk, $ and newline", "a$", "a\nb", REGEXP_AWK);
+    CompareMatch("extended, dot and newline", "a.b", "a\nb", REGEXP_EXTENDED);
+    CompareIterate("grep, alternatives", "a|b", "ab", REGEXP_GREP);
+    CompareIterate("egrep, newline", "a\nb", "ab", REGEXP_EGREP);
+    CompareMatch("awk, word boundary", "\\bb", "a b", REGEXP_AWK);
+    CompareMatch("extended, digits in a set", "[\\d]+", "ab12", REGEXP_EXTENDED);
+    CompareMatch("basic, plain group", "(a)+", "aa", REGEXP_BASIC);
+    CompareMatch("basic, group and back-reference", "\\(a\\)\\1", "aa", REGEXP_BASIC);
+    CompareMatch("basic, interval", "a\\{2\\}", "aaa", REGEXP_BASIC);
+    CompareMatch("basic, plain interval", "a{2}", "aaa", REGEXP_BASIC);
+    CompareMatch("grep, interval", "a\\{2,\\}", "aaa", REGEXP_GREP);
+    CompareMatch("basic, brackets", "[\\(]+", "a((", REGEXP_BASIC);
+    CompareMatch("two grammars, group", "\\(a\\)|b", "a", REGEXP_BASIC | REGEXP_EXTENDED);
+    CompareMatch("extended and grep", "\\(a\\)", "a", REGEXP_EXTENDED | REGEXP_GREP);
+    CompareMatch("awk and grep", "\\(a\\)", "(a)", REGEXP_AWK | REGEXP_GREP);
+    CompareMatch("grep and egrep", "\\(a\\)", "a", REGEXP_GREP | REGEXP_EGREP);
+    CompareReplace("extended, ^ and newline", "^b", "a\nb", "x", REGEXP_EXTENDED);
+    CompareReplace("basic, group", "\\(a\\)b", "ab", "$1", REGEXP_BASIC);
+    CompareReplace("extended and grep", "\\(a\\)", "(a)", "x", REGEXP_EXTENDED | REGEXP_GREP);
+
     // Escapes that Boost's own syntax reads in another way.
     CompareMatch("escape v, newline", "a\\vb", "a\nb");
     CompareMatch("escape v, vertical tab", "a\\v-", "a\x0b-");

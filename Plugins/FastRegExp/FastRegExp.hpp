@@ -80,44 +80,29 @@ inline const char* ErrorText(boost::regex_constants::error_type code)
     }
 }
 
-// REGEXP_* -> Boost syntax options. The engine doesn't reject more than one grammar; libstdc++ then reads the
-// expression by the first of basic, extended, grep, egrep, awk that is set, so the same order is used here.
+// REGEXP_* -> Boost syntax options. The engine adds ECMAScript to whatever grammar is asked for, and libstdc++ then reads
+// them all as ECMAScript (see TranslateExpression for what is left of basic and grep), so Boost's POSIX modes aren't used.
 inline Regex::flag_type ToSyntaxFlags(int32_t nSyntaxFlags)
 {
-    int32_t grammar = nSyntaxFlags & SyntaxFlag::GrammarMask;
-    for (int32_t g : {SyntaxFlag::Basic, SyntaxFlag::Extended, SyntaxFlag::Grep, SyntaxFlag::EGrep, SyntaxFlag::Awk})
-    {
-        if (grammar & g)
-        {
-            grammar = g;
-            break;
-        }
-    }
-
-    Regex::flag_type flags;
-    switch (grammar)
-    {
-        // ECMAScript as std::regex reads it: ^ and $ only at the ends of the input (no multiline), and . does not
-        // match a line break. (Boost's Perl syntax is a superset: it also accepts look-behind, named groups, etc.)
-        default:                flags = Regex::ECMAScript | Regex::no_mod_m | Regex::no_mod_s; break;
-        case SyntaxFlag::Basic:    flags = Regex::basic;    break;
-        case SyntaxFlag::Extended: flags = Regex::extended; break;
-        case SyntaxFlag::Awk:      flags = Regex::awk;      break;
-        case SyntaxFlag::Grep:     flags = Regex::grep;     break;
-        case SyntaxFlag::EGrep:    flags = Regex::egrep;    break;
-    }
-
+    // ECMAScript as std::regex reads it: ^ and $ only at the ends of the input (no multiline), and . does not
+    // match a line break. (Boost's Perl syntax is a superset: it also accepts look-behind, named groups, etc.)
+    Regex::flag_type flags = Regex::ECMAScript | Regex::no_mod_m | Regex::no_mod_s;
     if (nSyntaxFlags & SyntaxFlag::ICase)  flags |= Regex::icase;
     if (nSyntaxFlags & SyntaxFlag::NoSubs) flags |= Regex::nosubs;
     return flags;
 }
 
-// An ECMAScript expression as the engine reads it, rewritten for Boost's Perl syntax, where many escapes mean something
+// An expression as the engine reads it, rewritten for Boost's Perl syntax, where many escapes mean something
 // else (\v: any vertical space, \< and \>: word boundaries, \u: an upper case letter, \a, \h, \A, \Q...). In the engine
 // (libstdc++) an escape that isn't one of its own is the character itself. Anything the engine has an error for is left
-// to Boost, except a bad \u, which would be read as Boost's.
-inline std::string TranslateECMAScript(const std::string& sRegExp)
+// to Boost, except a bad \u, which would be read as Boost's, and a bad interval in basic and grep.
+// The grammars are all read as ECMAScript, but with basic or grep \( and \) are the same as ( and ), and an interval
+// starts with \{ or { and ends with \} only. Of more than one grammar the engine takes the first of basic, extended, awk,
+// grep, egrep.
+inline std::string TranslateExpression(const std::string& sRegExp, int32_t nSyntaxFlags)
 {
+    const bool bBasic = (nSyntaxFlags & SyntaxFlag::Basic) ||
+        (nSyntaxFlags & (SyntaxFlag::Extended | SyntaxFlag::Awk | SyntaxFlag::Grep)) == SyntaxFlag::Grep;
     std::string out;
     out.reserve(sRegExp.size() + 16);
 
@@ -149,7 +134,26 @@ inline std::string TranslateECMAScript(const std::string& sRegExp)
     for (std::size_t i = 0; i < sRegExp.size(); ++i)
     {
         const char c = sRegExp[i];
-        if (c == '\\' && i + 1 < sRegExp.size())
+        const char next = i + 1 < sRegExp.size() ? sRegExp[i + 1] : '\0';
+        if (bBasic && !inBracket && c == '\\' && (next == '(' || next == ')'))
+        {
+            out += next;
+            ++i;
+        }
+        else if (bBasic && !inBracket && (c == '{' || (c == '\\' && next == '{')))
+        {
+            const auto first = i + (c == '{' ? 1 : 2);
+            const auto last = sRegExp.find_first_not_of("0123456789,", first);
+            if (last == std::string::npos)
+                throw std::runtime_error("Unexpected end of regex when in brace expression.");
+            if (sRegExp.compare(last, 2, "\\}") != 0)
+                throw std::runtime_error("Unexpected character in brace expression.");
+            out += '{';
+            out.append(sRegExp, first, last - first);
+            out += '}';
+            i = last + 1;
+        }
+        else if (c == '\\' && i + 1 < sRegExp.size())
         {
             const char e = sRegExp[++i];
             int value;
@@ -235,9 +239,7 @@ inline std::string TranslateECMAScript(const std::string& sRegExp)
 // REGEXP_MATCH_* / REGEXP_FORMAT_* -> Boost match flags (the format syntax itself is handled by Formatter).
 inline boost::match_flag_type ToMatchFlags(int32_t nMatchFlags)
 {
-    // The engine's std::regex takes the first alternative that matches for every grammar, also the POSIX ones
-    // (REGEXP_EXTENDED: "a|ab" on "abc" is "a"), where Boost would take the longest: match_perl keeps the engine's rule.
-    boost::match_flag_type flags = boost::match_default | boost::match_perl;
+    boost::match_flag_type flags = boost::match_default;
 
     // PREV_AVAIL says the character before the input may be read, so the start of the input isn't the start of a line:
     // in the engine ^ then never matches there, and NOT_BOW is ignored. Script strings have nothing before them (the
@@ -248,7 +250,7 @@ inline boost::match_flag_type ToMatchFlags(int32_t nMatchFlags)
         nMatchFlags &= ~MatchFlag::NotBow;
     }
 
-    // In ECMAScript mode ^ and $ are compiled as start / end of buffer (no_mod_m), which Boost checks with
+    // ^ and $ are compiled as start / end of buffer (no_mod_m), which Boost checks with
     // match_not_bob / match_not_eob rather than match_not_bol / match_not_eol: set both.
     if (nMatchFlags & MatchFlag::NotBol)          flags |= boost::match_not_bol | boost::match_not_bob;
     if (nMatchFlags & MatchFlag::NotEol)          flags |= boost::match_not_eol | boost::match_not_eob;
@@ -423,8 +425,7 @@ public:
     {
         try
         {
-            const bool bECMAScript = (nSyntaxFlags & SyntaxFlag::GrammarMask) == SyntaxFlag::ECMAScript;
-            return std::make_shared<const Regex>(bECMAScript ? TranslateECMAScript(sRegExp) : sRegExp, ToSyntaxFlags(nSyntaxFlags));
+            return std::make_shared<const Regex>(TranslateExpression(sRegExp, nSyntaxFlags), ToSyntaxFlags(nSyntaxFlags));
         }
         catch (const boost::regex_error& e)
         {

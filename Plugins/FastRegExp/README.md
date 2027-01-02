@@ -55,16 +55,19 @@ Checked against the base game (build 8193.37) by `nwnx_fastrgx_t` and a set of c
 - **Text above character 127.** Match and Iterate convert each result to UTF-8 as `JsonString()` does, so
   `JsonGetString()` gives back the script's text. The base game puts the bytes into the json unconverted: `JsonGetString()`
   doesn't give them back, and `JsonDump()` of such a result aborts the server.
-- **More syntax is accepted.** An ECMAScript expression that is valid in the base game is meant to give the same result here.
+- **More syntax is accepted.** An expression that is valid in the base game is meant to give the same result here.
   Some that are errors there also work, as Boost reads Perl syntax: look-behind (`(?<=...)`), named groups, possessive
   quantifiers, a back-reference before its group and the like.
-- **Escapes are the base game's, not Perl's.** In ECMAScript mode they are translated before the compile: `\v` is a vertical tab,
+- **Escapes are the base game's, not Perl's.** They are translated before the compile: `\v` is a vertical tab,
   `\uNNNN` a character (its low byte), and an escape with no meaning in the base game is the character itself (`\<`, `\a`, `\h`).
   Perl's `\A`, `\Z`, `\K`, `\Q...\E`, `\k<name>` and the like are therefore not available.
-- **A quantifier after a quantifier** (`a*?{2}`) and an empty lookahead (`(?=)`) are errors here; the base game accepts them.
-- **The other grammars** (`REGEXP_BASIC`, `REGEXP_EXTENDED`, `REGEXP_AWK`, `REGEXP_GREP`, `REGEXP_EGREP`) are not translated. Boost
-  accepts escapes there that are errors in the base game, reads `[\d]` as the digits (the base game: a backslash or a `d`),
-  and `^` also matches after a line break. In `REGEXP_AWK`, `\b` is a word boundary (the base game: a backspace).
+- **A quantifier after a quantifier** (`a*?{2}`, `a+*`) and an empty lookahead (`(?=)`) are errors here; the base game accepts
+  them. With a `+` second (`a?+`, `a*+`, `a{2}+`) there is no error, but Boost reads a possessive quantifier, so the result can
+  differ: `.?+` on `ab` matches `a` here and `ab` in the base game.
+- **The other grammars** (`REGEXP_BASIC`, `REGEXP_EXTENDED`, `REGEXP_AWK`, `REGEXP_GREP`, `REGEXP_EGREP`) are read as ECMAScript, as
+  the base game does: it adds ECMAScript to each of them. So `^` and `$` match only at the ends of the string, `.` doesn't match
+  a line break, `a|ab` takes the first alternative and a line break doesn't separate alternatives. With `REGEXP_BASIC` and
+  `REGEXP_GREP`, `\(` and `\)` also make a group and an interval is written `\{2\}`. The points above apply to these too.
 - **Error text.** For an invalid expression the error is the base game's message for that kind of error (for example
   "Parenthesis is not closed."); the base game sometimes words a particular case differently.
 - `.` does not match a form feed (`\f`) here; it does in the base game. (Neither matches `\n` or `\r`.)
